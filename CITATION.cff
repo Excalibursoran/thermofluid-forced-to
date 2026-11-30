@@ -6,7 +6,7 @@ type: software
 authors:
   - family-names: "Rong"
     given-names: "Yu"
-version: "1.8.0-dev-backoff"
+version: "1.8.1-dev-review"
 date-released: "2026-11-30"
 license: MIT
 repository-code: "https://github.com/Excalibursoran/thermofluid-forced-to"

@@ -82,15 +82,15 @@ Three mechanisms, each measured rather than argued:
 
 ## Repository layout
 
-One directory tree, one commit, one tag: `v1.8.0-dev-backoff`, which is the contents of `VERSION`
-verbatim. The six stages the thesis describes are not six tags — the timeline, and what each stage
-added, are recorded in `docs/HISTORY.md`. The state the thesis reports is the one this tag marks (the
-thesis calls it v1.8.0).
+This repository contains two tagged releases on `main`:
+
+1. **`v1.8.0-dev-backoff`** — the frozen baseline cited by the submitted thesis (2026-11-06; commit 1, scrubbed for release with root `LICENSE` and `CITATION.cff`). The six earlier working snapshots described in the thesis are recorded in `docs/HISTORY.md` rather than separate tags.
+2. **`v1.8.1-dev-review`** (`main` HEAD) — a post-submission code-review patch that **does not change any stored thesis results**, adding `testThermalConsistency` (14/14 tests in MATLAB R2024b), tightening `skipRun` fixed-budget polishing in Experiment B′ to use `(1 − m) · dpMax`, asserting `FE.stabMode == 'const'` in `physStokes`, passing `S.rhoF` to `nsCellRe` in `nsThermo`, and documenting SUPG source-term and outlet end-node behaviour.
 
 The five `.sha256` manifests of the frozen trees (`docs/MANIFEST_freeze_*.sha256`,
 `docs/MANIFEST_from_Codex_2026-09-19.sha256`) are kept as records of those frozen trees; they do not
-verify files in this repository. The published tree is verified by
-`docs/MANIFEST_repo_v1.8.0.sha256`.
+verify files in this repository. The published trees are verified by
+`docs/MANIFEST_repo_v1.8.0.sha256` (at `v1.8.0-dev-backoff`) and `docs/MANIFEST_repo_v1.8.1.sha256` (at `v1.8.1-dev-review`).
 
 ```
 init_project.m   path setup + banner
@@ -113,8 +113,10 @@ results          text results only (md/json/csv/log)
 ## Requirements
 
 - **MATLAB R2024b** (Update 9) with the Statistics and Machine Learning Toolbox (`sobolset`,
-  `lhsdesign`, `fitrgp`). No Optimization Toolbox: the method of moving asymptotes is implemented in
-  `mmaStep.m` following Svanberg (1987), not his code.
+  `lhsdesign`, `fitrgp`). Newer releases without that toolbox (or with a different MKL version, such as
+  R2026b / MKL 2025.3) fail `testR3` (`sobolset`) and differ at round-off (`~2e-12`) on bitwise
+  snapshot comparisons (`testPortRegression`, `testP5Triggers`). No Optimization Toolbox is needed:
+  the method of moving asymptotes is implemented in `mmaStep.m` following Svanberg (1987), not his code.
 - **Python 3.11** with PyTorch 2.12.0+cpu, NumPy 2.4.4, SciPy 1.17.1 and Matplotlib. CPU only; no
   CUDA. MATLAB calls the interpreter in-process through `pyenv`, so the Python environment must be
   the one `pyenv` points at.
@@ -126,12 +128,20 @@ results          text results only (md/json/csv/log)
 
 ```matlab
 init_project;
-runAllTests;     % 13 tests, about one minute
+runAllTests;     % 14 tests in v1.8.1-dev-review (13 in v1.8.0-dev-backoff), about one minute
 ```
 
 `runAllTests` replays stored snapshots and checks the port, the Stokes solve, the full chain, the
-pressure-drop boundary, MMA, constraint pricing, the predictors, P3/P4/P5, the NN bridge, the NS
-solver and R3; 13/13 is the expected result.
+pressure-drop boundary, thermal operator consistency (`v1.8.1`), MMA, constraint pricing, the
+predictors, P3/P4/P5, the NN bridge, the NS solver and R3; **14/14** is the expected result in MATLAB
+R2024b at `v1.8.1-dev-review` (**13/13** at `v1.8.0-dev-backoff`).
+
+**Outlet end-node sensitivity note (`v1.8.1`).** `abSetupStokes` and `crispSolve` intentionally leave
+the two outlet corner nodes unconstrained (matching `"the outlet end nodes are released"` in
+`testStokes`). Re-running in R2024b with no-slip enforced at those two nodes shifts `dp` by `−0.12%`
+(`96×48`) / `−0.18%` (`192×96`) on the filtered straight channel (`J` `+0.004%`) and `+0.33%` `dp` /
+`+0.02%` `J` on P3 `I1`; all comparisons use the same discretisation and calibrated `dpMax`, so thesis
+conclusions are unchanged.
 
 Each registered experiment has an entry function under `src/experiments` — for example `p3_*`,
 `p4_perf` / `p4_diag` / `p4_report`, `b1_backoff`, `r3_dataset` / `r3_gate`. They re-run the full

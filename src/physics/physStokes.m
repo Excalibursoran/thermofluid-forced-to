@@ -40,6 +40,12 @@ function [J, g_rho, ce, U] = physStokes(rho, FE)
 %   adjoint is no harder for the model than one that does not.  This is a
 %   concrete argument for predicting the gradient rather than the state.
 
+% The flow below uses the constant Stokes tau baked into FE.Kstab and the adjoint
+% has no d(tau)/d(rho) term, so the result matches brinkmanAssembly only when
+% the setup asked for that tau (abSetupStokes defaults to 'brinkman').
+assert(strcmp(FE.stabMode, 'const'), 'physStokes:stab', ...
+       'physStokes 只适用于常数 tau（stabMode = ''const''），当前为 %s', FE.stabMode);
+
 nelx = FE.nelx; nely = FE.nely; NEL = FE.NEL;
 
 % ---- Brinkman interpolation (Borrvall-Petersson) ----

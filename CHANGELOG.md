@@ -1,4 +1,16 @@
-# CHANGELOG — thermofluid-forced 〔Claude · 实验 B：跳过步上的压降约束回退〕
+# CHANGELOG — thermofluid-forced 〔Claude · 代码审查补丁：不改变已存论文结果〕
+
+## v1.8.1-dev-review — 2026-11-08 — 代码审查补丁（不改变已存论文结果）
+
+- 从 `v1.8.0-dev-backoff` 复制，清单 `docs/MANIFEST_freeze_backoff_2026-11-08.sha256`；**`v1.8.0-dev-backoff` 自此冻结**（实验 B/B′、Q1–Q6 重算，以及 2026-11-06 提交的论文 v2.9 引用的代码，均以该基线标签为准）。
+- 依据：2026-11-08 对 `src/core`、`physics`、`opt`、`loop`、`ns`、`r3` 的代码审查。下面的改动不改变任何已存论文结果的数值；若重跑实验 B′ 的固定预算抛光，可行性判定会改用收紧上限。
+- 新增 `src/tests/testThermalConsistency.m`，加入 `runAllTests`（现为 14 项）。`physThermofluid`（`crispSolve`、`nsThermo` 用）和 `physThermofluidSens`（优化器用）各自装配热算子，此前没有测试比较两者；现在要求同一流场下 J、T 逐位相同（adv、cons 两种形式 × 3 个设计）。反向检验：两种形式交叉时 T 必须不同。
+- `skipRun`：B′（`dpBackoffTrue`）的固定预算抛光原来按原 dpMax 判可行，和运行所解的收紧问题不一致；现在用 `(1 − m)·dpMax`，m 取检查点那一步的回退量。已存的 B/B′ 报告不读 `R.budget`，不受影响。
+- `physStokes`：流场用 `FE.Kstab` 里的常数 τ，伴随也没有 dτ/dρ 项，而 `abSetupStokes` 默认 `stab = 'brinkman'`；新增断言 `FE.stabMode == 'const'`。`testStokes` 的问题定义显式加 `'stab','const'`（physStokes 原本就用 `FE.Kstab`，测试数值不变）。
+- `nsThermo`：把 `nsSolve` 实际用的 `S.rhoF` 传给 `nsCellRe`。原来 FE 没有 `rhoF` 字段时（`nsSolve` 按 0 处理），会在流场收敛后才报错。
+- `physThermofluid`、`physThermofluidSens`：注释注明 SUPG 开启时右端热源缺稳定化项（参考算例 SUPG 关闭，不受影响）。
+- `README.md` 补记出口两端节点的离散选择与实测影响、以及 MATLAB R2024b 复现环境要求。
+- 2026-11-08 复制并修改后在 MATLAB R2024b Update 9 下 `runAllTests` 14/14 通过；另做三项一次性核对：B′ 抛光返回的 g_p 为 0.722884（原上限下为 0.636740），与收紧上限重算逐位一致；`physStokes` 遇 `'brinkman'` 报 `physStokes:stab`；`nsThermo` 对缺 `rhoF` 字段正常输出 `ReCellMax = 0`。
 
 ## v1.8.0-dev-backoff — 2026-10-17 — 分出实验 B
 

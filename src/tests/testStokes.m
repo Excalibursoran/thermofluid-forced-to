@@ -27,8 +27,9 @@ ok = true;
 
 cases = {'diffuser','double_pipe'};
 for ic = 1:numel(cases)
+    % physStokes implements the constant Stokes tau only and asserts it
     o = struct('nelx',48,'nely',24,'volfrac',0.35,'penal',3.0, ...
-               'rmin',2.0,'ft',2,'signedGrad',true,'caseName',cases{ic});
+               'rmin',2.0,'ft',2,'signedGrad',true,'caseName',cases{ic},'stab','const');
     FE = abSetupStokes(o);
     rho = ones(FE.nely, FE.nelx);
     [J, g, ~, U] = physStokes(rho, FE);

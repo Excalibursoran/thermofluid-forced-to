@@ -1,10 +1,6 @@
 # Version history
 
-This repository publishes **one tree**, tagged `v1.8.0-dev-backoff`. The earlier
-frozen copies were working snapshots of the same project; they are recorded here
-for provenance, but they are not published as separate tags. Their file sets are
-subsets of this tree (checked file by file on 2026-11-04), and their large binary
-results (about 2.6 GB) are not in git.
+This repository publishes two tagged states on `main`: `v1.8.0-dev-backoff` (the frozen thesis v2.9 baseline) and `v1.8.1-dev-review` (the post-submission code-review patch that does not change any stored thesis results). The earlier frozen copies were working snapshots of the same project; they are recorded here for provenance, but they are not published as separate tags. Their file sets are subsets of this tree (checked file by file on 2026-11-04), and their large binary results (about 2.6 GB) are not in git.
 
 | # | Frozen copy | `VERSION` bytes | Files | Freeze manifests in that copy's `docs/` |
 |---|---|---|---:|---|
@@ -14,6 +10,7 @@ results (about 2.6 GB) are not in git.
 | 4 | `thermofluid-forced-v1.6.0-ns` | `1.6.0-dev-ns` + LF (13 B) | 643 | the above, plus `MANIFEST_freeze_ml_2026-10-08.sha256` |
 | 5 | `thermofluid-forced-v1.7.0-r3` | `1.7.0-dev-r3` + LF (13 B) | 2,083 | the above, plus `MANIFEST_freeze_ns_2026-10-10.sha256` and `MANIFEST_freeze_r3_2026-10-17.sha256` |
 | 6 | `thermofluid-forced-v1.8.0-backoff` | `1.8.0-dev-backoff` (17 B, no trailing newline) | 2,189 | all five manifests above |
+| 7 | `thermofluid-forced-v1.8.1-review` | `1.8.1-dev-review` (16 B, no trailing newline) | 2,192 | all five manifests above (code-review patch on top of #6; adds `testThermalConsistency`) |
 
 Notes:
 
@@ -33,5 +30,6 @@ Notes:
 - The five freeze manifests above were computed against the original frozen
   trees, before the scrubbing and GBK-to-UTF-8 conversion applied to this
   repository. They are kept as evidence of each snapshot, not as checksums of
-  this tree. Integrity of this tree is recorded in
-  `docs/MANIFEST_repo_v1.8.0.sha256`.
+  this tree. Integrity of this repository is recorded in
+  `docs/MANIFEST_repo_v1.8.0.sha256` (at tag `v1.8.0-dev-backoff`) and
+  `docs/MANIFEST_repo_v1.8.1.sha256` (at tag `v1.8.1-dev-review`).

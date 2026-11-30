@@ -22,6 +22,7 @@ tests = {'testPortRegression', ...   % the port reproduces the frozen project
          'testStokes', ...           % flow solver, mass conservation
          'testFullChain', ...        % P2: gradients through filter+projection+passive
          'testFlowDp', ...           % route A' mode equivalence
+         'testThermalConsistency', ... % the two energy-operator assemblies agree on one flow state
          'testMma', ...              % updater, incl. "f0 never reaches the subproblem"
          'testConstraintPricing', ...
          'testPredictors', ...

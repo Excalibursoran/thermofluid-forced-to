@@ -124,6 +124,7 @@ sp  = sqrt(mean(uxN,2).^2 + mean(uyN,2).^2);
 alphaTh = kE / FE.rhoCp;
 Pe  = sp * FE.h ./ (2*alphaTh);
 tau = zeros(NEL,1);
+% SUPG: the source term lacks its stabilisation part here too (see physThermofluid).
 if FE.supg
     act = sp > 1e-12;
     tau(act) = (FE.h ./ (2*sp(act))) .* (coth(Pe(act)) - 1./Pe(act));

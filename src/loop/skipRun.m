@@ -31,7 +31,8 @@ function R = skipRun(x0, FE, o, opt)
 %                default.  true: the tightened limit (1 - m) dpMax is used at EVERY
 %                step, true steps included, so the whole run solves the more
 %                conservative problem  min J  s.t. dp <= (1 - m) dpMax ; C1 and C3
-%                are judged on that problem.  g_p and its gradient are computed
+%                are judged on that problem, and since v1.8.1 so is the fixed-budget
+%                polish (it used the original dpMax before).  g_p and its gradient are computed
 %                exactly as evalDesign would with dpMax replaced (bit for bit), the
 %                network inputs keep the original dpMax.  hist.gpOrig records g_p
 %                under the ORIGINAL limit at true steps (recorded only).
@@ -353,8 +354,10 @@ for c = 1:numel(ckp)
         continue;
     end
     if isempty(ckp(c).x); continue; end            % run ended (converged) earlier: handled above
+    oPol = o;                                       % B': polish the same tightened problem the run solved
+    if useBackoffTrue; oPol.dpMax = (1 - backoffM(ckp(c).k))*o.dpMax; end
     a = tic;
-    [xp, ~, out] = polishToFeasible(ckp(c).x, ckp(c).st, FE, o, opt.mma, opt.maxPolish, opt.feasTol, 1);
+    [xp, ~, out] = polishToFeasible(ckp(c).x, ckp(c).st, FE, oPol, opt.mma, opt.maxPolish, opt.feasTol, 1);
     tF = toc(a);
     R.budget(end+1) = struct('B',B,'k',ckp(c).k,'tRun',ckp(c).tCum,'tFinal',tF,'nPol',out.nPol, ...
                              'ok',out.ok,'J',out.J,'g',[out.cV; out.cDp],'polished',out.nPol > 1); %#ok<AGROW>

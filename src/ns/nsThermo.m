@@ -13,6 +13,6 @@ if nargin < 3; opt = struct(); end
 assert(S.converged, 'nsThermo:noConv', 'NS 未收敛（%s，%d 次迭代，r = %.2e）', S.fail, S.nIt, S.rFinal);
 [J, T, U, D] = physThermofluid(rho, FE, U);
 dp = FE.cp' * U;
-D.ReCellMax = nsCellRe(U, rho, FE);
+D.ReCellMax = nsCellRe(U, rho, FE, S.rhoF);   % the rhoF nsSolve used (0 when FE has none)
 D.ns = rmfield(S, 'M');
 end
