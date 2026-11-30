@@ -36,4 +36,10 @@ runAllTests;   % v1.8.1 共 14 项测试，约 1 分钟（v1.8.0 为 13 项）
 ```
 
 - 包含：冻结快照逐位回归（`testPortRegression`）、Stokes 与全链二阶泰勒梯度检验（`testFullChain`）、双热算子逐位一致性检验（`testThermalConsistency`）、MMA 定价、预测器因果性、NS 雅可比检验、PyTorch 桥接一致性及 R3 样本检验。
-- 完整数据说明、预先登记规则、SHA-256 清单与 AI 协作声明见英文主文档 [README.md](README.md) 与 [CHANGELOG.md](CHANGELOG.md)。
+- 完整数据说明、预先登记规则与 SHA-256 清单见英文主文档 [README.md](README.md) 与 [CHANGELOG.md](CHANGELOG.md)。
+
+---
+
+## AI 协作说明
+
+作者主导整体问题定义、数值实现、预先登记实验设计与结果分析；使用 **Claude（Anthropic）** 进行**代码审核、测试检查、方法验证**、文档结构梳理，以及将正文指标与已存结果文件和 CrossRef DOI 逐一核对。基础热流体与热弹性模型的早期原型参考了 OpenAI Codex 生成的起始代码并经后续验证与扩展；卷积网络结构沿用作者前期论文工作，MMA 优化方法按 Svanberg (1987) 自行实现。

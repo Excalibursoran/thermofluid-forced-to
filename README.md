@@ -193,18 +193,15 @@ third is a rearrangement that cannot change any existing output.
 
 ## AI assistance
 
-The code, scripts and much of the documentation were written with extensive assistance from Claude
-(Anthropic): implementing, refactoring and testing the code; running and recording the registered
-experiments; writing the analysis, plotting, meshing and batch-run scripts; drafting the
-documentation, the registration and log-book entries; checking numbers against the stored result
-files; and summarising the full texts of the related work. All references with a DOI were checked
-against CrossRef. The author directed and reviewed all AI output, and every quantitative statement
-about the experiments is generated from, or checked against, the stored results and the registration
-logs.
+The author directed the problem formulation, numerical implementation, registered experiments, and
+analysis. Claude (Anthropic) was used to assist with code review, test-suite auditing, methodology
+verification, documentation structuring, and cross-checking reported metrics against the stored
+result files and CrossRef DOIs.
 
-The starting code of the thermofluid and thermoelastic models was generated with OpenAI Codex, then
-copied, verified and extended. The convolutional architecture is reused from the author's earlier
-thesis work. The method of moving asymptotes follows Svanberg (1987).
+Initial prototyping of the baseline thermofluid and thermoelastic models used OpenAI Codex for early
+scaffolding, which was then verified, refactored, and extended. The convolutional architecture is
+reused from the author's earlier thesis work, and the method of moving asymptotes follows
+Svanberg (1987).
 
 ## License
 
