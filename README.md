@@ -14,6 +14,31 @@ success story.
 | **2. ML surrogates & bridge** | In-loop conditional U-Net, NS InitCNN, R3 layout prediction (POD+GP vs 8-fold U-Net), `pyenv` PyTorch CPU bridge | [`ml/README.md`](ml/README.md) |
 | **3. Full-cost audit & tests** | Equivalent-solve & paired wall-clock accounting ($N^*$), skip-step scheduling, 14-test verification suite, pre-registration logs | [`src/loop/README.md`](src/loop/README.md) |
 
+## Architecture & full-cost workflow
+
+```mermaid
+flowchart LR
+    subgraph P1["1. Physics & Optimisation Core (src/physics · src/opt · src/loop)"]
+        D["Design field ρ (filter + projection)"] --> E{"Full solve or skip step?"}
+        E -- "fullOrderRun / true step" --> FEM["evalDesign.m\nStokes-Brinkman + Thermal FEM\nExact discrete adjoint"]
+        FEM --> MMA["mmaStep.m\nSvanberg MMA update"]
+    end
+
+    subgraph P2["2. ML Surrogates & Warm-Start (ml/ · src/r3)"]
+        E -- "skipRun (skip step)" --> INLOOP["evalPredicted.m + bridge.py\nConditional U-Net via pyenv CPU"]
+        INLOOP -->|"Stale Δp prediction\n(0.5–1.8% vs 0.1% tol)\nbuys constraint violation"| MMA
+        R3["Outside-the-loop R3\nPOD+GP / 64-design DB vs 8-fold U-Net"] -->|"Warm start ρ₀\n(223 to 52.5 vs 44 solves)"| D
+    end
+
+    subgraph P3["3. Full-Cost Audit & Verification (src/loop · src/tests · docs/)"]
+        MMA --> CRISP["crispReanalysis.m + Fluent check\n-28.3% vs straight, -12.5% vs hand-drawn"]
+        INLOOP -. "N / B / B' protocols:\n0/4, 0/48, 0/12 converge" .-> AUDIT
+        R3 --> AUDIT["Full-cost break-even N*\nIn-loop: never breaks even\nR3 CNN vs DB: 2,300–22,000 queries"]
+        CRISP --> AUDIT
+        AUDIT --> VER["docs/preregistration.md\n14-test runAllTests (R2024b)"]
+    end
+```
+
 ## What this is
 
 A full-cost evaluation (under registered protocols in `docs/preregistration.md`) of **when machine learning pays off** in topology
@@ -55,6 +80,12 @@ Two numbers that decide the interpretation:
   buy (recorded value, thesis Ch. 5).
 
 `0/48` is 24 network runs plus 24 hold-control runs, not 48 different methods.
+
+![Channel temperature fields and ANSYS Fluent comparison](docs/figures/thermofluid_channels.png)
+*Figure 1. Channel topologies, temperature-rise fields, and ANSYS Fluent conjugate heat transfer check (`S1` straight, `S2` best hand-drawn, `I1` optimised).*
+
+![Cross-condition layout prediction learning curves and break-even cost](docs/figures/thermofluid_learning_cost.png)
+*Figure 2. R3 warm-start learning curves (`a` solves to convergence, `b` gap after repair) and full-cost break-even comparison `N*` (`c`) across `Q = 10–200` new design conditions.*
 
 ## Why they fail
 

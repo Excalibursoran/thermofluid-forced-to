@@ -26,6 +26,39 @@ $$N^{*} = \frac{C_{\text{data}} + C_{\text{train}}}{\bar{C}_{\text{base}} - \bar
 
 ---
 
+## 系统架构与全成本评估流程
+
+```mermaid
+flowchart LR
+    subgraph P1["1. 物理求解与优化主循环 (src/physics · src/opt · src/loop)"]
+        D["设计变量场 ρ（滤波 + 投影）"] --> E{"全阶求解或跳过步?"}
+        E -- "fullOrderRun / 真实求解步" --> FEM["evalDesign.m\nStokes-Brinkman + 对流扩散 FEM\n精确离散伴随灵敏度"]
+        FEM --> MMA["mmaStep.m\nSvanberg MMA 迭代更新"]
+    end
+
+    subgraph P2["2. 机器学习代理与布局热启动 (ml/ · src/r3)"]
+        E -- "skipRun（跳步代理）" --> INLOOP["evalPredicted.m + bridge.py\n条件 U-Net via pyenv CPU"]
+        INLOOP -->|"压降约束预测过时\n（0.5–1.8% vs 0.1% 容差）\nMMA 买下体积约束违反"| MMA
+        R3["循环外跨条件预测 R3\nPOD+GP / 64 样本库 vs 8 折 U-Net"] -->|"热启动初值 ρ₀\n（223 降至 52.5 vs 44 次）"| D
+    end
+
+    subgraph P3["3. 全成本审计与独立验证 (src/loop · src/tests · docs/)"]
+        MMA --> CRISP["crispReanalysis.m + Fluent 复核\n较直通道 -28.3%，较手绘 -12.5%"]
+        INLOOP -. "N / B / B' 协议：\n0/4、0/48、0/12 收敛" .-> AUDIT
+        R3 --> AUDIT["全成本盈亏平衡 N*\n循环内：无法回本\nR3 CNN vs 64 样本库：需 2,300–22,000 次"]
+        CRISP --> AUDIT
+        AUDIT --> VER["docs/preregistration.md\n14 项 runAllTests（R2024b）"]
+    end
+```
+
+### 核心验证结果图
+
+![流道温度场与 Fluent 对照](docs/figures/thermofluid_channels.png)
+
+![跨条件布局预测学习曲线与全成本盈亏平衡](docs/figures/thermofluid_learning_cost.png)
+
+---
+
 ## 运行与验证
 
 在 **MATLAB R2024b Update 9**（含 Statistics and Machine Learning Toolbox）及 **Python 3.11**（`torch 2.12.0+cpu`）下运行：
