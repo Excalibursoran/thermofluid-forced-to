@@ -1,0 +1,52 @@
+
+thermofluid-forced v1.7.0-dev-r3 〔Claude〕   (<frozen-copy>)
+  src/core      abFilter · abFilterGrad · setPassive · predictors · fileSha256
+  src/physics   abSetupStokes（原样）· abSetupThermofluid（体积热源、固定区域）
+                physThermofluid（状态+诊断）· physThermofluidSens（伴随，含 flowdp 模式）
+                brinkmanAssembly · crispSolve（显式无滑移复算）
+  src/opt       evalDesign（唯一求值链）· evalPredicted（跳过步）· mmaStep（v1.4）· polishToFeasible
+  src/loop      fullOrderRun（P3）· skipRun（P4/P5 跳步与触发）· kktResidual · simpleChannel · crispReanalysis
+  src/experiments  p0_* · p1_* · p2_* · p3_* · p4_perf/diag/report · p5_cells/problem/tune/run/report · p6_fig_setup
+                   n1_*–n9_*（N/G 线）· ns_s1_verify · ns_v5_diag · ns_gate0 · ns_gate0_report（S 线）
+                   r3_dataset（S-3 数据）· r3_gate（S-5 关口）· r1r2_support（R1-1、R2-c）（R3 线）
+  src/ns        nsSolve（牛顿/弦，计次计时）· nsConvection · nsThermo · nsFlow · nsCellRe · nsLoadFrames
+  src/r3        r3Problem（参数 → 问题）· r3Samples · r3Run · r3Feasibility · r3Shift · r3Norm
+                r3Database · r3Starts（C0–C3）· r3U1（修复，20 次求解）· r3GateReport
+  tools         make_evidence_index（运行索引与图表清单）· make_manifest.sh（全量哈希）
+  src/tests     runAllTests 列出全部测试
+  configs       reference_case（冻结的问题定义）
+
+
+########## R3 S-7：L2，n = 16，16 个点，2026-10-10 21:56:00 ##########
+  [E01-L2-n16] converged at k = 35: J 5.25176  gV -3.53e-08  gp +3.10e-08  kkt 5.36e-05  (16 s, dual cap 0)
+  [ 1/16] E01  完成（累计 21 s）
+  [E02-L2-n16] converged at k = 40: J 5.17143  gV -6.04e-08  gp +2.15e-07  kkt 9.47e-05  (13 s, dual cap 0)
+  [ 2/16] E02  完成（累计 37 s）
+  [E03-L2-n16] converged at k = 45: J 5.32873  gV -7.15e-08  gp -5.07e-08  kkt 2.27e-05  (23 s, dual cap 0)
+  [ 3/16] E03  完成（累计 64 s）
+  [E04-L2-n16] converged at k = 34: J 5.02650  gV -1.44e-08  gp +7.85e-08  kkt 5.92e-05  (11 s, dual cap 0)
+  [ 4/16] E04  完成（累计 77 s）
+  [E05-L2-n16] converged at k = 69: J 4.99240  gV +3.99e-08  gp +4.59e-09  kkt 1.31e-05  (21 s, dual cap 0)
+  [ 5/16] E05  完成（累计 102 s）
+  [E06-L2-n16] converged at k = 35: J 4.98347  gV -5.88e-08  gp +5.37e-07  kkt 1.43e-04  (12 s, dual cap 0)
+  [ 6/16] E06  完成（累计 117 s）
+  [E07-L2-n16] converged at k = 56: J 5.25899  gV -6.32e-09  gp -2.93e-09  kkt 9.60e-06  (22 s, dual cap 0)
+  [ 7/16] E07  完成（累计 143 s）
+  [E08-L2-n16] converged at k = 39: J 4.96943  gV -1.23e-07  gp +2.30e-06  kkt 1.94e-04  (12 s, dual cap 0)
+  [ 8/16] E08  完成（累计 159 s）
+  [E09-L2-n16] converged at k = 43: J 5.21911  gV -1.77e-08  gp -3.39e-08  kkt 1.69e-05  (22 s, dual cap 0)
+  [ 9/16] E09  完成（累计 185 s）
+  [E10-L2-n16] converged at k = 36: J 5.00421  gV -5.17e-07  gp -1.23e-07  kkt 3.33e-05  (16 s, dual cap 0)
+  [10/16] E10  完成（累计 205 s）
+  [E11-L2-n16] converged at k = 60: J 4.97718  gV -1.36e-07  gp +3.68e-07  kkt 1.52e-04  (18 s, dual cap 0)
+  [11/16] E11  完成（累计 226 s）
+  [E12-L2-n16] converged at k = 47: J 5.08275  gV -1.79e-08  gp +2.53e-08  kkt 5.04e-05  (15 s, dual cap 0)
+  [12/16] E12  完成（累计 244 s）
+  [E13-L2-n16] converged at k = 40: J 5.06723  gV -2.44e-08  gp +3.82e-08  kkt 4.36e-05  (13 s, dual cap 0)
+  [13/16] E13  完成（累计 261 s）
+  [E14-L2-n16] converged at k = 45: J 4.96512  gV -1.71e-07  gp +5.44e-07  kkt 2.02e-04  (14 s, dual cap 0)
+  [14/16] E14  完成（累计 278 s）
+  [E15-L2-n16] converged at k = 39: J 5.07141  gV -2.97e-08  gp -3.19e-08  kkt 4.55e-05  (16 s, dual cap 0)
+  [15/16] E15  完成（累计 299 s）
+  [E16-L2-n16] converged at k = 35: J 5.04742  gV -1.07e-07  gp +1.10e-07  kkt 6.30e-05  (11 s, dual cap 0)
+  [16/16] E16  完成（累计 312 s）

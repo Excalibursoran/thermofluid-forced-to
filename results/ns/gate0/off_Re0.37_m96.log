@@ -1,0 +1,56 @@
+
+thermofluid-forced v1.6.0-dev-ns 〔Claude〕   (<frozen-copy>)
+  src/core      abFilter · abFilterGrad · setPassive · predictors · fileSha256
+  src/physics   abSetupStokes（原样）· abSetupThermofluid（体积热源、固定区域）
+                physThermofluid（状态+诊断）· physThermofluidSens（伴随，含 flowdp 模式）
+                brinkmanAssembly · crispSolve（显式无滑移复算）
+  src/opt       evalDesign（唯一求值链）· evalPredicted（跳过步）· mmaStep（v1.4）· polishToFeasible
+  src/loop      fullOrderRun（P3）· skipRun（P4/P5 跳步与触发）· kktResidual · simpleChannel · crispReanalysis
+  src/experiments  p0_* · p1_* · p2_* · p3_* · p4_perf/diag/report · p5_cells/problem/tune/run/report · p6_fig_setup
+                   n1_*–n9_*（N/G 线）· ns_s1_verify · ns_v5_diag · ns_gate0 · ns_gate0_report（S 线）
+  src/ns        nsSolve（牛顿/弦，计次计时）· nsConvection · nsThermo · nsFlow · nsCellRe · nsLoadFrames
+  tools         make_evidence_index（运行索引与图表清单）· make_manifest.sh（全量哈希）
+  src/tests     runAllTests 列出全部测试
+  configs       reference_case（冻结的问题定义）
+
+
+########## S2 关口 0 · off · Re 0.37（ρ_f = 3.33）· 96×48 · 1 次重复 · 3 线程 · 2026-10-09 19:46:03 ##########
+策略：B0 B1 B2 B3 B4 PN0.5 PN0.9 PN0.99 PN1 PC0.5 PC0.9 PC0.99 PC1
+
+[I1] 参考解 240 帧，用时 87 s；最大单元 Re 0.033；输入 results\nn\I1_rho.f32（sha256 251a3e0af33e…）
+  [I1] 帧 50/238（k = 52），已用 210 s，预计还需 790 s
+  [I1] 帧 100/238（k = 102），已用 407 s，预计还需 562 s
+  [I1] 帧 150/238（k = 152），已用 593 s，预计还需 348 s
+  [I1] 帧 200/238（k = 202），已用 769 s，预计还需 146 s
+  [I1] 帧 238/238（k = 240），已用 898 s，预计还需 0 s
+[I1] 完成，策略重放用时 898 s，已存 results\ns\gate0\off_Re0.37_m96.mat
+
+[I2] 参考解 375 帧，用时 137 s；最大单元 Re 0.034；输入 results\nn\I2_rho.f32（sha256 eecd20c2417d…）
+  [I2] 帧 50/373（k = 52），已用 221 s，预计还需 1426 s
+  [I2] 帧 100/373（k = 102），已用 444 s，预计还需 1213 s
+  [I2] 帧 150/373（k = 152），已用 637 s，预计还需 947 s
+  [I2] 帧 200/373（k = 202），已用 819 s，预计还需 709 s
+  [I2] 帧 250/373（k = 252），已用 998 s，预计还需 491 s
+  [I2] 帧 300/373（k = 302），已用 1169 s，预计还需 284 s
+  [I2] 帧 350/373（k = 352），已用 1337 s，预计还需 88 s
+  [I2] 帧 373/373（k = 375），已用 1412 s，预计还需 0 s
+[I2] 完成，策略重放用时 1412 s，已存 results\ns\gate0\off_Re0.37_m96.mat
+
+[I3] 参考解 174 帧，用时 63 s；最大单元 Re 0.031；输入 results\nn\I3_rho.f32（sha256 c366da83225f…）
+  [I3] 帧 50/172（k = 52），已用 198 s，预计还需 482 s
+  [I3] 帧 100/172（k = 102），已用 382 s，预计还需 275 s
+  [I3] 帧 150/172（k = 152），已用 556 s，预计还需 82 s
+  [I3] 帧 172/172（k = 174），已用 627 s，预计还需 0 s
+[I3] 完成，策略重放用时 627 s，已存 results\ns\gate0\off_Re0.37_m96.mat
+
+[I4] 参考解 316 帧，用时 116 s；最大单元 Re 0.032；输入 results\nn\I4_rho.f32（sha256 2faed0d90cde…）
+  [I4] 帧 50/314（k = 52），已用 212 s，预计还需 1121 s
+  [I4] 帧 100/314（k = 102），已用 419 s，预计还需 896 s
+  [I4] 帧 150/314（k = 152），已用 609 s，预计还需 666 s
+  [I4] 帧 200/314（k = 202），已用 790 s，预计还需 450 s
+  [I4] 帧 250/314（k = 252），已用 960 s，预计还需 246 s
+  [I4] 帧 300/314（k = 302），已用 1140 s，预计还需 53 s
+  [I4] 帧 314/314（k = 316），已用 1185 s，预计还需 0 s
+[I4] 完成，策略重放用时 1185 s，已存 results\ns\gate0\off_Re0.37_m96.mat
+
+全部完成 2026-10-09 21:01:28 -> results\ns\gate0\off_Re0.37_m96.mat

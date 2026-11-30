@@ -1,0 +1,101 @@
+
+thermofluid-forced v1.7.0-dev-r3 〔Claude〕   (<frozen-copy>)
+  src/core      abFilter · abFilterGrad · setPassive · predictors · fileSha256
+  src/physics   abSetupStokes（原样）· abSetupThermofluid（体积热源、固定区域）
+                physThermofluid（状态+诊断）· physThermofluidSens（伴随，含 flowdp 模式）
+                brinkmanAssembly · crispSolve（显式无滑移复算）
+  src/opt       evalDesign（唯一求值链）· evalPredicted（跳过步）· mmaStep（v1.4）· polishToFeasible
+  src/loop      fullOrderRun（P3）· skipRun（P4/P5 跳步与触发）· kktResidual · simpleChannel · crispReanalysis
+  src/experiments  p0_* · p1_* · p2_* · p3_* · p4_perf/diag/report · p5_cells/problem/tune/run/report · p6_fig_setup
+                   n1_*–n9_*（N/G 线）· ns_s1_verify · ns_v5_diag · ns_gate0 · ns_gate0_report（S 线）
+                   r3_dataset（S-3 数据）· r3_gate（S-5 关口）· r1r2_support（R1-1、R2-c）（R3 线）
+  src/ns        nsSolve（牛顿/弦，计次计时）· nsConvection · nsThermo · nsFlow · nsCellRe · nsLoadFrames
+  src/r3        r3Problem（参数 → 问题）· r3Samples · r3Run · r3Feasibility · r3Shift · r3Norm
+                r3Database · r3Starts（C0–C3）· r3U1（修复，20 次求解）· r3GateReport
+  tools         make_evidence_index（运行索引与图表清单）· make_manifest.sh（全量哈希）
+  src/tests     runAllTests 列出全部测试
+  configs       reference_case（冻结的问题定义）
+
+
+########## R3 S-5 关口运行：11 个点，数据库 64 个最优设计（排除未收敛 0），2026-10-10 11:54:25 ##########
+  [E01-C1] converged at k = 46: J 5.25176  gV -4.46e-08  gp -2.23e-08  kkt 1.28e-05  (11 s, dual cap 0)
+  [E01-C2] converged at k = 48: J 5.25176  gV -7.63e-08  gp -2.92e-08  kkt 1.14e-05  (12 s, dual cap 0)
+  [E01-C3] converged at k = 54: J 5.25209  gV -1.63e-07  gp -5.86e-08  kkt 1.72e-05  (13 s, dual cap 0)
+  [E01-OR] converged at k = 10: J 5.25209  gV -3.23e-09  gp -3.12e-09  kkt 7.32e-06  (2 s, dual cap 0)
+  [E01-F20] budget exhausted at k = 20: J 6.07622  gV -3.00e-04  gp -9.12e-03  kkt 4.59e-02  (3 s, dual cap 0)
+  [ 1/11] E01  完成（累计 50 s）
+  [E04-C1] converged at k = 56: J 5.02648  gV -5.57e-09  gp -5.15e-09  kkt 1.61e-05  (12 s, dual cap 1)
+  [E04-C2] converged at k = 35: J 5.02649  gV -1.69e-08  gp +5.71e-08  kkt 6.42e-05  (7 s, dual cap 0)
+  [E04-C3] converged at k = 44: J 5.02649  gV -1.46e-08  gp +5.86e-08  kkt 5.56e-05  (8 s, dual cap 0)
+  [E04-OR] converged at k = 10: J 5.02649  gV -3.99e-09  gp -1.24e-08  kkt 4.11e-05  (2 s, dual cap 0)
+[警告: MMA 对偶在 200 次 Gauss-Seidel 扫描后仍未收敛，本步的乘子不是子问题的解。乘子 [260 7.98]，松弛量 [0 0]，线性化约束违反 1.05e-05。] 
+[> 位置：mmaStep (第 218 行)
+位置: polishToFeasible (第 52 行)
+位置: r3U1 (第 24 行)
+位置: r3_gate (第 56 行)] 
+  [E04-F20] budget exhausted at k = 20: J 5.68857  gV +1.64e-04  gp -7.71e-03  kkt 4.60e-02  (3 s, dual cap 0)
+  [ 2/11] E04  完成（累计 91 s）
+  [E07-C1] converged at k = 77: J 5.25910  gV -6.21e-08  gp +2.99e-09  kkt 8.15e-06  (18 s, dual cap 0)
+  [E07-C2] converged at k = 72: J 5.25910  gV -4.09e-08  gp +6.31e-09  kkt 1.11e-05  (16 s, dual cap 0)
+  [E07-C3] converged at k = 60: J 5.25899  gV -1.03e-08  gp +3.94e-09  kkt 9.40e-06  (13 s, dual cap 0)
+  [E07-OR] converged at k = 10: J 5.25919  gV -2.16e-09  gp -2.62e-09  kkt 7.18e-06  (2 s, dual cap 0)
+  [E07-F20] budget exhausted at k = 20: J 5.93452  gV -9.30e-05  gp -8.51e-03  kkt 3.59e-02  (3 s, dual cap 0)
+  [ 3/11] E07  完成（累计 153 s）
+  [E10-C1] converged at k = 69: J 5.00421  gV -3.86e-08  gp -5.30e-09  kkt 9.93e-06  (16 s, dual cap 0)
+  [E10-C2] converged at k = 66: J 5.00421  gV -3.99e-08  gp -5.68e-09  kkt 9.66e-06  (16 s, dual cap 0)
+  [E10-C3] converged at k = 68: J 5.00421  gV -4.12e-08  gp -2.90e-08  kkt 1.14e-05  (16 s, dual cap 0)
+  [E10-OR] converged at k = 10: J 5.00421  gV -8.82e-09  gp -7.24e-09  kkt 1.17e-05  (2 s, dual cap 0)
+  [E10-F20] budget exhausted at k = 20: J 5.91425  gV -2.39e-04  gp -8.39e-03  kkt 5.04e-02  (3 s, dual cap 0)
+  [ 4/11] E10  完成（累计 215 s）
+  [E13-C1] converged at k = 87: J 5.06722  gV -6.31e-08  gp -6.45e-08  kkt 1.12e-05  (17 s, dual cap 0)
+  [E13-C2] converged at k = 54: J 5.06723  gV -1.43e-08  gp +5.63e-09  kkt 3.84e-05  (11 s, dual cap 0)
+  [E13-C3] converged at k = 81: J 5.06722  gV -3.76e-08  gp -1.52e-08  kkt 1.48e-05  (17 s, dual cap 1)
+  [E13-OR] converged at k = 10: J 5.06745  gV -7.09e-09  gp -2.47e-09  kkt 3.42e-06  (2 s, dual cap 0)
+[警告: MMA 对偶在 200 次 Gauss-Seidel 扫描后仍未收敛，本步的乘子不是子问题的解。乘子 [1.97 2.8]，松弛量 [0 0]，线性化约束违反 5.97e-11。] 
+[> 位置：mmaStep (第 218 行)
+位置: polishToFeasible (第 52 行)
+位置: r3U1 (第 24 行)
+位置: r3_gate (第 56 行)] 
+  [E13-F20] budget exhausted at k = 20: J 5.69813  gV -1.76e-04  gp -9.68e-03  kkt 6.77e-02  (3 s, dual cap 0)
+  [ 5/11] E13  完成（累计 273 s）
+  [E16-C1] converged at k = 42: J 5.04739  gV -2.38e-07  gp -5.13e-08  kkt 6.32e-05  (7 s, dual cap 0)
+  [E16-C2] converged at k = 90: J 5.04742  gV -1.22e-07  gp -5.58e-09  kkt 7.59e-06  (16 s, dual cap 0)
+  [E16-C3] converged at k = 41: J 5.04741  gV -2.81e-08  gp +8.50e-08  kkt 3.49e-05  (7 s, dual cap 0)
+  [E16-OR] converged at k = 10: J 5.04737  gV -2.38e-08  gp -9.09e-09  kkt 6.41e-06  (2 s, dual cap 0)
+  [E16-F20] budget exhausted at k = 20: J 5.71491  gV -2.31e-04  gp -7.85e-03  kkt 5.95e-02  (3 s, dual cap 0)
+  [ 6/11] E16  完成（累计 317 s）
+  [Sv3-C1] converged at k = 46: J 5.06846  gV -1.23e-07  gp -1.10e-07  kkt 2.32e-05  (9 s, dual cap 0)
+  [Sv3-C2] converged at k = 42: J 5.06847  gV -1.53e-07  gp -2.63e-07  kkt 3.39e-05  (9 s, dual cap 0)
+  [Sv3-C3] converged at k = 42: J 5.06847  gV -1.93e-07  gp -2.32e-07  kkt 2.77e-05  (9 s, dual cap 0)
+  [Sv3-OR] converged at k = 10: J 5.06850  gV -3.07e-08  gp -1.26e-08  kkt 1.09e-05  (2 s, dual cap 0)
+  [Sv3-F20] budget exhausted at k = 20: J 5.65662  gV -9.84e-05  gp -1.10e-02  kkt 4.63e-02  (3 s, dual cap 0)
+  [ 7/11] Sv3  完成（累计 357 s）
+  [Sb1-C1] converged at k = 45: J 5.23668  gV -5.89e-08  gp +1.52e-07  kkt 3.66e-05  (10 s, dual cap 0)
+  [Sb1-C2] converged at k = 40: J 5.23669  gV -7.91e-08  gp +2.13e-07  kkt 4.52e-05  (9 s, dual cap 0)
+  [Sb1-C3] converged at k = 39: J 5.23676  gV -1.12e-07  gp -2.09e-08  kkt 1.07e-05  (9 s, dual cap 0)
+  [Sb1-OR] converged at k = 10: J 5.23668  gV -6.44e-10  gp -4.76e-10  kkt 1.77e-06  (2 s, dual cap 0)
+  [Sb1-F20] budget exhausted at k = 20: J 5.85100  gV -8.51e-05  gp -9.61e-03  kkt 5.17e-02  (3 s, dual cap 0)
+  [ 8/11] Sb1  完成（累计 398 s）
+  [Sb4-C1] converged at k = 44: J 5.00222  gV -2.51e-08  gp +2.01e-07  kkt 5.05e-05  (8 s, dual cap 0)
+  [Sb4-C2] converged at k = 64: J 5.00222  gV -4.24e-08  gp +1.04e-07  kkt 3.35e-05  (12 s, dual cap 0)
+  [Sb4-C3] converged at k = 34: J 5.00222  gV -7.60e-08  gp +2.49e-07  kkt 6.35e-05  (6 s, dual cap 0)
+  [Sb4-OR] converged at k = 10: J 5.00227  gV -2.20e-08  gp -1.08e-08  kkt 9.61e-06  (2 s, dual cap 0)
+  [Sb4-F20] budget exhausted at k = 20: J 5.55927  gV +2.27e-04  gp -8.10e-03  kkt 4.87e-02  (3 s, dual cap 0)
+  [ 9/11] Sb4  完成（累计 438 s）
+  [Sk2-C1] converged at k = 90: J 5.05110  gV -3.61e-07  gp -1.76e-08  kkt 2.51e-05  (17 s, dual cap 0)
+  [Sk2-C2] converged at k = 56: J 5.05108  gV -6.41e-08  gp -8.10e-09  kkt 2.36e-05  (11 s, dual cap 0)
+  [Sk2-C3] converged at k = 42: J 5.05110  gV -2.62e-07  gp -3.39e-08  kkt 5.28e-05  (9 s, dual cap 0)
+  [Sk2-OR] converged at k = 10: J 5.05108  gV -8.26e-09  gp -3.06e-09  kkt 7.35e-06  (2 s, dual cap 0)
+  [Sk2-F20] budget exhausted at k = 20: J 5.61595  gV -1.69e-05  gp -8.98e-03  kkt 4.65e-02  (3 s, dual cap 0)
+  [10/11] Sk2  完成（累计 489 s）
+  [Sk5-C1] converged at k = 41: J 5.08725  gV +4.03e-09  gp -3.80e-08  kkt 5.96e-05  (7 s, dual cap 0)
+  [Sk5-C2] converged at k = 43: J 5.08724  gV -3.38e-08  gp +1.58e-07  kkt 7.39e-05  (8 s, dual cap 1)
+  [Sk5-C3] converged at k = 39: J 5.08724  gV -9.40e-08  gp +1.33e-07  kkt 5.32e-05  (5 s, dual cap 0)
+  [Sk5-OR] converged at k = 10: J 5.08723  gV -1.29e-08  gp -1.41e-08  kkt 1.55e-05  (1 s, dual cap 0)
+[警告: MMA 对偶在 200 次 Gauss-Seidel 扫描后仍未收敛，本步的乘子不是子问题的解。乘子 [5.82 21.7]，松弛量 [0 0]，线性化约束违反 8.94e-05。] 
+[> 位置：mmaStep (第 218 行)
+位置: polishToFeasible (第 52 行)
+位置: r3U1 (第 24 行)
+位置: r3_gate (第 56 行)] 
+  [Sk5-F20] budget exhausted at k = 20: J 5.72796  gV -1.62e-04  gp -1.10e-02  kkt 5.49e-02  (2 s, dual cap 0)
+  [11/11] Sk5  完成（累计 520 s）

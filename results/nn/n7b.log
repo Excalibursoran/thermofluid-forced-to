@@ -1,0 +1,48 @@
+
+thermofluid-forced v1.5.0-dev-ml 〔Claude〕   (<project-root>/<tool>/forced-convection-TO/thermofluid-forced-v1.5.0-ml)
+  src/core      abFilter · abFilterGrad · setPassive · predictors · fileSha256
+  src/physics   abSetupStokes（原样）· abSetupThermofluid（体积热源、固定区域）
+                physThermofluid（状态+诊断）· physThermofluidSens（伴随，含 flowdp 模式）
+                brinkmanAssembly · crispSolve（显式无滑移复算）
+  src/opt       evalDesign（唯一求值链）· evalPredicted（跳过步）· mmaStep（v1.4）· polishToFeasible
+  src/loop      fullOrderRun（P3）· skipRun（P4/P5 跳步与触发）· kktResidual · simpleChannel · crispReanalysis
+  src/experiments  p0_* · p1_* · p2_* · p3_* · p4_perf/diag/report · p5_cells/problem/tune/run/report · p6_fig_setup
+  tools         make_evidence_index（运行索引与图表清单）· make_manifest.sh（全量哈希）
+  src/tests     runAllTests 列出全部测试
+  configs       reference_case（冻结的问题定义）
+
+
+##### 机制对照（第二阶段：I3、I4）#####
+  [I3-MA NN]    1 T J 5.76944 gV -1.67e-01 gp -6.59e-02 kkt 7.47e-02 step 3.7e-02
+  [I3-MA NN]  200 T J 5.06395 gV -2.05e-06 gp -1.87e-06 kkt 1.20e-03 step 9.0e-04
+  [I3-MA NN]  280 T J 5.06382 gV -3.13e-06 gp -2.34e-06 kkt 1.46e-03 step 5.4e-04
+  [I3-MA NN] 收敛 k=280  真实求解 85  跳过 195  J 5.06382  65 s
+  核对 M-A：跳过步上被替换量的误差最大 0.0e+00（应为 0）
+  [I3-MB NN]    1 T J 5.76944 gV -1.67e-01 gp -6.59e-02 kkt 7.47e-02 step 3.7e-02
+  [I3-MB NN]  200 T J 5.05609 gV -2.37e-04 gp +3.01e-02 kkt 5.47e-01 step 1.6e-02
+  [I3-MB NN]  400 T J 5.04498 gV -3.29e-03 gp +5.37e-02 kkt 6.80e-01 step 1.1e-02
+  [I3-MB NN]  600 T J 5.03937 gV -6.51e-04 gp +6.69e-02 kkt 6.79e-01 step 5.3e-03
+  [I3-MB NN] 未收敛 k=600  真实求解 165  跳过 435  J NaN  147 s
+  核对 M-B：跳过步上被替换量的误差最大 0.0e+00（应为 0）
+  NN    I3：收敛=0 k=600 | 真实步压降超限 100%（超限时中位 +4.353%，最大 +6.870%）| 可行最好损失 NaN | 末段 C1/C2/C3 0/0/0 | ε_KKT 末值 6.8e-01
+  NN-A  I3：收敛=1 k=280 | 真实步压降超限   0%（超限时中位 NaN%，最大 -0.000%）| 可行最好损失 +1.22e-04 | 末段 C1/C2/C3 10/1/10 | ε_KKT 末值 1.5e-03
+  NN-B  I3：收敛=0 k=600 | 真实步压降超限 100%（超限时中位 +4.524%，最大 +6.691%）| 可行最好损失 NaN | 末段 C1/C2/C3 0/0/0 | ε_KKT 末值 6.8e-01
+  ANN   I3：收敛=1 k=224 | 真实步压降超限   0%（超限时中位 NaN%，最大 -0.000%）| 可行最好损失 +1.26e-04 | 末段 C1/C2/C3 10/1/10 | ε_KKT 末值 1.2e-03
+  [I4-MA NN]    1 T J 7.15560 gV +2.89e-02 gp +9.38e-02 kkt 5.71e-02 step 2.2e-02
+  [I4-MA NN]  200 T J 5.10661 gV -2.39e-05 gp -5.52e-05 kkt 3.95e-03 step 6.8e-03
+  [I4-MA NN]  400 T J 5.07967 gV -7.50e-06 gp -4.79e-05 kkt 2.39e-03 step 4.0e-03
+  [I4-MA NN]  600 T J 5.07441 gV -4.27e-06 gp -1.74e-05 kkt 2.22e-03 step 3.1e-03
+  [I4-MA NN] 未收敛 k=600  真实求解 165  跳过 435  J NaN  120 s
+  核对 M-A：跳过步上被替换量的误差最大 0.0e+00（应为 0）
+  [I4-MB NN]    1 T J 7.15560 gV +2.89e-02 gp +9.38e-02 kkt 5.71e-02 step 2.2e-02
+  [I4-MB NN]  200 T J 5.09051 gV -6.94e-06 gp +2.07e-03 kkt 2.02e-02 step 4.1e-03
+  [I4-MB NN]  400 T J 5.08835 gV -3.63e-05 gp +5.01e-03 kkt 2.09e-01 step 2.8e-03
+  [I4-MB NN]  600 T J 5.08437 gV -1.51e-04 gp +1.31e-02 kkt 4.26e-01 step 1.6e-03
+  [I4-MB NN] 未收敛 k=600  真实求解 165  跳过 435  J NaN  230 s
+  核对 M-B：跳过步上被替换量的误差最大 0.0e+00（应为 0）
+  NN    I4：收敛=0 k=600 | 真实步压降超限  77%（超限时中位 +0.457%，最大 +1.257%）| 可行最好损失 +1.23e-02 | 末段 C1/C2/C3 0/0/0 | ε_KKT 末值 4.0e-01
+  NN-A  I4：收敛=0 k=600 | 真实步压降超限   0%（超限时中位 NaN%，最大 -0.001%）| 可行最好损失 +2.17e-03 | 末段 C1/C2/C3 10/0/10 | ε_KKT 末值 2.2e-03
+  NN-B  I4：收敛=0 k=600 | 真实步压降超限  77%（超限时中位 +0.453%，最大 +1.308%）| 可行最好损失 +6.41e-03 | 末段 C1/C2/C3 0/1/0 | ε_KKT 末值 4.3e-01
+  ANN   I4：收敛=0 k=600 | 真实步压降超限   0%（超限时中位 NaN%，最大 +0.001%）| 可行最好损失 +1.58e-03 | 末段 C1/C2/C3 10/0/10 | ε_KKT 末值 3.7e-03
+
+##### 完成 2026-10-03 15:27:48 #####

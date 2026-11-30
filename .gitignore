@@ -1,0 +1,37 @@
+# Binary data and working files are not tracked. Fixtures needed to reproduce
+# the reported numbers are re-included below with ! rules.
+
+# Results: only text tables/logs are tracked.
+results/**/*.f32
+results/**/*.pt
+results/**/*.mat
+results/**/*.npz
+results/**/*.png
+results/**/*.mp4
+results/**/*.gif
+results/**/*.pdf
+results/**/*.lock
+results/**/*.txt
+results/**/*.py
+
+# Working directories and caches.
+ml/runs/
+**/__pycache__/
+*.pyc
+*.zip
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Fixtures (about 36.6 MB) are part of the published tree.
+!results/P3/initial_designs.mat
+!results/P3/run_I1.mat
+!results/P4/perf_I2_H.mat
+!results/regression/phys_snapshot_Thermofluid.mat
+!results/nn/I1_on_rho.f32
+!results/nn/I1_on_gJ.f32
+!results/nn/I1_on_gd.f32
+!results/nn/dataset_on.json
+!ml/ref/parity.json
+!ml/ref/parity_b8.pt
+!ml/ref/zero_b8.pt

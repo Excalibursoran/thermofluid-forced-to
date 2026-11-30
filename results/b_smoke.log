@@ -1,0 +1,30 @@
+
+thermofluid-forced v1.8.0-dev-backoff 〔Claude〕   (<repo-root>)
+  src/core      abFilter · abFilterGrad · setPassive · predictors · fileSha256
+  src/physics   abSetupStokes（原样）· abSetupThermofluid（体积热源、固定区域）
+                physThermofluid（状态+诊断）· physThermofluidSens（伴随，含 flowdp 模式）
+                brinkmanAssembly · crispSolve（显式无滑移复算）
+  src/opt       evalDesign（唯一求值链）· evalPredicted（跳过步）· mmaStep（v1.4）· polishToFeasible
+  src/loop      fullOrderRun（P3）· skipRun（P4/P5 跳步与触发）· kktResidual · simpleChannel · crispReanalysis
+  src/experiments  p0_* · p1_* · p2_* · p3_* · p4_perf/diag/report · p5_cells/problem/tune/run/report · p6_fig_setup
+                   n1_*–n9_*（N/G 线）· ns_s1_verify · ns_v5_diag · ns_gate0 · ns_gate0_report（S 线）
+                   r3_dataset（S-3 数据）· r3_gate（S-5 关口）· r1r2_support（R1-1、R2-c）（R3 线）
+  src/ns        nsSolve（牛顿/弦，计次计时）· nsConvection · nsThermo · nsFlow · nsCellRe · nsLoadFrames
+  src/r3        r3Problem（参数 → 问题）· r3Samples · r3Run · r3Feasibility · r3Shift · r3Norm
+                r3Database · r3Starts（C0–C3）· r3U1（修复，20 次求解）· r3GateReport
+  tools         make_evidence_index（运行索引与图表清单）· make_manifest.sh（全量哈希）
+  src/tests     runAllTests 列出全部测试
+  configs       reference_case（冻结的问题定义）
+
+  [K-B1 I1-NN m0 NN]    1 T J 7.10300 gV -3.61e-01 gp +5.42e+01 kkt 9.77e-01 step 1.0e-01
+  [K-B1 I1-NN m0 NN]  200 T J 5.08503 gV -3.40e-05 gp -5.78e-03 kkt 5.60e-02 step 6.6e-03
+  [K-B1 I1-NN m0 NN]  400 T J 5.07167 gV -4.14e-05 gp +1.25e-02 kkt 2.69e-01 step 5.5e-03
+  [K-B1 I1-NN m0 NN]  600 T J 5.06657 gV -5.65e-04 gp +2.27e-02 kkt 5.94e-01 step 2.0e-03
+  [K-B1 I1-NN m0 NN] 未收敛 k=600  真实求解 165  跳过 435  J NaN  126 s
+
+K-B1（m = 0 与已存 cl_NN_I1 逐位相同）：xsum 1  gp 1  权重 1  mBack 全 0 1 -> 通过
+  [K-B2 I1-NN m5% 30 steps NN]    1 T J 7.10300 gV -3.61e-01 gp +5.42e+01 kkt 9.77e-01 step 1.0e-01
+  [K-B2 I1-NN m5% 30 steps NN] 未收敛 k=30  真实求解 22  跳过 8  J NaN  3 s
+K-B2（m = 5%，30 步）：跳过步 8，(g_p+1)(1-m) 对 (g_pred+1) 相对差 1.2e-16，真实步 m = 0 1，跳过步 m = 0.05 1，真实步 g_p = 真值 1（核对 2 步）-> 通过
+冒烟 全部通过
+SMOKE_PASS=1

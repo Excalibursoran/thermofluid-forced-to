@@ -1,0 +1,41 @@
+
+thermofluid-forced v1.4.0-dev   (<project-root>/<tool>/thermofluid-forced-v1.1.0)
+  src/core      abFilter · abFilterGrad · setPassive · predictors · fileSha256
+  src/physics   abSetupStokes（原样）· abSetupThermofluid（体积热源、固定区域）
+                physThermofluid（状态+诊断）· physThermofluidSens（伴随，含 flowdp 模式）
+                brinkmanAssembly · crispSolve（显式无滑移复算）
+  src/opt       evalDesign（唯一求值链）· evalPredicted（跳过步）· mmaStep（v1.4）· polishToFeasible
+  src/loop      fullOrderRun（P3）· skipRun（P4/P5 跳步与触发）· kktResidual · simpleChannel · crispReanalysis
+  src/experiments  p0_* · p1_* · p2_* · p3_* · p4_perf/diag/report · p5_cells/problem/tune/run/report · p6_fig_setup
+  tools         make_evidence_index（运行索引与图表清单）· make_manifest.sh（全量哈希）
+  src/tests     runAllTests 列出全部测试
+  configs       reference_case（冻结的问题定义）
+
+
+########## P5b · 组合实验：间隔 2 × 移动限（成本 = 真实求解当量）##########
+
+K2（F 取自 K2 格）
+  F   I1: 收敛 真实 240 跳过   0 比   NaN 损失  8.1e-07 |  I2: 收敛 真实 375 跳过   0 比   NaN 损失  2.4e-07 |  I3: 收敛 真实 174 跳过   0 比   NaN 损失  0.0e+00 |  I4: 收敛 真实 316 跳过   0 比   NaN 损失  2.2e-07 |
+  H   I1: 收敛 真实 176 跳过 156 比 0.951 损失  1.3e-06 |  I2: 收敛 真实 213 跳过 193 比 0.740 损失  1.2e-04 |  I3: 收敛 真实 123 跳过 103 比 0.905 损失  7.6e-06 |  I4: 收敛 真实 211 跳过 191 比 0.870 损失  2.7e-07 |  → 达标 2/4（r=0.19: 4，r=0.5: 1）
+  HT  I1: 收敛 真实 191 跳过 171 比 1.035 损失  1.6e-07 |  I2: 收敛 真实 277 跳过 257 比 0.968 损失  1.5e-07 |  I3: 收敛 真实 116 跳过  96 比 0.851 损失  2.6e-06 |  I4: 收敛 真实 246 跳过 226 比 1.018 损失  4.0e-08 |  → 达标 1/4（r=0.19: 2，r=0.5: 0）
+
+K2mv05（F 取自 mv05 格）
+  F   I1: 收敛 真实 309 跳过   0 比   NaN 损失  1.7e-06 |  I2: 收敛 真实 484 跳过   0 比   NaN 损失  1.7e-07 |  I3: 收敛 真实 233 跳过   0 比   NaN 损失  0.0e+00 |  I4: 收敛 真实 407 跳过   0 比   NaN 损失  1.6e-07 |
+  H   I1: 收敛 真实 193 跳过 173 比 0.812 损失  4.4e-05 |  I2: 收敛 真实 247 跳过 227 比 0.667 损失  5.9e-05 |  I3: 未收 真实 310 跳过 290 比 1.747 损失      NaN |  I4: 收敛 真实 254 跳过 234 比 0.817 损失  1.3e-05 |  → 达标 3/4（r=0.19: 3，r=0.5: 1）  **有效**
+  HT  I1: 收敛 真实 205 跳过 185 比 0.864 损失  1.7e-06 |  I2: 未收 真实 310 跳过 290 比 0.841 损失      NaN |  I3: 收敛 真实 154 跳过 134 比 0.854 损失 -1.8e-09 |  I4: 收敛 真实 271 跳过 251 比 0.872 损失  1.0e-07 |  → 达标 3/4（r=0.19: 3，r=0.5: 0）  **有效**
+
+K2mv20（F 取自 mv20 格）
+  F   I1: 收敛 真实 263 跳过   0 比   NaN 损失  3.7e-07 |  I2: 收敛 真实 346 跳过   0 比   NaN 损失  2.9e-07 |  I3: 收敛 真实 168 跳过   0 比   NaN 损失  0.0e+00 |  I4: 收敛 真实 298 跳过   0 比   NaN 损失  2.7e-07 |
+  H   I1: 收敛 真实 150 跳过 130 比 0.736 损失  1.0e-04 |  I2: 未收 真实 310 跳过 290 比 1.177 损失      NaN |  I3: 收敛 真实 109 跳过  89 比 0.826 损失  8.9e-06 |  I4: 收敛 真实 155 跳过 135 比 0.672 损失  5.3e-05 |  → 达标 3/4（r=0.19: 3，r=0.5: 2）  **有效**
+  HT  I1: 收敛 真实 200 跳过 180 比 0.990 损失  1.1e-07 |  I2: 收敛 真实 251 跳过 231 比 0.949 损失  1.2e-06 |  I3: 收敛 真实 111 跳过  91 比 0.842 损失  2.6e-06 |  I4: 收敛 真实 234 跳过 214 比 1.026 损失  8.6e-08 |  → 达标 1/4（r=0.19: 3，r=0.5: 0）
+
+判定：
+  C1 间隔 2 × 移动限 0.05 使 H 有效：成立（达标 3/4）
+  C2 泰勒压降值在间隔 2 下改善 H（三格 HT 成本比中位都更低）：**不成立**（H→HT：K2 0.888→0.993，K2mv05 0.814→0.859，K2mv20 0.781→0.969）
+  C3 移动限 0.2 更差（K2mv20 的 H 成本比中位高于 K2）：**不成立**（0.781 vs 0.888）
+  有效的（格, 方法）：
+     K2mv05 × H
+     K2mv05 × HT
+     K2mv20 × H
+
+saved -> results\P5\combination_P5b.mat

@@ -1,0 +1,1 @@
+Original P6 run interrupted at iteration 50 on 2026-10-08 after the first two runs converged but failed the coarse-to-fine passive-mask assertion. No completed terminal state or result MAT was produced. The attempt output is preserved in scenario_runs.log. The registered recovery rule will rerun this same scenario once after the geometry-mapped fine-grid preflight.

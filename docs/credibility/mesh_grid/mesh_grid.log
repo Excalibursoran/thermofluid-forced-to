@@ -1,0 +1,27 @@
+P6 mesh grid started 2026-10-08 14:07:39 | MATLAB 24.2.0.3212159 (R2024b) Update 9 | threads 3 | meshes [96 144 192]
+  [MESH_096]    1  J 7.10300  gV -3.61e-01  gp +5.42e+01  kkt 9.77e-01  step 1.0e-01  grey 1.000  lam [1e+03 1.03e+03]  -- -- -- 
+  [MESH_096]   50  J 5.13506  gV -9.67e-05  gp -3.81e-04  kkt 6.52e-03  step 1.5e-02  grey 0.076  lam [0.463 0.806]  C1 -- C3 
+  [MESH_096]  100  J 5.07116  gV -4.35e-05  gp -5.25e-05  kkt 9.09e-04  step 9.4e-03  grey 0.075  lam [0.378 0.827]  C1 -- C3 
+  [MESH_096]  150  J 5.06391  gV -8.66e-06  gp -1.27e-05  kkt 1.99e-04  step 5.8e-03  grey 0.077  lam [0.347 0.822]  C1 -- C3 
+  [MESH_096]  200  J 5.06338  gV -1.14e-06  gp -9.80e-07  kkt 6.93e-05  step 1.5e-03  grey 0.078  lam [0.345 0.826]  C1 -- C3 
+  [MESH_096] converged at k = 240: J 5.06321  gV -5.05e-08  gp +3.44e-07  kkt 7.78e-05  (46 s, dual cap 0)
+MESH FAILURE 96 | MATLAB:nonExistentField: 无法识别的字段名称 "massImbalance"。
+  [MESH_144]    1  J 6.68122  gV -3.60e-01  gp +6.12e+01  kkt 9.78e-01  step 1.0e-01  grey 1.000  lam [1e+03 1.03e+03]  -- -- -- 
+P6 mesh grid started 2026-10-08 14:11:18 | MATLAB 24.2.0.3212159 (R2024b) Update 9 | threads 3 | meshes [96 144 192]
+MESH 96 x 48 | converged | conv=1 | k=240 | J 5.063208 | dp 617.805575 | Pe 0.929 (sampled 0.999)
+  [MESH_144]    1  J 6.68122  gV -3.60e-01  gp +6.12e+01  kkt 9.78e-01  step 1.0e-01  grey 1.000  lam [1e+03 1.03e+03]  -- -- -- 
+  [MESH_144]   50  J 5.11433  gV -7.44e-05  gp -4.19e-04  kkt 9.21e-03  step 1.3e-02  grey 0.070  lam [0.416 0.79]  C1 -- C3 
+  [MESH_144]  100  J 5.04268  gV -4.38e-05  gp -8.07e-05  kkt 1.42e-03  step 9.9e-03  grey 0.067  lam [0.371 0.817]  C1 -- C3 
+  [MESH_144]  150  J 5.03006  gV -1.55e-05  gp -1.49e-05  kkt 2.90e-04  step 6.1e-03  grey 0.067  lam [0.332 0.813]  C1 -- C3 
+  [MESH_144]  200  J 5.02865  gV -2.18e-06  gp -1.56e-06  kkt 6.98e-05  step 2.7e-03  grey 0.068  lam [0.317 0.81]  C1 -- C3 
+  [MESH_144] converged at k = 237: J 5.02855  gV -1.81e-07  gp -1.61e-07  kkt 3.29e-05  (115 s, dual cap 0)
+MESH 144 x 72 | converged | conv=1 | k=237 | J 5.028545 | dp 617.805263 | Pe 0.627 (sampled 0.657)
+  [MESH_192]    1  J 6.35308  gV -3.59e-01  gp +6.75e+01  kkt 9.80e-01  step 1.0e-01  grey 1.000  lam [1e+03 1.04e+03]  -- -- -- 
+  [MESH_192]   50  J 5.10852  gV -7.06e-05  gp -4.37e-04  kkt 1.02e-02  step 1.3e-02  grey 0.075  lam [0.412 0.792]  C1 -- -- 
+  [MESH_192]  100  J 5.03036  gV -4.13e-05  gp -8.84e-05  kkt 1.40e-03  step 9.8e-03  grey 0.074  lam [0.38 0.825]  C1 -- C3 
+  [MESH_192]  150  J 5.01603  gV -1.55e-05  gp -1.63e-05  kkt 3.30e-04  step 6.1e-03  grey 0.073  lam [0.34 0.822]  C1 -- C3 
+  [MESH_192]  200  J 5.01391  gV -5.59e-06  gp -6.38e-06  kkt 1.22e-04  step 4.6e-03  grey 0.072  lam [0.324 0.822]  C1 -- C3 
+  [MESH_192]  250  J 5.01289  gV -1.74e-06  gp -9.52e-07  kkt 3.48e-05  step 2.3e-03  grey 0.073  lam [0.317 0.823]  C1 -- C3 
+  [MESH_192] converged at k = 276: J 5.01284  gV -1.50e-07  gp -1.05e-07  kkt 1.53e-05  (177 s, dual cap 0)
+MESH 192 x 96 | converged | conv=1 | k=276 | J 5.012840 | dp 617.805298 | Pe 0.471 (sampled 0.501)
+P6 mesh comparison complete: usable=3/3; 144/192 agreement=1 (dJ 0.313%, ddp 0.000%).

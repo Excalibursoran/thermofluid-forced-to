@@ -1,0 +1,91 @@
+
+thermofluid-forced v1.8.0-dev-backoff 〔Claude〕   (<repo-root>)
+  src/core      abFilter · abFilterGrad · setPassive · predictors · fileSha256
+  src/physics   abSetupStokes（原样）· abSetupThermofluid（体积热源、固定区域）
+                physThermofluid（状态+诊断）· physThermofluidSens（伴随，含 flowdp 模式）
+                brinkmanAssembly · crispSolve（显式无滑移复算）
+  src/opt       evalDesign（唯一求值链）· evalPredicted（跳过步）· mmaStep（v1.4）· polishToFeasible
+  src/loop      fullOrderRun（P3）· skipRun（P4/P5 跳步与触发）· kktResidual · simpleChannel · crispReanalysis
+  src/experiments  p0_* · p1_* · p2_* · p3_* · p4_perf/diag/report · p5_cells/problem/tune/run/report · p6_fig_setup
+                   n1_*–n9_*（N/G 线）· ns_s1_verify · ns_v5_diag · ns_gate0 · ns_gate0_report（S 线）
+                   r3_dataset（S-3 数据）· r3_gate（S-5 关口）· r1r2_support（R1-1、R2-c）（R3 线）
+  src/ns        nsSolve（牛顿/弦，计次计时）· nsConvection · nsThermo · nsFlow · nsCellRe · nsLoadFrames
+  src/r3        r3Problem（参数 → 问题）· r3Samples · r3Run · r3Feasibility · r3Shift · r3Norm
+                r3Database · r3Starts（C0–C3）· r3U1（修复，20 次求解）· r3GateReport
+  tools         make_evidence_index（运行索引与图表清单）· make_manifest.sh（全量哈希）
+  src/tests     runAllTests 列出全部测试
+  configs       reference_case（冻结的问题定义）
+
+  [I2-NN-m0005 NN]    1 T J 7.06523 gV -6.06e-02 gp -5.00e-01 kkt 3.79e-01 step 3.4e-02
+  [I2-NN-m0005 NN]  200 T J 5.14408 gV -2.12e-05 gp -3.89e-03 kkt 4.71e-02 step 4.9e-03
+  [I2-NN-m0005 NN]  400 T J 5.13292 gV -1.13e-04 gp -4.04e-04 kkt 7.95e-02 step 1.2e-03
+  [I2-NN-m0005 NN]  600 T J 5.12511 gV -1.07e-04 gp +8.45e-03 kkt 2.83e-01 step 1.1e-03
+  [I2-NN-m0005 NN] 未收敛 k=600  真实求解 165  跳过 435  J NaN  162 s
+  NN  m0005  I2：未收敛 k=600（真实 165 / 跳过 435）损失 NaN | 真实步压降超限  28% 最大 +0.845% | m 中位 0.0050 | 自身轨迹|dp 误差| 0.0031
+  [I2-NN-m001 NN]    1 T J 7.06523 gV -6.06e-02 gp -5.00e-01 kkt 3.79e-01 step 3.4e-02
+  [I2-NN-m001 NN]  200 T J 5.15632 gV -5.45e-05 gp -1.22e-02 kkt 7.98e-02 step 5.2e-03
+  [I2-NN-m001 NN]  400 T J 5.14575 gV -7.53e-05 gp -8.94e-03 kkt 2.22e-01 step 8.2e-04
+  [I2-NN-m001 NN]  600 T J 5.13734 gV -7.66e-05 gp +4.71e-05 kkt 1.16e-01 step 4.9e-04
+  [I2-NN-m001 NN] 未收敛 k=600  真实求解 165  跳过 435  J NaN  152 s
+  NN  m001   I2：未收敛 k=600（真实 165 / 跳过 435）损失 NaN | 真实步压降超限   0% 最大 +0.005% | m 中位 0.0100 | 自身轨迹|dp 误差| 0.0019
+  [I2-NN-m002 NN]    1 T J 7.06523 gV -6.06e-02 gp -5.00e-01 kkt 3.79e-01 step 3.4e-02
+  [I2-NN-m002 NN]  200 T J 5.17727 gV -7.33e-05 gp -2.83e-02 kkt 9.74e-02 step 4.8e-03
+  [I2-NN-m002 NN]  400 T J 5.16786 gV -9.09e-05 gp -2.64e-02 kkt 4.47e-01 step 1.1e-03
+  [I2-NN-m002 NN]  600 T J 5.15413 gV -3.53e-05 gp -1.58e-02 kkt 3.17e-01 step 1.1e-03
+  [I2-NN-m002 NN] 未收敛 k=600  真实求解 165  跳过 435  J NaN  158 s
+  NN  m002   I2：未收敛 k=600（真实 165 / 跳过 435）损失 NaN | 真实步压降超限   0% 最大 -1.577% | m 中位 0.0200 | 自身轨迹|dp 误差| 0.0017
+  [I2-NN-m005 NN]    1 T J 7.06523 gV -6.06e-02 gp -5.00e-01 kkt 3.79e-01 step 3.4e-02
+  [I2-NN-m005 NN]  200 T J 5.23514 gV -1.85e-04 gp -7.47e-02 kkt 2.35e-01 step 5.5e-03
+  [I2-NN-m005 NN]  400 T J 5.22668 gV -2.11e-04 gp -7.49e-02 kkt 6.40e-01 step 2.0e-03
+  [I2-NN-m005 NN]  600 T J 5.21260 gV -9.93e-05 gp -6.59e-02 kkt 6.49e-01 step 1.8e-03
+  [I2-NN-m005 NN] 未收敛 k=600  真实求解 165  跳过 435  J NaN  147 s
+  NN  m005   I2：未收敛 k=600（真实 165 / 跳过 435）损失 NaN | 真实步压降超限   0% 最大 -6.552% | m 中位 0.0500 | 自身轨迹|dp 误差| 0.0116
+  [I2-NN-m0107 NN]    1 T J 7.06523 gV -6.06e-02 gp -5.00e-01 kkt 3.79e-01 step 3.4e-02
+  [I2-NN-m0107 NN]  200 T J 5.36693 gV +2.77e-04 gp -1.57e-01 kkt 5.72e-01 step 7.7e-03
+  [I2-NN-m0107 NN]  400 T J 5.35018 gV -1.66e-04 gp -1.57e-01 kkt 7.47e-01 step 3.0e-03
+  [I2-NN-m0107 NN]  600 T J 5.33290 gV -9.55e-05 gp -1.51e-01 kkt 7.42e-01 step 2.9e-03
+  [I2-NN-m0107 NN] 未收敛 k=600  真实求解 165  跳过 435  J NaN  136 s
+  NN  m0107  I2：未收敛 k=600（真实 165 / 跳过 435）损失 NaN | 真实步压降超限   0% 最大 -12.398% | m 中位 0.1070 | 自身轨迹|dp 误差| 0.0403
+  [I2-NN-adapt NN]    1 T J 7.06523 gV -6.06e-02 gp -5.00e-01 kkt 3.79e-01 step 3.4e-02
+  [I2-NN-adapt NN]  200 T J 5.17786 gV -5.70e-05 gp -2.91e-02 kkt 9.32e-02 step 3.4e-03
+  [I2-NN-adapt NN]  400 T J 5.16751 gV -9.03e-05 gp -2.58e-02 kkt 4.42e-01 step 1.1e-03
+  [I2-NN-adapt NN]  600 T J 5.15761 gV -1.82e-05 gp -2.03e-02 kkt 3.76e-01 step 1.8e-03
+  [I2-NN-adapt NN] 未收敛 k=600  真实求解 165  跳过 435  J NaN  140 s
+  NN  adapt  I2：未收敛 k=600（真实 165 / 跳过 435）损失 NaN | 真实步压降超限   0% 最大 -1.150% | m 中位 0.0202 | 自身轨迹|dp 误差| 0.0017
+  [I2-H-m0005 H]    1 T J 7.06523 gV -6.06e-02 gp -5.00e-01 kkt 3.79e-01 step 3.4e-02
+  [I2-H-m0005 H]  200 T J 5.30218 gV +7.19e-03 gp -2.08e-01 kkt 1.30e-01 step 2.0e-02
+  [I2-H-m0005 H]  400 T J 5.25436 gV +4.12e-03 gp -1.80e-01 kkt 1.14e-01 step 2.0e-02
+  [I2-H-m0005 H]  600 T J 5.25186 gV +1.54e-03 gp -1.79e-01 kkt 1.21e-01 step 2.2e-02
+  [I2-H-m0005 H] 未收敛 k=600  真实求解 165  跳过 435  J NaN  93 s
+  H   m0005  I2：未收敛 k=600（真实 165 / 跳过 435）损失 NaN | 真实步压降超限  49% 最大 +22.613% | m 中位 0.0050 | 自身轨迹|dp 误差| 0.2650
+  [I2-H-m001 H]    1 T J 7.06523 gV -6.06e-02 gp -5.00e-01 kkt 3.79e-01 step 3.4e-02
+  [I2-H-m001 H]  200 T J 5.30680 gV +8.00e-03 gp -2.12e-01 kkt 1.34e-01 step 2.1e-02
+  [I2-H-m001 H]  400 T J 5.25491 gV +4.55e-03 gp -1.81e-01 kkt 1.22e-01 step 2.0e-02
+  [I2-H-m001 H]  600 T J 5.25249 gV +1.66e-03 gp -1.80e-01 kkt 1.20e-01 step 2.2e-02
+  [I2-H-m001 H] 未收敛 k=600  真实求解 165  跳过 435  J NaN  96 s
+  H   m001   I2：未收敛 k=600（真实 165 / 跳过 435）损失 NaN | 真实步压降超限  49% 最大 +21.887% | m 中位 0.0100 | 自身轨迹|dp 误差| 0.2626
+  [I2-H-m002 H]    1 T J 7.06523 gV -6.06e-02 gp -5.00e-01 kkt 3.79e-01 step 3.4e-02
+  [I2-H-m002 H]  200 T J 5.30346 gV +7.97e-03 gp -2.09e-01 kkt 1.35e-01 step 2.1e-02
+  [I2-H-m002 H]  400 T J 5.25338 gV +4.70e-03 gp -1.80e-01 kkt 1.18e-01 step 2.0e-02
+  [I2-H-m002 H]  600 T J 5.25131 gV +2.60e-03 gp -1.80e-01 kkt 1.10e-01 step 2.2e-02
+  [I2-H-m002 H] 未收敛 k=600  真实求解 165  跳过 435  J NaN  95 s
+  H   m002   I2：未收敛 k=600（真实 165 / 跳过 435）损失 NaN | 真实步压降超限  50% 最大 +20.480% | m 中位 0.0200 | 自身轨迹|dp 误差| 0.2548
+  [I2-H-m005 H]    1 T J 7.06523 gV -6.06e-02 gp -5.00e-01 kkt 3.79e-01 step 3.4e-02
+  [I2-H-m005 H]  200 T J 5.30091 gV +8.48e-03 gp -2.05e-01 kkt 1.41e-01 step 2.1e-02
+  [I2-H-m005 H]  400 T J 5.26084 gV +6.00e-03 gp -1.86e-01 kkt 1.55e-01 step 2.0e-02
+  [I2-H-m005 H]  600 T J 5.25392 gV +2.77e-03 gp -1.82e-01 kkt 1.31e-01 step 2.1e-02
+  [I2-H-m005 H] 未收敛 k=600  真实求解 165  跳过 435  J NaN  92 s
+  H   m005   I2：未收敛 k=600（真实 165 / 跳过 435）损失 NaN | 真实步压降超限  50% 最大 +20.757% | m 中位 0.0500 | 自身轨迹|dp 误差| 0.2427
+  [I2-H-m0107 H]    1 T J 7.06523 gV -6.06e-02 gp -5.00e-01 kkt 3.79e-01 step 3.4e-02
+  [I2-H-m0107 H]  200 T J 5.19260 gV +1.10e-02 gp -1.06e-01 kkt 1.28e-01 step 2.1e-02
+  [I2-H-m0107 H]  400 T J 5.18667 gV +4.55e-03 gp -1.10e-01 kkt 5.79e-01 step 1.4e-02
+  [I2-H-m0107 H]  600 T J 5.16134 gV -1.89e-04 gp -9.27e-02 kkt 6.47e-01 step 3.7e-03
+  [I2-H-m0107 H] 未收敛 k=600  真实求解 165  跳过 435  J NaN  90 s
+  H   m0107  I2：未收敛 k=600（真实 165 / 跳过 435）损失 NaN | 真实步压降超限  10% 最大 +4.291% | m 中位 0.1070 | 自身轨迹|dp 误差| 0.0487
+  [I2-H-adapt H]    1 T J 7.06523 gV -6.06e-02 gp -5.00e-01 kkt 3.79e-01 step 3.4e-02
+  [I2-H-adapt H]  200 T J 5.33222 gV +1.22e-03 gp -1.95e-01 kkt 5.26e-01 step 7.9e-03
+  [I2-H-adapt H]  400 T J 5.37009 gV -2.32e-05 gp -2.27e-01 kkt 7.58e-01 step 3.5e-03
+  [I2-H-adapt H]  600 T J 5.36985 gV +6.12e-04 gp -2.28e-01 kkt 5.90e-01 step 1.3e-02
+  [I2-H-adapt H] 未收敛 k=600  真实求解 165  跳过 435  J NaN  84 s
+  H   adapt  I2：未收敛 k=600（真实 165 / 跳过 435）损失 NaN | 真实步压降超限   1% 最大 +6.300% | m 中位 0.2476 | 自身轨迹|dp 误差| 0.0590
+RUN_DONE I2

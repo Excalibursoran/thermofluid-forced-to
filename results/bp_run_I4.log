@@ -1,0 +1,43 @@
+
+thermofluid-forced v1.8.0-dev-backoff 〔Claude〕   (<repo-root>)
+  src/core      abFilter · abFilterGrad · setPassive · predictors · fileSha256
+  src/physics   abSetupStokes（原样）· abSetupThermofluid（体积热源、固定区域）
+                physThermofluid（状态+诊断）· physThermofluidSens（伴随，含 flowdp 模式）
+                brinkmanAssembly · crispSolve（显式无滑移复算）
+  src/opt       evalDesign（唯一求值链）· evalPredicted（跳过步）· mmaStep（v1.4）· polishToFeasible
+  src/loop      fullOrderRun（P3）· skipRun（P4/P5 跳步与触发）· kktResidual · simpleChannel · crispReanalysis
+  src/experiments  p0_* · p1_* · p2_* · p3_* · p4_perf/diag/report · p5_cells/problem/tune/run/report · p6_fig_setup
+                   n1_*–n9_*（N/G 线）· ns_s1_verify · ns_v5_diag · ns_gate0 · ns_gate0_report（S 线）
+                   r3_dataset（S-3 数据）· r3_gate（S-5 关口）· r1r2_support（R1-1、R2-c）（R3 线）
+  src/ns        nsSolve（牛顿/弦，计次计时）· nsConvection · nsThermo · nsFlow · nsCellRe · nsLoadFrames
+  src/r3        r3Problem（参数 → 问题）· r3Samples · r3Run · r3Feasibility · r3Shift · r3Norm
+                r3Database · r3Starts（C0–C3）· r3U1（修复，20 次求解）· r3GateReport
+  tools         make_evidence_index（运行索引与图表清单）· make_manifest.sh（全量哈希）
+  src/tests     runAllTests 列出全部测试
+  configs       reference_case（冻结的问题定义）
+
+  [I4-NN-m002-全程 NN]    1 T J 7.15560 gV +2.89e-02 gp +1.16e-01 kkt 5.74e-02 step 2.3e-02
+  [I4-NN-m002-全程 NN]  200 T J 5.17285 gV -8.08e-05 gp -1.57e-02 kkt 1.86e-01 step 3.9e-03
+  [I4-NN-m002-全程 NN]  400 T J 5.16469 gV -1.29e-05 gp -1.06e-02 kkt 2.57e-01 step 7.4e-04
+  [I4-NN-m002-全程 NN]  600 T J 5.15613 gV -5.35e-05 gp -1.40e-03 kkt 1.13e-01 step 6.7e-04
+  [I4-NN-m002-全程 NN] 未收敛 k=600  真实求解 165  跳过 435  J NaN  152 s
+  NN m002   I4（全程）：未收敛 k=600（真实 165 / 跳过 435）J NaN | 真实步超限：收紧上限   0%，原上限   0% | m 中位 0.0200 末 0.0200 | 自身轨迹|dp 误差| 0.0100
+  [I4-F_m-m002]    1  J 7.15560  gV +2.89e-02  gp +1.16e-01  kkt 5.74e-02  step 2.3e-02  grey 0.137  lam [1e+03 1e+03]  -- -- -- 
+  [I4-F_m-m002]  200  J 5.08082  gV -7.80e-06  gp -6.25e-06  kkt 1.92e-04  step 3.5e-03  grey 0.077  lam [0.356 0.833]  C1 -- C3 
+  [I4-F_m-m002] converged at k = 326: J 5.08004  gV -2.04e-07  gp -9.35e-08  kkt 1.73e-05  (58 s, dual cap 0)
+  [I4-NN-m005-全程 NN]    1 T J 7.15560 gV +2.89e-02 gp +1.51e-01 kkt 5.78e-02 step 2.3e-02
+  [I4-NN-m005-全程 NN]  200 T J 5.23934 gV -2.20e-04 gp -3.83e-02 kkt 3.47e-01 step 7.1e-03
+  [I4-NN-m005-全程 NN]  400 T J 5.23031 gV -1.43e-04 gp -3.43e-02 kkt 4.79e-01 step 1.3e-03
+  [I4-NN-m005-全程 NN]  600 T J 5.21448 gV -8.73e-06 gp -2.30e-02 kkt 4.17e-01 step 1.8e-03
+  [I4-NN-m005-全程 NN] 未收敛 k=600  真实求解 165  跳过 435  J NaN  173 s
+  NN m005   I4（全程）：未收敛 k=600（真实 165 / 跳过 435）J NaN | 真实步超限：收紧上限   0%，原上限   0% | m 中位 0.0500 末 0.0500 | 自身轨迹|dp 误差| 0.0240
+  [I4-F_m-m005]    1  J 7.15560  gV +2.89e-02  gp +1.51e-01  kkt 5.78e-02  step 2.3e-02  grey 0.137  lam [1e+03 1e+03]  -- -- -- 
+  [I4-F_m-m005]  200  J 5.10759  gV -1.81e-05  gp -1.48e-05  kkt 2.67e-04  step 5.5e-03  grey 0.076  lam [0.422 0.862]  C1 -- C3 
+  [I4-F_m-m005] converged at k = 280: J 5.10638  gV -1.42e-07  gp -4.82e-08  kkt 2.71e-05  (52 s, dual cap 0)
+  [I4-NN-adapt-全程 NN]    1 T J 7.15560 gV +2.89e-02 gp +9.38e-02 kkt 5.71e-02 step 2.2e-02
+  [I4-NN-adapt-全程 NN]  200 T J 5.18294 gV -5.94e-05 gp -1.67e-02 kkt 2.11e-01 step 2.6e-03
+  [I4-NN-adapt-全程 NN]  400 T J 5.17343 gV -1.16e-05 gp -1.16e-02 kkt 2.79e-01 step 7.3e-04
+  [I4-NN-adapt-全程 NN]  600 T J 5.16700 gV -5.66e-05 gp -4.10e-03 kkt 1.38e-01 step 6.3e-04
+  [I4-NN-adapt-全程 NN] 未收敛 k=600  真实求解 165  跳过 435  J NaN  135 s
+  NN adapt  I4（全程）：未收敛 k=600（真实 165 / 跳过 435）J NaN | 真实步超限：收紧上限   0%，原上限   0% | m 中位 0.0219 末 0.0237 | 自身轨迹|dp 误差| 0.0112
+RUN_DONE I4

@@ -1,0 +1,42 @@
+
+thermofluid-forced v1.2.0-dev   (<project-root>/<tool>/thermofluid-forced-v1.1.0)
+  src/core      abFilter · abFilterGrad · setPassive · predictors · fileSha256
+  src/physics   abSetupStokes（原样）· abSetupThermofluid（体积热源、固定区域）
+                physThermofluid（状态+诊断）· physThermofluidSens（伴随，含 flowdp 模式）
+                brinkmanAssembly · crispSolve（显式无滑移复算）
+  src/opt       evalDesign（唯一求值链）· mmaStep（v1.4）· polishToFeasible（2026-09-19 改用 evalDesign）
+  src/loop      fullOrderRun（P3 全求解）· kktResidual · simpleChannel · crispReanalysis
+  src/experiments  p0_* · p1_* · p2_taylor_export · p3_simple · p3_run · p3_report
+  src/tests     runAllTests 列出全部测试
+  configs       reference_case（冻结的问题定义）
+
+  [I3-diag H]    1 T J 5.76944 gV -1.67e-01 gp -6.59e-02 kkt 7.47e-02 step 3.7e-02
+  [I3-diag H]  200 T J 5.15261 gV +9.12e-04 gp -7.86e-02 kkt 3.18e-02 step 2.0e-02
+  [I3-diag H]  400 T J 5.15166 gV +3.19e-04 gp -7.73e-02 kkt 2.86e-02 step 2.1e-02
+  [I3-diag H]  600 T J 5.15129 gV +1.94e-04 gp -7.71e-02 kkt 2.76e-02 step 2.1e-02
+  [I3-diag H] 未收敛 k=600  真实求解 165  跳过 435  J NaN  152 s
+  [I3-diag L]    1 T J 5.76944 gV -1.67e-01 gp -6.59e-02 kkt 7.47e-02 step 3.7e-02
+  [I3-diag L]  200 T J 5.10160 gV -1.71e-04 gp -1.34e-03 kkt 6.14e-03 step 5.7e-03
+  [I3-diag L]  400 T J 5.15241 gV -2.57e-03 gp +4.79e-02 kkt 2.38e-01 step 1.5e-02
+  [I3-diag L]  600 T J 7.63121 gV -1.01e-02 gp +1.09e+00 kkt 1.27e-01 step 2.3e-02
+  [I3-diag L] 未收敛 k=600  真实求解 165  跳过 435  J NaN  169 s
+  [I3-diag P]    1 T J 5.76944 gV -1.67e-01 gp -6.59e-02 kkt 7.47e-02 step 3.7e-02
+  [I3-diag P]  200 T J 5.15396 gV -7.91e-04 gp +2.04e-03 kkt 1.26e-02 step 8.1e-03
+  [I3-diag P]  400 T J 5.19503 gV -3.62e-03 gp +2.77e-01 kkt 3.44e-01 step 4.1e-02
+  [I3-diag P]  600 T J 7.21826 gV -1.45e-02 gp +7.14e-01 kkt 1.65e-01 step 3.2e-02
+  [I3-diag P] 未收敛 k=600  真实求解 165  跳过 435  J NaN  166 s
+  [I3-diag AH]    1 T J 5.76944 gV -1.67e-01 gp -6.59e-02 kkt 7.47e-02 step 3.7e-02
+  [I3-diag AH]  200 T J 5.07236 gV -3.06e-05 gp -1.45e-03 kkt 1.10e-02 step 1.1e-02
+  [I3-diag AH]  400 T J 5.07182 gV -8.81e-05 gp -9.99e-04 kkt 1.13e-02 step 1.0e-02
+  [I3-diag AH]  600 T J 5.07189 gV -9.83e-05 gp -9.67e-04 kkt 1.13e-02 step 1.0e-02
+  [I3-diag AH] 未收敛 k=600  真实求解 165  跳过 435  J NaN  255 s
+  [I3-diag AL]    1 T J 5.76944 gV -1.67e-01 gp -6.59e-02 kkt 7.47e-02 step 3.7e-02
+  [I3-diag AL]  200 T J 5.08986 gV -7.49e-04 gp -5.53e-03 kkt 2.94e-02 step 1.3e-02
+  [I3-diag AL]  400 T J 5.09344 gV -3.47e-04 gp -2.65e-03 kkt 4.34e-02 step 1.0e-02
+  [I3-diag AL]  600 T J 5.07584 gV -3.31e-04 gp -3.29e-03 kkt 1.54e-02 step 6.8e-03
+  [I3-diag AL] 未收敛 k=600  真实求解 165  跳过 435  J NaN  242 s
+  [I3-diag AP]    1 T J 5.76944 gV -1.67e-01 gp -6.59e-02 kkt 7.47e-02 step 3.7e-02
+  [I3-diag AP]  200 T J 5.09313 gV -8.31e-04 gp -8.07e-03 kkt 2.87e-02 step 1.2e-02
+  [I3-diag AP]  400 T J 5.09897 gV -9.11e-04 gp -8.41e-03 kkt 5.22e-02 step 1.2e-02
+  [I3-diag AP]  600 T J 5.09131 gV -3.40e-04 gp -2.55e-03 kkt 4.93e-02 step 8.7e-03
+  [I3-diag AP] 未收敛 k=600  真实求解 165  跳过 435  J NaN  236 s

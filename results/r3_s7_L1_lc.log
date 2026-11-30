@@ -1,0 +1,344 @@
+
+thermofluid-forced v1.7.0-dev-r3 〔Claude〕   (<frozen-copy>)
+  src/core      abFilter · abFilterGrad · setPassive · predictors · fileSha256
+  src/physics   abSetupStokes（原样）· abSetupThermofluid（体积热源、固定区域）
+                physThermofluid（状态+诊断）· physThermofluidSens（伴随，含 flowdp 模式）
+                brinkmanAssembly · crispSolve（显式无滑移复算）
+  src/opt       evalDesign（唯一求值链）· evalPredicted（跳过步）· mmaStep（v1.4）· polishToFeasible
+  src/loop      fullOrderRun（P3）· skipRun（P4/P5 跳步与触发）· kktResidual · simpleChannel · crispReanalysis
+  src/experiments  p0_* · p1_* · p2_* · p3_* · p4_perf/diag/report · p5_cells/problem/tune/run/report · p6_fig_setup
+                   n1_*–n9_*（N/G 线）· ns_s1_verify · ns_v5_diag · ns_gate0 · ns_gate0_report（S 线）
+                   r3_dataset（S-3 数据）· r3_gate（S-5 关口）· r1r2_support（R1-1、R2-c）（R3 线）
+  src/ns        nsSolve（牛顿/弦，计次计时）· nsConvection · nsThermo · nsFlow · nsCellRe · nsLoadFrames
+  src/r3        r3Problem（参数 → 问题）· r3Samples · r3Run · r3Feasibility · r3Shift · r3Norm
+                r3Database · r3Starts（C0–C3）· r3U1（修复，20 次求解）· r3GateReport
+  tools         make_evidence_index（运行索引与图表清单）· make_manifest.sh（全量哈希）
+  src/tests     runAllTests 列出全部测试
+  configs       reference_case（冻结的问题定义）
+
+
+########## R3 S-7：L1 L1a，n = 64，31 个点，2026-10-10 13:48:43 ##########
+  [E01-L1] converged at k = 47: J 5.25181  gV -2.09e-07  gp -1.35e-07  kkt 3.11e-05  (18 s, dual cap 0)
+  [E01-L1a] converged at k = 71: J 5.25179  gV -1.01e-07  gp -4.68e-08  kkt 1.23e-05  (27 s, dual cap 0)
+  [ 1/31] E01  完成（累计 54 s）
+  [E02-L1] converged at k = 40: J 5.17139  gV -3.00e-07  gp +9.66e-07  kkt 1.57e-04  (12 s, dual cap 0)
+  [E02-L1a] converged at k = 42: J 5.17134  gV -1.76e-07  gp -4.77e-08  kkt 1.33e-04  (14 s, dual cap 0)
+  [ 2/31] E02  完成（累计 87 s）
+  [E03-L1] converged at k = 49: J 5.32871  gV -2.61e-07  gp -3.68e-07  kkt 3.27e-05  (24 s, dual cap 0)
+  [E03-L1a] converged at k = 48: J 5.32882  gV -1.37e-08  gp +9.14e-09  kkt 1.36e-05  (24 s, dual cap 0)
+  [ 3/31] E03  完成（累计 145 s）
+  [E04-L1] converged at k = 36: J 5.02649  gV -4.53e-08  gp +8.64e-08  kkt 5.99e-05  (12 s, dual cap 0)
+  [E04-L1a] converged at k = 77: J 5.02650  gV -2.44e-07  gp +1.84e-08  kkt 4.09e-05  (25 s, dual cap 0)
+  [ 4/31] E04  完成（累计 190 s）
+  [E05-L1] converged at k = 53: J 4.99246  gV -8.92e-08  gp +5.05e-09  kkt 1.53e-05  (16 s, dual cap 0)
+  [E05-L1a] converged at k = 119: J 4.99240  gV -4.19e-08  gp -6.02e-09  kkt 5.85e-06  (38 s, dual cap 0)
+  [ 5/31] E05  完成（累计 252 s）
+  [E06-L1] converged at k = 52: J 4.98346  gV -3.57e-07  gp +1.62e-07  kkt 1.20e-04  (16 s, dual cap 0)
+  [E06-L1a] converged at k = 79: J 4.98343  gV -1.93e-08  gp -1.75e-08  kkt 2.38e-05  (22 s, dual cap 0)
+  [ 6/31] E06  完成（累计 296 s）
+  [E07-L1] converged at k = 43: J 5.25899  gV -2.45e-08  gp -2.23e-08  kkt 3.74e-05  (14 s, dual cap 0)
+  [E07-L1a] converged at k = 45: J 5.25899  gV -2.12e-08  gp -2.14e-09  kkt 3.40e-05  (14 s, dual cap 0)
+  [ 7/31] E07  完成（累计 330 s）
+  [E08-L1] converged at k = 52: J 4.96941  gV -1.24e-07  gp +6.94e-07  kkt 1.75e-04  (14 s, dual cap 0)
+  [E08-L1a] converged at k = 60: J 4.96947  gV -6.59e-08  gp +4.99e-08  kkt 6.61e-05  (16 s, dual cap 0)
+  [ 8/31] E08  完成（累计 367 s）
+  [E09-L1] converged at k = 41: J 5.21911  gV -3.68e-09  gp -1.66e-08  kkt 1.86e-05  (17 s, dual cap 0)
+  [E09-L1a] converged at k = 37: J 5.21922  gV -1.99e-08  gp -3.84e-08  kkt 2.40e-05  (18 s, dual cap 0)
+  [ 9/31] E09  完成（累计 411 s）
+  [E10-L1] converged at k = 58: J 5.00421  gV -5.29e-08  gp -2.32e-08  kkt 1.12e-05  (20 s, dual cap 0)
+  [E10-L1a] converged at k = 80: J 5.00421  gV -3.38e-08  gp -9.03e-09  kkt 1.05e-05  (28 s, dual cap 0)
+  [10/31] E10  完成（累计 467 s）
+  [E11-L1] converged at k = 80: J 4.97718  gV -8.11e-09  gp +1.11e-08  kkt 5.96e-05  (21 s, dual cap 0)
+  [E11-L1a] converged at k = 61: J 4.97688  gV -1.27e-07  gp +4.71e-07  kkt 1.19e-04  (16 s, dual cap 0)
+  [11/31] E11  完成（累计 509 s）
+  [E12-L1] converged at k = 55: J 5.08276  gV -3.86e-08  gp +8.75e-08  kkt 7.77e-05  (16 s, dual cap 0)
+  [E12-L1a] converged at k = 43: J 5.08278  gV -6.19e-08  gp -2.53e-08  kkt 1.01e-04  (12 s, dual cap 0)
+  [12/31] E12  完成（累计 544 s）
+  [E13-L1] converged at k = 62: J 5.06723  gV -9.43e-08  gp -2.46e-08  kkt 2.22e-05  (18 s, dual cap 0)
+  [E13-L1a] converged at k = 43: J 5.06723  gV -1.10e-08  gp +5.73e-08  kkt 4.92e-05  (12 s, dual cap 0)
+  [13/31] E13  完成（累计 581 s）
+  [E14-L1] converged at k = 48: J 4.96514  gV -1.13e-07  gp +1.56e-07  kkt 9.78e-05  (13 s, dual cap 0)
+  [E14-L1a] converged at k = 54: J 4.96507  gV -2.19e-08  gp +6.38e-10  kkt 3.21e-05  (15 s, dual cap 0)
+  [14/31] E14  完成（累计 615 s）
+  [E15-L1] converged at k = 41: J 5.07141  gV -2.12e-08  gp +5.15e-09  kkt 4.49e-05  (12 s, dual cap 0)
+  [E15-L1a] converged at k = 41: J 5.07141  gV -5.52e-08  gp -2.99e-08  kkt 5.05e-05  (13 s, dual cap 0)
+  [15/31] E15  完成（累计 646 s）
+  [E16-L1] converged at k = 43: J 5.04744  gV -1.97e-07  gp +2.00e-07  kkt 5.97e-05  (11 s, dual cap 0)
+  [E16-L1a] converged at k = 44: J 5.04741  gV -8.68e-08  gp +3.06e-08  kkt 2.96e-05  (12 s, dual cap 0)
+  [16/31] E16  完成（累计 676 s）
+  [Sv1-L1] converged at k = 50: J 5.15660  gV -3.00e-07  gp -1.80e-09  kkt 5.84e-05  (19 s, dual cap 1)
+[警告: MMA 对偶在 200 次 Gauss-Seidel 扫描后仍未收敛，本步的乘子不是子问题的解。乘子 [12.9 3.34]，松弛量 [0 0]，线性化约束违反 1.42e-14。] 
+[> 位置：mmaStep (第 218 行)
+位置: polishToFeasible (第 52 行)
+位置: r3U1 (第 24 行)
+位置: r3_learned (第 88 行)] 
+  [Sv1-L1a] converged at k = 39: J 5.15689  gV -6.65e-08  gp +5.88e-08  kkt 5.64e-05  (13 s, dual cap 0)
+  [17/31] Sv1  完成（累计 716 s）
+  [Sv2-L1] converged at k = 36: J 5.09890  gV -8.53e-08  gp +1.64e-07  kkt 9.76e-05  (13 s, dual cap 1)
+[警告: MMA 对偶在 200 次 Gauss-Seidel 扫描后仍未收敛，本步的乘子不是子问题的解。乘子 [85.7 80.1]，松弛量 [0 0]，线性化约束违反 1.87e-04。] 
+[> 位置：mmaStep (第 218 行)
+位置: polishToFeasible (第 52 行)
+位置: r3U1 (第 24 行)
+位置: r3_learned (第 88 行)] 
+  [Sv2-L1a] converged at k = 46: J 5.09874  gV -2.95e-07  gp -6.87e-09  kkt 6.57e-05  (14 s, dual cap 0)
+  [18/31] Sv2  完成（累计 751 s）
+  [Sv3-L1] converged at k = 51: J 5.06847  gV -1.01e-07  gp -5.97e-08  kkt 3.69e-05  (15 s, dual cap 0)
+  [Sv3-L1a] converged at k = 46: J 5.06847  gV -1.95e-07  gp -2.65e-07  kkt 2.91e-05  (16 s, dual cap 0)
+  [19/31] Sv3  完成（累计 789 s）
+  [Sv4-L1] converged at k = 39: J 5.04866  gV -7.13e-08  gp -1.12e-07  kkt 4.86e-05  (12 s, dual cap 0)
+  [Sv4-L1a] converged at k = 48: J 5.04867  gV -4.50e-09  gp +1.03e-08  kkt 3.45e-05  (15 s, dual cap 0)
+  [20/31] Sv4  完成（累计 824 s）
+  [Sv5-L1] converged at k = 49: J 5.03930  gV -1.25e-09  gp +1.08e-08  kkt 3.53e-05  (15 s, dual cap 0)
+  [Sv5-L1a] converged at k = 43: J 5.03931  gV -1.17e-07  gp +2.30e-07  kkt 6.24e-05  (13 s, dual cap 0)
+  [21/31] Sv5  完成（累计 859 s）
+  [Sb1-L1] converged at k = 42: J 5.23668  gV -8.49e-08  gp +1.70e-07  kkt 3.97e-05  (16 s, dual cap 0)
+  [Sb1-L1a] converged at k = 39: J 5.23669  gV -3.30e-08  gp +1.66e-07  kkt 3.64e-05  (15 s, dual cap 0)
+  [22/31] Sb1  完成（累计 897 s）
+  [Sb2-L1] converged at k = 42: J 5.15329  gV -1.28e-07  gp +5.64e-07  kkt 1.06e-04  (15 s, dual cap 0)
+  [Sb2-L1a] converged at k = 38: J 5.15326  gV -1.39e-07  gp +2.94e-07  kkt 8.04e-05  (13 s, dual cap 0)
+  [23/31] Sb2  完成（累计 932 s）
+  [Sb3-L1] converged at k = 49: J 5.08006  gV -4.72e-07  gp -1.56e-07  kkt 5.33e-05  (17 s, dual cap 0)
+  [Sb3-L1a] converged at k = 43: J 5.08005  gV -7.98e-08  gp -7.34e-08  kkt 4.52e-05  (14 s, dual cap 0)
+  [24/31] Sb3  完成（累计 971 s）
+  [Sb4-L1] converged at k = 55: J 5.00222  gV -3.54e-08  gp +1.21e-07  kkt 3.83e-05  (17 s, dual cap 0)
+  [Sb4-L1a] converged at k = 38: J 5.00223  gV -1.15e-07  gp +3.26e-07  kkt 6.19e-05  (12 s, dual cap 0)
+  [25/31] Sb4  完成（累计 1007 s）
+  [Sb5-L1] converged at k = 43: J 4.94837  gV -4.43e-07  gp +4.41e-06  kkt 2.84e-04  (13 s, dual cap 0)
+  [Sb5-L1a] converged at k = 41: J 4.94846  gV -1.61e-08  gp +7.65e-09  kkt 4.46e-05  (13 s, dual cap 0)
+  [26/31] Sb5  完成（累计 1039 s）
+  [Sk1-L1] converged at k = 37: J 5.04239  gV -6.13e-08  gp +1.96e-07  kkt 5.44e-05  (12 s, dual cap 0)
+  [Sk1-L1a] converged at k = 45: J 5.04239  gV -1.13e-07  gp +3.79e-07  kkt 6.41e-05  (15 s, dual cap 0)
+  [27/31] Sk1  完成（累计 1074 s）
+  [Sk2-L1] converged at k = 45: J 5.05108  gV -4.84e-08  gp -6.61e-08  kkt 3.68e-05  (15 s, dual cap 0)
+  [Sk2-L1a] converged at k = 45: J 5.05108  gV -1.00e-08  gp +1.56e-08  kkt 4.51e-05  (15 s, dual cap 0)
+  [28/31] Sk2  完成（累计 1111 s）
+  [Sk3-L1] converged at k = 54: J 5.06080  gV -6.11e-08  gp +5.45e-08  kkt 4.44e-05  (18 s, dual cap 0)
+  [Sk3-L1a] converged at k = 64: J 5.06080  gV -5.14e-08  gp -6.19e-08  kkt 1.11e-05  (21 s, dual cap 0)
+  [29/31] Sk3  完成（累计 1156 s）
+  [Sk4-L1] converged at k = 42: J 5.07408  gV +9.01e-09  gp -4.19e-08  kkt 5.61e-05  (14 s, dual cap 0)
+  [Sk4-L1a] converged at k = 37: J 5.07413  gV -1.71e-07  gp +4.22e-07  kkt 1.25e-04  (12 s, dual cap 0)
+  [30/31] Sk4  完成（累计 1189 s）
+  [Sk5-L1] converged at k = 42: J 5.08724  gV +3.30e-10  gp +9.99e-09  kkt 5.01e-05  (14 s, dual cap 0)
+  [Sk5-L1a] converged at k = 42: J 5.08724  gV -1.15e-07  gp +1.27e-07  kkt 4.25e-05  (15 s, dual cap 0)
+  [31/31] Sk5  完成（累计 1225 s）
+
+########## R3 S-7：C1 C2 C3 L1 L1a，n = 32，16 个点，2026-10-10 14:09:09 ##########
+  [E01-C1-n32] converged at k = 81: J 5.25182  gV -3.75e-07  gp -1.45e-07  kkt 2.82e-05  (35 s, dual cap 0)
+  [E01-C2-n32] converged at k = 90: J 5.25203  gV -5.98e-08  gp -2.97e-08  kkt 1.47e-05  (38 s, dual cap 0)
+  [E01-C3-n32] converged at k = 155: J 5.25209  gV -6.80e-08  gp -5.84e-08  kkt 1.65e-05  (64 s, dual cap 0)
+  [E01-L1-n32] converged at k = 61: J 5.25175  gV -1.84e-08  gp -1.54e-09  kkt 4.94e-06  (24 s, dual cap 0)
+  [E01-L1a-n32] converged at k = 98: J 5.25209  gV -9.29e-08  gp -4.20e-08  kkt 1.51e-05  (113 s, dual cap 0)
+  [ 1/16] E01  完成（累计 306 s）
+  [E02-C1-n32] converged at k = 36: J 5.17131  gV -3.75e-08  gp +4.99e-08  kkt 1.66e-05  (27 s, dual cap 0)
+  [E02-C2-n32] converged at k = 42: J 5.17130  gV -6.66e-08  gp +1.46e-08  kkt 1.63e-05  (32 s, dual cap 0)
+  [E02-C3-n32] converged at k = 35: J 5.17131  gV -2.20e-08  gp +2.80e-08  kkt 1.87e-05  (25 s, dual cap 0)
+  [E02-L1-n32] converged at k = 40: J 5.17130  gV -2.29e-08  gp +2.14e-08  kkt 3.56e-05  (27 s, dual cap 0)
+  [E02-L1a-n32] converged at k = 44: J 5.17131  gV -3.02e-07  gp +8.24e-07  kkt 1.08e-04  (24 s, dual cap 0)
+  [ 2/16] E02  完成（累计 479 s）
+  [E03-C1-n32] converged at k = 91: J 5.32881  gV -1.82e-07  gp -9.26e-08  kkt 2.21e-05  (107 s, dual cap 0)
+  [E03-C2-n32] converged at k = 65: J 5.32919  gV -3.55e-07  gp -3.87e-07  kkt 5.12e-05  (83 s, dual cap 1)
+[警告: MMA 对偶在 200 次 Gauss-Seidel 扫描后仍未收敛，本步的乘子不是子问题的解。乘子 [11.2 3.2]，松弛量 [0 0]，线性化约束违反 0.00e+00。] 
+[> 位置：mmaStep (第 218 行)
+位置: polishToFeasible (第 52 行)
+位置: r3U1 (第 24 行)
+位置: r3_learned (第 88 行)] 
+  [E03-C3-n32] converged at k = 88: J 5.32902  gV -3.67e-07  gp -9.04e-07  kkt 6.47e-05  (120 s, dual cap 0)
+  [E03-L1-n32] converged at k = 41: J 5.32881  gV -2.29e-07  gp +2.54e-07  kkt 3.24e-05  (57 s, dual cap 0)
+  [E03-L1a-n32] converged at k = 86: J 5.32891  gV -1.60e-09  gp -8.65e-10  kkt 4.98e-06  (132 s, dual cap 0)
+  [ 3/16] E03  完成（累计 1041 s）
+  [E04-C1-n32] converged at k = 77: J 5.02649  gV -2.76e-07  gp +1.74e-08  kkt 3.33e-05  (68 s, dual cap 0)
+  [E04-C2-n32] converged at k = 110: J 5.02649  gV -2.42e-07  gp +1.25e-08  kkt 1.04e-05  (87 s, dual cap 0)
+  [E04-C3-n32] converged at k = 54: J 5.02653  gV -3.72e-07  gp +2.56e-07  kkt 3.23e-05  (44 s, dual cap 0)
+  [E04-L1-n32] converged at k = 49: J 5.02650  gV -1.74e-08  gp +5.12e-08  kkt 5.44e-05  (45 s, dual cap 0)
+  [E04-L1a-n32] converged at k = 57: J 5.02661  gV -1.97e-09  gp +1.65e-09  kkt 1.73e-05  (55 s, dual cap 0)
+  [ 4/16] E04  完成（累计 1388 s）
+  [E05-C1-n32] converged at k = 151: J 4.99244  gV -3.44e-08  gp +7.21e-10  kkt 5.76e-06  (131 s, dual cap 0)
+  [E05-C2-n32] converged at k = 42: J 4.99250  gV -4.69e-08  gp +1.70e-07  kkt 5.01e-05  (41 s, dual cap 0)
+  [E05-C3-n32] converged at k = 81: J 4.99241  gV -3.89e-09  gp +2.21e-08  kkt 2.31e-05  (58 s, dual cap 0)
+  [E05-L1-n32] converged at k = 150: J 4.99244  gV -2.88e-08  gp -2.17e-09  kkt 3.62e-06  (136 s, dual cap 0)
+  [E05-L1a-n32] converged at k = 146: J 4.99240  gV -1.75e-08  gp +1.03e-08  kkt 1.04e-05  (132 s, dual cap 0)
+  [ 5/16] E05  完成（累计 1934 s）
+  [E06-C1-n32] converged at k = 51: J 4.98347  gV -5.25e-08  gp +6.45e-09  kkt 9.59e-05  (49 s, dual cap 0)
+  [E06-C2-n32] converged at k = 40: J 4.98347  gV -1.17e-07  gp +8.84e-07  kkt 1.58e-04  (41 s, dual cap 0)
+  [E06-C3-n32] converged at k = 95: J 4.98342  gV -2.58e-08  gp -2.95e-08  kkt 5.33e-05  (95 s, dual cap 0)
+  [E06-L1-n32] converged at k = 61: J 4.98344  gV -4.23e-08  gp +2.50e-07  kkt 1.26e-04  (64 s, dual cap 0)
+  [E06-L1a-n32] converged at k = 94: J 4.98342  gV -2.40e-08  gp -3.22e-09  kkt 2.12e-05  (95 s, dual cap 0)
+  [ 6/16] E06  完成（累计 2330 s）
+  [E07-C1-n32] converged at k = 77: J 5.25910  gV -6.21e-08  gp +2.99e-09  kkt 8.15e-06  (97 s, dual cap 0)
+  [E07-C2-n32] converged at k = 57: J 5.25902  gV -2.44e-08  gp -1.29e-08  kkt 6.73e-06  (70 s, dual cap 0)
+  [E07-C3-n32] converged at k = 61: J 5.25899  gV -3.20e-07  gp -5.25e-09  kkt 1.65e-05  (82 s, dual cap 0)
+  [E07-L1-n32] converged at k = 43: J 5.25899  gV -3.05e-08  gp -1.24e-08  kkt 2.86e-05  (57 s, dual cap 0)
+  [E07-L1a-n32] converged at k = 47: J 5.25899  gV -1.78e-07  gp +1.19e-08  kkt 2.71e-05  (60 s, dual cap 0)
+  [ 7/16] E07  完成（累计 2763 s）
+  [E08-C1-n32] converged at k = 46: J 4.96863  gV -8.64e-08  gp +7.23e-08  kkt 1.34e-04  (47 s, dual cap 0)
+  [E08-C2-n32] converged at k = 57: J 4.96940  gV -4.10e-07  gp +1.27e-07  kkt 2.81e-05  (57 s, dual cap 0)
+  [E08-C3-n32] converged at k = 84: J 4.96952  gV -2.23e-07  gp +9.46e-09  kkt 1.17e-04  (82 s, dual cap 0)
+  [E08-L1-n32] converged at k = 41: J 4.96941  gV -2.03e-08  gp -6.92e-08  kkt 9.07e-05  (51 s, dual cap 0)
+  [E08-L1a-n32] converged at k = 47: J 4.96952  gV -6.25e-08  gp +5.24e-07  kkt 1.46e-04  (49 s, dual cap 0)
+  [ 8/16] E08  完成（累计 3101 s）
+  [E09-C1-n32] converged at k = 87: J 5.21941  gV -2.96e-07  gp -9.71e-08  kkt 3.80e-05  (143 s, dual cap 0)
+  [E09-C2-n32] converged at k = 44: J 5.21920  gV -2.86e-08  gp -2.43e-08  kkt 2.26e-05  (67 s, dual cap 0)
+  [E09-C3-n32] converged at k = 37: J 5.21940  gV -1.92e-08  gp -2.18e-08  kkt 2.74e-05  (68 s, dual cap 1)
+[警告: MMA 对偶在 200 次 Gauss-Seidel 扫描后仍未收敛，本步的乘子不是子问题的解。乘子 [11.6 3.37]，松弛量 [0 0]，线性化约束违反 2.49e-14。] 
+[> 位置：mmaStep (第 218 行)
+位置: polishToFeasible (第 52 行)
+位置: r3U1 (第 24 行)
+位置: r3_learned (第 88 行)] 
+  [E09-L1-n32] converged at k = 37: J 5.21955  gV -1.55e-07  gp -1.20e-07  kkt 2.58e-05  (47 s, dual cap 0)
+  [E09-L1a-n32] converged at k = 48: J 5.21920  gV -2.17e-08  gp -3.86e-08  kkt 1.69e-05  (62 s, dual cap 0)
+  [ 9/16] E09  完成（累计 3578 s）
+  [E10-C1-n32] converged at k = 69: J 5.00421  gV -3.86e-08  gp -5.30e-09  kkt 9.93e-06  (76 s, dual cap 0)
+  [E10-C2-n32] converged at k = 84: J 5.00421  gV -2.44e-08  gp -1.12e-08  kkt 1.00e-05  (93 s, dual cap 0)
+  [E10-C3-n32] converged at k = 97: J 5.00421  gV -4.09e-08  gp -2.97e-08  kkt 1.36e-05  (110 s, dual cap 0)
+  [E10-L1-n32] converged at k = 45: J 5.00431  gV -8.59e-08  gp -5.27e-08  kkt 2.03e-05  (56 s, dual cap 1)
+[警告: MMA 对偶在 200 次 Gauss-Seidel 扫描后仍未收敛，本步的乘子不是子问题的解。乘子 [6.2 1.98]，松弛量 [0 0]，线性化约束违反 0.00e+00。] 
+[> 位置：mmaStep (第 218 行)
+位置: polishToFeasible (第 52 行)
+位置: r3U1 (第 24 行)
+位置: r3_learned (第 88 行)] 
+  [E10-L1a-n32] converged at k = 74: J 5.00421  gV -4.17e-08  gp -2.81e-08  kkt 1.27e-05  (79 s, dual cap 0)
+  [10/16] E10  完成（累计 4044 s）
+  [E11-C1-n32] converged at k = 155: J 4.97673  gV -2.89e-07  gp -2.34e-07  kkt 2.22e-05  (130 s, dual cap 0)
+  [E11-C2-n32] converged at k = 231: J 4.97682  gV -1.24e-07  gp +2.27e-08  kkt 1.43e-05  (177 s, dual cap 0)
+  [E11-C3-n32] converged at k = 92: J 4.97698  gV -4.54e-08  gp +1.70e-07  kkt 8.89e-05  (72 s, dual cap 0)
+  [E11-L1-n32] converged at k = 77: J 4.97727  gV -4.24e-09  gp +2.64e-08  kkt 1.94e-05  (62 s, dual cap 0)
+  [E11-L1a-n32] converged at k = 84: J 4.97687  gV -3.05e-09  gp -6.07e-09  kkt 2.81e-05  (66 s, dual cap 0)
+  [11/16] E11  完成（累计 4596 s）
+  [E12-C1-n32] converged at k = 61: J 5.08288  gV -1.29e-08  gp -2.38e-08  kkt 3.09e-05  (50 s, dual cap 0)
+  [E12-C2-n32] converged at k = 58: J 5.08274  gV -3.63e-08  gp -4.85e-09  kkt 4.04e-05  (46 s, dual cap 0)
+  [E12-C3-n32] converged at k = 45: J 5.08276  gV -1.04e-07  gp -4.02e-08  kkt 7.20e-05  (38 s, dual cap 0)
+  [E12-L1-n32] converged at k = 44: J 5.08276  gV -5.93e-08  gp +2.38e-07  kkt 9.52e-05  (35 s, dual cap 0)
+  [E12-L1a-n32] converged at k = 38: J 5.08278  gV -6.61e-08  gp +8.07e-08  kkt 1.14e-04  (32 s, dual cap 0)
+  [12/16] E12  完成（累计 4843 s）
+  [E13-C1-n32] converged at k = 62: J 5.06723  gV -3.55e-08  gp +1.24e-08  kkt 3.46e-05  (51 s, dual cap 0)
+  [E13-C2-n32] converged at k = 44: J 5.06724  gV -2.73e-08  gp +4.23e-08  kkt 5.92e-05  (38 s, dual cap 0)
+  [E13-C3-n32] converged at k = 91: J 5.06722  gV -2.18e-08  gp -7.37e-09  kkt 9.09e-06  (75 s, dual cap 0)
+  [E13-L1-n32] converged at k = 54: J 5.06723  gV +4.05e-08  gp -7.28e-08  kkt 3.13e-05  (47 s, dual cap 0)
+  [E13-L1a-n32] converged at k = 64: J 5.06723  gV -5.18e-08  gp -1.06e-08  kkt 2.01e-05  (55 s, dual cap 0)
+  [13/16] E13  完成（累计 5158 s）
+  [E14-C1-n32] converged at k = 38: J 4.96517  gV -5.24e-07  gp +8.05e-06  kkt 3.55e-04  (28 s, dual cap 0)
+  [E14-C2-n32] converged at k = 36: J 4.96522  gV -1.40e-07  gp +1.18e-06  kkt 1.57e-04  (27 s, dual cap 0)
+  [E14-C3-n32] converged at k = 73: J 4.96509  gV -1.84e-07  gp +4.76e-08  kkt 4.32e-05  (54 s, dual cap 0)
+  [E14-L1-n32] converged at k = 40: J 4.96518  gV -3.93e-07  gp +2.15e-06  kkt 2.07e-04  (28 s, dual cap 0)
+  [E14-L1a-n32] converged at k = 35: J 4.96511  gV -1.54e-07  gp +2.54e-07  kkt 1.53e-04  (26 s, dual cap 0)
+  [14/16] E14  完成（累计 5355 s）
+  [E15-C1-n32] converged at k = 44: J 5.07143  gV -2.04e-07  gp +1.09e-07  kkt 6.02e-05  (17 s, dual cap 0)
+  [E15-C2-n32] converged at k = 38: J 5.07152  gV -4.73e-08  gp +1.01e-07  kkt 7.27e-05  (15 s, dual cap 0)
+  [E15-C3-n32] converged at k = 34: J 5.07143  gV -2.10e-07  gp -2.22e-08  kkt 7.41e-05  (13 s, dual cap 0)
+  [E15-L1-n32] converged at k = 46: J 5.07141  gV -4.56e-08  gp +2.89e-08  kkt 3.64e-05  (17 s, dual cap 0)
+  [E15-L1a-n32] converged at k = 41: J 5.07142  gV -2.79e-07  gp -1.95e-07  kkt 6.12e-05  (14 s, dual cap 0)
+  [15/16] E15  完成（累计 5448 s）
+  [E16-C1-n32] converged at k = 123: J 5.04669  gV -2.71e-10  gp -1.14e-09  kkt 5.55e-06  (38 s, dual cap 0)
+  [E16-C2-n32] converged at k = 128: J 5.04669  gV -8.85e-10  gp -2.78e-09  kkt 1.62e-05  (87 s, dual cap 0)
+  [E16-C3-n32] converged at k = 83: J 5.04741  gV -1.35e-08  gp -9.56e-10  kkt 5.46e-06  (81 s, dual cap 0)
+  [E16-L1-n32] converged at k = 135: J 5.04745  gV -3.46e-07  gp +1.67e-07  kkt 1.44e-05  (126 s, dual cap 0)
+  [E16-L1a-n32] converged at k = 53: J 5.04744  gV -7.46e-08  gp +1.86e-07  kkt 7.06e-05  (48 s, dual cap 0)
+  [16/16] E16  完成（累计 5870 s）
+
+########## R3 S-7：C1 C2 C3 L1 L1a，n = 16，16 个点，2026-10-10 15:46:59 ##########
+  [E01-C1-n16] converged at k = 81: J 5.25182  gV -3.75e-07  gp -1.45e-07  kkt 2.82e-05  (109 s, dual cap 0)
+  [E01-C2-n16] converged at k = 83: J 5.25203  gV -5.93e-08  gp -2.72e-08  kkt 1.45e-05  (128 s, dual cap 0)
+  [E01-C3-n16] converged at k = 148: J 5.25209  gV -6.59e-08  gp -5.21e-08  kkt 1.63e-05  (201 s, dual cap 0)
+  [E01-L1-n16] converged at k = 69: J 5.25203  gV -5.92e-08  gp -3.33e-08  kkt 1.54e-05  (83 s, dual cap 0)
+  [E01-L1a-n16] converged at k = 113: J 5.25209  gV -8.01e-08  gp -4.56e-08  kkt 1.54e-05  (159 s, dual cap 1)
+[警告: MMA 对偶在 200 次 Gauss-Seidel 扫描后仍未收敛，本步的乘子不是子问题的解。乘子 [6.85 2.12]，松弛量 [0 0]，线性化约束违反 5.33e-15。] 
+[> 位置：mmaStep (第 218 行)
+位置: polishToFeasible (第 52 行)
+位置: r3U1 (第 24 行)
+位置: r3_learned (第 88 行)] 
+  [ 1/16] E01  完成（累计 765 s）
+  [E02-C1-n16] converged at k = 36: J 5.17131  gV -3.75e-08  gp +4.99e-08  kkt 1.66e-05  (40 s, dual cap 0)
+  [E02-C2-n16] converged at k = 43: J 5.17130  gV -3.26e-08  gp +6.37e-09  kkt 1.54e-05  (43 s, dual cap 0)
+  [E02-C3-n16] converged at k = 35: J 5.17131  gV -1.21e-08  gp +2.60e-08  kkt 1.64e-05  (34 s, dual cap 0)
+  [E02-L1-n16] converged at k = 36: J 5.17131  gV -1.03e-07  gp +8.43e-08  kkt 2.24e-05  (35 s, dual cap 0)
+  [E02-L1a-n16] converged at k = 36: J 5.17131  gV -1.16e-08  gp +8.30e-09  kkt 1.64e-05  (31 s, dual cap 0)
+  [ 2/16] E02  完成（累计 996 s）
+  [E03-C1-n16] converged at k = 71: J 5.32881  gV -1.33e-07  gp -6.05e-08  kkt 2.65e-05  (91 s, dual cap 0)
+  [E03-C2-n16] converged at k = 71: J 5.32914  gV -3.66e-07  gp -1.66e-07  kkt 3.30e-05  (85 s, dual cap 0)
+  [E03-C3-n16] converged at k = 81: J 5.32902  gV -4.03e-07  gp -1.00e-06  kkt 6.84e-05  (118 s, dual cap 0)
+  [E03-L1-n16] converged at k = 64: J 5.32872  gV -1.04e-07  gp -8.57e-09  kkt 2.29e-05  (97 s, dual cap 1)
+[警告: MMA 对偶在 200 次 Gauss-Seidel 扫描后仍未收敛，本步的乘子不是子问题的解。乘子 [31.1 6.89]，松弛量 [0 0]，线性化约束违反 0.00e+00。] 
+[> 位置：mmaStep (第 218 行)
+位置: polishToFeasible (第 52 行)
+位置: r3U1 (第 24 行)
+位置: r3_learned (第 88 行)] 
+  [E03-L1a-n16] converged at k = 70: J 5.32891  gV -6.93e-09  gp -3.03e-09  kkt 7.59e-06  (112 s, dual cap 0)
+  [ 3/16] E03  完成（累计 1565 s）
+  [E04-C1-n16] converged at k = 42: J 5.02598  gV -5.84e-08  gp +2.69e-07  kkt 7.62e-05  (31 s, dual cap 0)
+  [E04-C2-n16] converged at k = 54: J 5.02598  gV -1.70e-08  gp +3.60e-08  kkt 4.67e-05  (42 s, dual cap 0)
+  [E04-C3-n16] converged at k = 110: J 5.02654  gV -2.06e-08  gp -2.06e-08  kkt 1.59e-05  (80 s, dual cap 0)
+  [E04-L1-n16] converged at k = 66: J 5.02650  gV -1.52e-08  gp +2.82e-08  kkt 4.78e-05  (41 s, dual cap 0)
+  [E04-L1a-n16] converged at k = 81: J 5.02654  gV -5.29e-08  gp -3.30e-08  kkt 2.14e-05  (54 s, dual cap 0)
+  [ 4/16] E04  完成（累计 1846 s）
+  [E05-C1-n16] converged at k = 151: J 4.99244  gV -3.44e-08  gp +7.21e-10  kkt 5.76e-06  (90 s, dual cap 0)
+  [E05-C2-n16] converged at k = 92: J 4.99245  gV -1.50e-10  gp +2.15e-10  kkt 6.32e-06  (53 s, dual cap 0)
+  [E05-C3-n16] converged at k = 90: J 4.99241  gV -2.80e-08  gp +1.47e-09  kkt 1.32e-05  (51 s, dual cap 0)
+  [E05-L1-n16] converged at k = 118: J 4.99245  gV -8.96e-11  gp +3.88e-10  kkt 5.87e-06  (71 s, dual cap 0)
+  [E05-L1a-n16] converged at k = 41: J 4.99312  gV -8.62e-08  gp +7.96e-07  kkt 8.95e-05  (24 s, dual cap 0)
+  [ 5/16] E05  完成（累计 2170 s）
+  [E06-C1-n16] converged at k = 51: J 4.98347  gV -5.25e-08  gp +6.45e-09  kkt 9.59e-05  (33 s, dual cap 0)
+  [E06-C2-n16] converged at k = 53: J 4.98347  gV -5.12e-08  gp -3.55e-08  kkt 9.02e-05  (34 s, dual cap 0)
+  [E06-C3-n16] converged at k = 105: J 4.98343  gV -2.76e-08  gp -2.51e-08  kkt 4.14e-05  (81 s, dual cap 0)
+  [E06-L1-n16] converged at k = 50: J 4.98346  gV -3.35e-08  gp +1.21e-07  kkt 1.11e-04  (41 s, dual cap 0)
+  [E06-L1a-n16] converged at k = 67: J 4.98343  gV -2.33e-08  gp -2.05e-08  kkt 2.79e-05  (47 s, dual cap 0)
+  [ 6/16] E06  完成（累计 2438 s）
+  [E07-C1-n16] converged at k = 77: J 5.25910  gV -6.21e-08  gp +2.99e-09  kkt 8.15e-06  (65 s, dual cap 0)
+  [E07-C2-n16] converged at k = 48: J 5.25910  gV -7.48e-08  gp -8.03e-09  kkt 3.07e-05  (38 s, dual cap 0)
+  [E07-C3-n16] converged at k = 65: J 5.25899  gV -2.50e-07  gp +1.02e-08  kkt 1.23e-05  (51 s, dual cap 0)
+  [E07-L1-n16] converged at k = 66: J 5.25899  gV -1.08e-07  gp -1.61e-08  kkt 7.77e-06  (56 s, dual cap 0)
+  [E07-L1a-n16] converged at k = 43: J 5.25899  gV -4.22e-08  gp +3.54e-08  kkt 4.31e-05  (32 s, dual cap 0)
+  [ 7/16] E07  完成（累计 2718 s）
+  [E08-C1-n16] converged at k = 46: J 4.96863  gV -8.64e-08  gp +7.23e-08  kkt 1.34e-04  (29 s, dual cap 0)
+  [E08-C2-n16] converged at k = 43: J 4.96864  gV -1.10e-07  gp +8.42e-07  kkt 1.74e-04  (27 s, dual cap 0)
+  [E08-C3-n16] converged at k = 91: J 4.96950  gV -6.06e-08  gp -2.79e-08  kkt 1.06e-04  (55 s, dual cap 0)
+  [E08-L1-n16] converged at k = 53: J 4.96945  gV -6.60e-08  gp +6.69e-07  kkt 1.90e-04  (33 s, dual cap 0)
+  [E08-L1a-n16] converged at k = 57: J 4.96951  gV -5.80e-08  gp +1.74e-08  kkt 4.95e-05  (34 s, dual cap 0)
+  [ 8/16] E08  完成（累计 2930 s）
+  [E09-C1-n16] converged at k = 68: J 5.21992  gV -3.11e-07  gp -3.03e-07  kkt 5.26e-05  (65 s, dual cap 0)
+  [E09-C2-n16] converged at k = 72: J 5.21943  gV -3.10e-07  gp -3.13e-07  kkt 6.50e-05  (71 s, dual cap 0)
+  [E09-C3-n16] converged at k = 105: J 5.21920  gV -8.57e-08  gp -7.16e-08  kkt 2.40e-05  (115 s, dual cap 0)
+  [E09-L1-n16] converged at k = 65: J 5.21942  gV -2.90e-07  gp -6.15e-07  kkt 5.91e-05  (71 s, dual cap 0)
+  [E09-L1a-n16] converged at k = 40: J 5.21920  gV -7.50e-08  gp -2.86e-08  kkt 3.09e-05  (43 s, dual cap 0)
+  [ 9/16] E09  完成（累计 3334 s）
+  [E10-C1-n16] converged at k = 69: J 5.00421  gV -3.86e-08  gp -5.30e-09  kkt 9.93e-06  (56 s, dual cap 0)
+  [E10-C2-n16] converged at k = 42: J 5.00431  gV -1.23e-07  gp -2.03e-07  kkt 3.61e-05  (34 s, dual cap 0)
+  [E10-C3-n16] converged at k = 91: J 5.00421  gV -4.11e-08  gp -2.70e-08  kkt 1.32e-05  (77 s, dual cap 0)
+  [E10-L1-n16] converged at k = 71: J 5.00425  gV -3.08e-07  gp -5.36e-08  kkt 2.24e-05  (58 s, dual cap 0)
+  [E10-L1a-n16] converged at k = 64: J 5.00421  gV -4.33e-08  gp -3.03e-08  kkt 1.32e-05  (53 s, dual cap 0)
+  [10/16] E10  完成（累计 3650 s）
+  [E11-C1-n16] converged at k = 155: J 4.97673  gV -2.89e-07  gp -2.34e-07  kkt 2.22e-05  (94 s, dual cap 0)
+  [E11-C2-n16] converged at k = 162: J 4.97668  gV -5.34e-08  gp +3.15e-09  kkt 3.44e-06  (99 s, dual cap 0)
+  [E11-C3-n16] converged at k = 92: J 4.97697  gV -1.90e-08  gp -3.79e-09  kkt 1.98e-06  (56 s, dual cap 0)
+  [E11-L1-n16] converged at k = 125: J 4.97674  gV -7.19e-09  gp -2.91e-10  kkt 2.56e-06  (75 s, dual cap 0)
+  [E11-L1a-n16] converged at k = 74: J 4.97696  gV -1.31e-07  gp +4.11e-08  kkt 3.64e-05  (44 s, dual cap 0)
+  [11/16] E11  完成（累计 4049 s）
+  [E12-C1-n16] converged at k = 45: J 5.08278  gV -2.77e-07  gp -9.94e-08  kkt 8.39e-05  (29 s, dual cap 0)
+  [E12-C2-n16] converged at k = 89: J 5.08275  gV -1.61e-08  gp +1.15e-07  kkt 3.99e-05  (55 s, dual cap 0)
+  [E12-C3-n16] converged at k = 57: J 5.08289  gV -3.96e-08  gp +1.90e-08  kkt 5.00e-05  (36 s, dual cap 0)
+  [E12-L1-n16] converged at k = 61: J 5.08276  gV -1.68e-08  gp +9.31e-08  kkt 4.16e-05  (38 s, dual cap 0)
+  [E12-L1a-n16] converged at k = 42: J 5.08277  gV -9.38e-08  gp +4.60e-07  kkt 1.32e-04  (26 s, dual cap 0)
+  [12/16] E12  完成（累计 4268 s）
+  [E13-C1-n16] converged at k = 62: J 5.06723  gV -3.55e-08  gp +1.24e-08  kkt 3.46e-05  (39 s, dual cap 0)
+  [E13-C2-n16] converged at k = 59: J 5.06723  gV -3.78e-08  gp +1.31e-08  kkt 3.42e-05  (40 s, dual cap 0)
+  [E13-C3-n16] converged at k = 120: J 5.06722  gV -3.24e-08  gp -1.99e-08  kkt 6.09e-06  (81 s, dual cap 0)
+  [E13-L1-n16] converged at k = 54: J 5.06723  gV -3.86e-08  gp +3.96e-08  kkt 3.97e-05  (36 s, dual cap 0)
+  [E13-L1a-n16] converged at k = 93: J 5.06722  gV -1.79e-08  gp -5.25e-09  kkt 6.43e-06  (62 s, dual cap 0)
+  [13/16] E13  完成（累计 4559 s）
+  [E14-C1-n16] converged at k = 37: J 4.96519  gV -4.27e-08  gp -1.03e-07  kkt 1.11e-04  (24 s, dual cap 0)
+  [E14-C2-n16] converged at k = 58: J 4.96510  gV -2.57e-07  gp +1.24e-06  kkt 1.74e-04  (37 s, dual cap 0)
+  [E14-C3-n16] converged at k = 62: J 4.96509  gV -2.24e-07  gp +4.28e-08  kkt 4.42e-05  (41 s, dual cap 0)
+  [E14-L1-n16] converged at k = 43: J 4.96517  gV -2.15e-07  gp +1.34e-06  kkt 2.47e-04  (28 s, dual cap 0)
+  [E14-L1a-n16] converged at k = 43: J 4.96509  gV -1.12e-07  gp +3.77e-08  kkt 4.04e-05  (29 s, dual cap 0)
+  [14/16] E14  完成（累计 4752 s）
+  [E15-C1-n16] converged at k = 44: J 5.07143  gV -2.04e-07  gp +1.09e-07  kkt 6.02e-05  (30 s, dual cap 0)
+  [E15-C2-n16] converged at k = 39: J 5.07143  gV -2.28e-07  gp +4.06e-08  kkt 6.69e-05  (27 s, dual cap 0)
+  [E15-C3-n16] converged at k = 58: J 5.07142  gV -1.99e-07  gp -6.94e-08  kkt 3.65e-05  (41 s, dual cap 0)
+  [E15-L1-n16] converged at k = 67: J 5.07141  gV -6.44e-08  gp +2.14e-08  kkt 3.42e-05  (49 s, dual cap 0)
+  [E15-L1a-n16] converged at k = 44: J 5.07142  gV -2.23e-08  gp -5.14e-08  kkt 5.71e-05  (37 s, dual cap 0)
+  [15/16] E15  完成（累计 4968 s）
+  [E16-C1-n16] converged at k = 123: J 5.04669  gV -2.71e-10  gp -1.14e-09  kkt 5.55e-06  (83 s, dual cap 0)
+  [E16-C2-n16] converged at k = 74: J 5.04677  gV -3.95e-07  gp +1.22e-07  kkt 1.96e-05  (49 s, dual cap 0)
+  [E16-C3-n16] converged at k = 116: J 5.04741  gV -2.06e-08  gp -8.68e-11  kkt 5.38e-06  (73 s, dual cap 0)
+  [E16-L1-n16] converged at k = 126: J 5.04669  gV -8.59e-11  gp -1.06e-09  kkt 6.95e-06  (76 s, dual cap 0)
+  [E16-L1a-n16] converged at k = 108: J 5.04741  gV -9.54e-08  gp +2.67e-08  kkt 1.87e-05  (70 s, dual cap 0)
+  [16/16] E16  完成（累计 5351 s）

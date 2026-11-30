@@ -1,0 +1,233 @@
+
+thermofluid-forced v1.2.0-dev   (<project-root>/<tool>/thermofluid-forced-v1.1.0)
+  src/core      abFilter · abFilterGrad · setPassive · predictors · fileSha256
+  src/physics   abSetupStokes（原样）· abSetupThermofluid（体积热源、固定区域）
+                physThermofluid（状态+诊断）· physThermofluidSens（伴随，含 flowdp 模式）
+                brinkmanAssembly · crispSolve（显式无滑移复算）
+  src/opt       evalDesign（唯一求值链）· mmaStep（v1.4）· polishToFeasible（2026-09-19 改用 evalDesign）
+  src/loop      fullOrderRun（P3 全求解）· kktResidual · simpleChannel · crispReanalysis
+  src/experiments  p0_* · p1_* · p2_taylor_export · p3_simple · p3_run · p3_report
+  src/tests     runAllTests 列出全部测试
+  configs       reference_case（冻结的问题定义）
+
+
+########## P4 性能运行 I1：顺序 F H L P AH AL AP ##########
+  [I1 F]    1 T J 7.10300 gV -3.61e-01 gp +5.42e+01 kkt 9.77e-01 step 1.0e-01
+  [I1 F]  100 T J 5.07116 gV -4.35e-05 gp -5.25e-05 kkt 9.09e-04 step 9.4e-03
+  [I1 F]  200 T J 5.06338 gV -1.14e-06 gp -9.80e-07 kkt 6.93e-05 step 1.5e-03
+  [I1 F]  240 T J 5.06321 gV -5.05e-08 gp +3.44e-07 kkt 7.78e-05 step 3.2e-04
+  [I1 F] 收敛 k=240  真实求解 240  跳过 0  J 5.06321  44 s
+  [I1 H]    1 T J 7.10300 gV -3.61e-01 gp +5.42e+01 kkt 9.77e-01 step 1.0e-01
+  [I1 H]  100 T J 4.96913 gV -4.81e-04 gp +2.17e-01 kkt 2.46e-01 step 2.3e-02
+  [I1 H]  200 T J 5.26361 gV +8.10e-03 gp -1.81e-01 kkt 1.16e-01 step 2.0e-02
+  [I1 H]  300 T J 4.94508 gV -2.37e-04 gp +1.98e-01 kkt 1.91e-01 step 2.2e-02
+  [I1 H]  400 T J 5.24960 gV +1.58e-03 gp -1.76e-01 kkt 1.18e-01 step 2.2e-02
+  [I1 H]  500 T J 4.94478 gV -2.43e-04 gp +1.95e-01 kkt 1.87e-01 step 2.2e-02
+  [I1 H]  600 T J 5.24940 gV +9.68e-04 gp -1.76e-01 kkt 1.14e-01 step 2.2e-02
+  [I1 H] 未收敛 k=600  真实求解 165  跳过 435  J NaN  45 s
+  [I1 L]    1 T J 7.10300 gV -3.61e-01 gp +5.42e+01 kkt 9.77e-01 step 1.0e-01
+  [I1 L]  100 T J 7.43195 gV -2.49e-03 gp +1.87e-01 kkt 1.23e-01 step 2.8e-02
+  [I1 L]  200 T J 5.64981 gV -6.27e-03 gp +8.22e-01 kkt 1.42e-01 step 5.0e-02
+  [I1 L]  300 T J 6.95818 gV -8.42e-02 gp +2.67e+00 kkt 3.32e-01 step 6.8e-02
+  [I1 L]  400 T J 5.24080 gV -5.53e-03 gp +5.92e-01 kkt 1.09e-01 step 3.8e-02
+  [I1 L]  500 T J 7.07836 gV -2.16e-03 gp -6.17e-02 kkt 1.01e-01 step 2.7e-02
+  [I1 L]  600 T J 5.44680 gV -1.15e-02 gp +9.33e-01 kkt 1.66e-01 step 4.8e-02
+  [I1 L] 未收敛 k=600  真实求解 165  跳过 435  J NaN  42 s
+  [I1 P]    1 T J 7.10300 gV -3.61e-01 gp +5.42e+01 kkt 9.77e-01 step 1.0e-01
+  [I1 P]  100 T J 7.43713 gV -2.48e-03 gp +1.84e-01 kkt 1.22e-01 step 2.8e-02
+  [I1 P]  200 T J 5.61382 gV -4.87e-03 gp +8.93e-01 kkt 1.37e-01 step 5.0e-02
+  [I1 P]  300 T J 7.83748 gV -3.57e-02 gp +1.42e+00 kkt 2.15e-01 step 5.4e-02
+  [I1 P]  400 T J 5.97850 gV -5.18e-03 gp +2.59e-01 kkt 1.02e-01 step 3.6e-02
+  [I1 P]  500 T J 6.12252 gV +3.65e-01 gp +1.26e+00 kkt 2.59e-01 step 3.3e-02
+  [I1 P]  600 T J 6.20209 gV -2.98e-02 gp +5.13e-01 kkt 1.99e-01 step 3.9e-02
+  [I1 P] 未收敛 k=600  真实求解 165  跳过 435  J NaN  42 s
+  [I1 AH]    1 T J 7.10300 gV -3.61e-01 gp +5.42e+01 kkt 9.77e-01 step 1.0e-01
+  [I1 AH]  100 T J 5.08252 gV -1.42e-04 gp -2.08e-03 kkt 9.06e-03 step 1.5e-02
+  [I1 AH]  200 T J 5.07140 gV +1.98e-05 gp -1.51e-03 kkt 1.10e-02 step 1.1e-02
+  [I1 AH]  300 T J 5.07121 gV -5.04e-05 gp -1.32e-03 kkt 1.05e-02 step 1.0e-02
+  [I1 AH]  400 T J 5.07114 gV -3.51e-06 gp -1.43e-03 kkt 1.22e-02 step 1.0e-02
+  [I1 AH]  500 T J 5.07047 gV -5.94e-05 gp -1.19e-03 kkt 1.13e-02 step 9.9e-03
+  [I1 AH]  600 T J 5.07091 gV -1.65e-05 gp -1.28e-03 kkt 1.12e-02 step 9.9e-03
+  [I1 AH] 未收敛 k=600  真实求解 165  跳过 435  J NaN  136 s
+  [I1 AL]    1 T J 7.10300 gV -3.61e-01 gp +5.42e+01 kkt 9.77e-01 step 1.0e-01
+  [I1 AL]  100 T J 5.12161 gV -9.65e-04 gp -8.30e-03 kkt 2.25e-02 step 2.3e-02
+  [I1 AL]  200 T J 5.17234 gV -6.61e-04 gp -4.58e-03 kkt 3.72e-02 step 1.4e-02
+  [I1 AL]  300 T J 5.09602 gV -1.70e-03 gp -7.75e-03 kkt 3.50e-02 step 1.5e-02
+  [I1 AL]  400 T J 5.07651 gV -9.90e-05 gp -3.61e-03 kkt 1.10e-02 step 1.2e-02
+  [I1 AL]  500 T J 5.11524 gV -5.01e-04 gp -3.64e-03 kkt 3.65e-02 step 1.0e-02
+  [I1 AL]  600 T J 5.07766 gV -4.08e-04 gp -7.18e-03 kkt 1.83e-02 step 1.3e-02
+  [I1 AL] 未收敛 k=600  真实求解 165  跳过 435  J NaN  112 s
+  [I1 AP]    1 T J 7.10300 gV -3.61e-01 gp +5.42e+01 kkt 9.77e-01 step 1.0e-01
+  [I1 AP]  100 T J 5.12040 gV -9.06e-04 gp -7.99e-03 kkt 2.19e-02 step 2.2e-02
+  [I1 AP]  200 T J 5.15574 gV -6.21e-04 gp -3.63e-03 kkt 3.25e-02 step 1.4e-02
+  [I1 AP]  300 T J 5.09543 gV -1.63e-03 gp -7.01e-03 kkt 3.61e-02 step 1.5e-02
+  [I1 AP]  400 T J 5.08344 gV -3.40e-04 gp -3.93e-03 kkt 2.52e-02 step 1.2e-02
+  [I1 AP]  500 T J 5.07941 gV -2.17e-04 gp -3.45e-03 kkt 1.97e-02 step 9.2e-03
+  [I1 AP]  600 T J 5.08115 gV -1.31e-04 gp -6.89e-04 kkt 3.07e-02 step 6.5e-03
+  [I1 AP] 未收敛 k=600  真实求解 165  跳过 435  J NaN  124 s
+
+########## P4 性能运行 I2：顺序 L P AH AL AP F H ##########
+  [I2 L]    1 T J 7.06523 gV -6.06e-02 gp -5.00e-01 kkt 3.79e-01 step 3.4e-02
+  [I2 L]  100 T J 4.78712 gV -4.21e-03 gp +6.06e-01 kkt 1.31e-01 step 3.2e-02
+  [I2 L]  200 T J 7.20743 gV -1.48e-02 gp +2.85e-01 kkt 1.12e-01 step 4.4e-02
+  [I2 L]  300 T J 5.17001 gV -4.13e-02 gp +4.74e-01 kkt 2.49e-01 step 4.5e-02
+  [I2 L]  400 T J 7.86094 gV -1.75e-02 gp +1.34e+00 kkt 1.95e-01 step 4.3e-02
+  [I2 L]  500 T J 6.21391 gV -7.22e-03 gp +2.79e-01 kkt 1.71e-01 step 4.0e-02
+  [I2 L]  600 T J 8.71960 gV +6.86e-03 gp +1.25e+00 kkt 1.74e-01 step 4.3e-02
+  [I2 L] 未收敛 k=600  真实求解 165  跳过 435  J NaN  44 s
+  [I2 P]    1 T J 7.06523 gV -6.06e-02 gp -5.00e-01 kkt 3.79e-01 step 3.4e-02
+  [I2 P]  100 T J 4.78709 gV -4.20e-03 gp +6.06e-01 kkt 1.30e-01 step 3.3e-02
+  [I2 P]  200 T J 7.19683 gV -1.38e-02 gp +2.48e-01 kkt 1.09e-01 step 4.3e-02
+  [I2 P]  300 T J 5.19102 gV -4.52e-02 gp +4.60e-01 kkt 2.31e-01 step 4.6e-02
+  [I2 P]  400 T J 8.04556 gV -4.09e-03 gp +1.52e+00 kkt 1.91e-01 step 3.7e-02
+  [I2 P]  500 T J 6.24541 gV -1.02e-02 gp +7.06e-01 kkt 1.67e-01 step 4.1e-02
+  [I2 P]  600 T J 8.11119 gV +5.38e-02 gp +1.28e+00 kkt 2.10e-01 step 4.2e-02
+  [I2 P] 未收敛 k=600  真实求解 165  跳过 435  J NaN  45 s
+  [I2 AH]    1 T J 7.06523 gV -6.06e-02 gp -5.00e-01 kkt 3.79e-01 step 3.4e-02
+  [I2 AH]  100 T J 5.13107 gV -1.51e-04 gp -5.58e-04 kkt 6.92e-03 step 1.1e-02
+  [I2 AH]  200 T J 5.08154 gV -3.06e-05 gp -1.22e-03 kkt 1.03e-02 step 1.1e-02
+  [I2 AH]  300 T J 5.08004 gV -4.39e-05 gp -1.32e-03 kkt 1.21e-02 step 9.8e-03
+  [I2 AH]  400 T J 5.07981 gV -2.31e-05 gp -1.21e-03 kkt 1.16e-02 step 1.0e-02
+  [I2 AH]  500 T J 5.07836 gV -5.66e-05 gp -1.11e-03 kkt 1.05e-02 step 9.7e-03
+  [I2 AH]  600 T J 5.07915 gV +5.56e-06 gp -1.31e-03 kkt 1.06e-02 step 9.9e-03
+  [I2 AH] 未收敛 k=600  真实求解 165  跳过 435  J NaN  132 s
+  [I2 AL]    1 T J 7.06523 gV -6.06e-02 gp -5.00e-01 kkt 3.79e-01 step 3.4e-02
+  [I2 AL]  100 T J 5.58894 gV -5.67e-04 gp -1.01e-02 kkt 1.02e-01 step 1.4e-02
+  [I2 AL]  200 T J 5.10686 gV -4.36e-04 gp -4.77e-03 kkt 1.07e-02 step 1.0e-02
+  [I2 AL]  300 T J 5.12430 gV -1.44e-04 gp -6.91e-04 kkt 3.74e-02 step 1.0e-02
+  [I2 AL]  400 T J 5.11949 gV -3.32e-04 gp -1.91e-03 kkt 3.83e-02 step 9.0e-03
+  [I2 AL]  500 T J 5.10864 gV -2.84e-04 gp -1.89e-03 kkt 3.58e-02 step 9.3e-03
+  [I2 AL]  600 T J 5.09714 gV -2.90e-04 gp -3.27e-03 kkt 3.75e-02 step 7.3e-03
+  [I2 AL] 未收敛 k=600  真实求解 165  跳过 435  J NaN  111 s
+  [I2 AP]    1 T J 7.06523 gV -6.06e-02 gp -5.00e-01 kkt 3.79e-01 step 3.4e-02
+  [I2 AP]  100 T J 5.58989 gV -5.65e-04 gp -1.01e-02 kkt 1.06e-01 step 1.4e-02
+  [I2 AP]  200 T J 5.10590 gV -4.06e-04 gp -4.12e-03 kkt 9.97e-03 step 1.0e-02
+  [I2 AP]  300 T J 5.12586 gV -1.19e-04 gp -7.34e-04 kkt 3.62e-02 step 1.0e-02
+  [I2 AP]  400 T J 5.12327 gV -4.05e-04 gp -2.99e-03 kkt 3.97e-02 step 9.6e-03
+  [I2 AP]  500 T J 5.09579 gV -3.25e-04 gp -2.44e-03 kkt 2.74e-02 step 8.8e-03
+  [I2 AP]  600 T J 5.08982 gV -1.83e-04 gp -3.00e-03 kkt 2.71e-02 step 7.4e-03
+  [I2 AP] 未收敛 k=600  真实求解 165  跳过 435  J NaN  114 s
+  [I2 F]    1 T J 7.06523 gV -6.06e-02 gp -5.00e-01 kkt 3.79e-01 step 3.4e-02
+  [I2 F]  100 T J 5.12024 gV -1.38e-04 gp -4.92e-04 kkt 7.44e-03 step 1.1e-02
+  [I2 F]  200 T J 5.06516 gV -1.43e-05 gp -1.15e-05 kkt 2.80e-04 step 5.1e-03
+  [I2 F]  300 T J 5.06347 gV -1.52e-06 gp -5.55e-07 kkt 7.66e-05 step 1.3e-03
+  [I2 F]  375 T J 5.06320 gV -8.49e-09 gp -1.47e-08 kkt 2.01e-05 step 1.3e-04
+  [I2 F] 收敛 k=375  真实求解 375  跳过 0  J 5.06320  82 s
+  [I2 H]    1 T J 7.06523 gV -6.06e-02 gp -5.00e-01 kkt 3.79e-01 step 3.4e-02
+  [I2 H]  100 T J 5.31620 gV -9.78e-04 gp +1.59e-01 kkt 9.79e-02 step 2.6e-02
+  [I2 H]  200 T J 5.29881 gV +7.63e-03 gp -2.05e-01 kkt 1.26e-01 step 2.0e-02
+  [I2 H]  300 T J 4.94779 gV -2.63e-04 gp +1.98e-01 kkt 1.92e-01 step 2.2e-02
+  [I2 H]  400 T J 5.24894 gV +3.94e-03 gp -1.75e-01 kkt 1.12e-01 step 2.0e-02
+  [I2 H]  500 T J 4.94435 gV -2.31e-04 gp +1.95e-01 kkt 1.86e-01 step 2.2e-02
+  [I2 H]  600 T J 5.24674 gV +1.22e-03 gp -1.74e-01 kkt 1.01e-01 step 2.2e-02
+  [I2 H] 未收敛 k=600  真实求解 165  跳过 435  J NaN  49 s
+
+########## P4 性能运行 I3：顺序 AH AL AP F H L P ##########
+  [I3 AH]    1 T J 5.76944 gV -1.67e-01 gp -6.59e-02 kkt 7.47e-02 step 3.7e-02
+  [I3 AH]  100 T J 5.07255 gV -4.37e-05 gp -1.72e-03 kkt 1.01e-02 step 1.1e-02
+  [I3 AH]  200 T J 5.07236 gV -3.06e-05 gp -1.45e-03 kkt 1.10e-02 step 1.1e-02
+  [I3 AH]  300 T J 5.07153 gV -4.07e-05 gp -1.32e-03 kkt 1.06e-02 step 1.0e-02
+  [I3 AH]  400 T J 5.07182 gV -8.81e-05 gp -9.99e-04 kkt 1.13e-02 step 1.0e-02
+  [I3 AH]  500 T J 5.07119 gV -3.92e-05 gp -1.27e-03 kkt 1.07e-02 step 9.7e-03
+  [I3 AH]  600 T J 5.07189 gV -9.83e-05 gp -9.67e-04 kkt 1.13e-02 step 1.0e-02
+  [I3 AH] 未收敛 k=600  真实求解 165  跳过 435  J NaN  130 s
+  [I3 AL]    1 T J 5.76944 gV -1.67e-01 gp -6.59e-02 kkt 7.47e-02 step 3.7e-02
+  [I3 AL]  100 T J 5.08356 gV -1.03e-04 gp -1.10e-03 kkt 1.83e-02 step 9.0e-03
+  [I3 AL]  200 T J 5.08986 gV -7.49e-04 gp -5.53e-03 kkt 2.94e-02 step 1.3e-02
+  [I3 AL]  300 T J 5.09027 gV -1.07e-04 gp -1.46e-03 kkt 2.92e-02 step 1.0e-02
+  [I3 AL]  400 T J 5.09344 gV -3.47e-04 gp -2.65e-03 kkt 4.34e-02 step 1.0e-02
+  [I3 AL]  500 T J 5.08227 gV -3.29e-04 gp -2.82e-03 kkt 3.09e-02 step 1.0e-02
+  [I3 AL]  600 T J 5.07584 gV -3.31e-04 gp -3.29e-03 kkt 1.54e-02 step 6.8e-03
+  [I3 AL] 未收敛 k=600  真实求解 165  跳过 435  J NaN  118 s
+  [I3 AP]    1 T J 5.76944 gV -1.67e-01 gp -6.59e-02 kkt 7.47e-02 step 3.7e-02
+  [I3 AP]  100 T J 5.08358 gV -1.01e-04 gp -1.13e-03 kkt 1.82e-02 step 8.8e-03
+  [I3 AP]  200 T J 5.09313 gV -8.31e-04 gp -8.07e-03 kkt 2.87e-02 step 1.2e-02
+  [I3 AP]  300 T J 5.09974 gV -1.75e-04 gp -4.97e-04 kkt 3.99e-02 step 9.5e-03
+  [I3 AP]  400 T J 5.09897 gV -9.11e-04 gp -8.41e-03 kkt 5.22e-02 step 1.2e-02
+  [I3 AP]  500 T J 5.08039 gV -1.35e-04 gp -3.20e-03 kkt 1.43e-02 step 1.0e-02
+  [I3 AP]  600 T J 5.09131 gV -3.40e-04 gp -2.55e-03 kkt 4.93e-02 step 8.7e-03
+  [I3 AP] 未收敛 k=600  真实求解 165  跳过 435  J NaN  118 s
+  [I3 F]    1 T J 5.76944 gV -1.67e-01 gp -6.59e-02 kkt 7.47e-02 step 3.7e-02
+  [I3 F]  100 T J 5.06378 gV -1.36e-05 gp -5.93e-06 kkt 1.67e-04 step 4.6e-03
+  [I3 F]  174 T J 5.06320 gV -5.73e-08 gp +7.70e-09 kkt 4.66e-06 step 3.0e-04
+  [I3 F] 收敛 k=174  真实求解 174  跳过 0  J 5.06320  36 s
+  [I3 H]    1 T J 5.76944 gV -1.67e-01 gp -6.59e-02 kkt 7.47e-02 step 3.7e-02
+  [I3 H]  100 T J 4.98990 gV +4.31e-05 gp +1.12e-01 kkt 1.23e-01 step 2.0e-02
+  [I3 H]  200 T J 5.15261 gV +9.12e-04 gp -7.86e-02 kkt 3.18e-02 step 2.0e-02
+  [I3 H]  300 T J 4.98985 gV +2.90e-05 gp +1.11e-01 kkt 1.16e-01 step 2.0e-02
+  [I3 H]  400 T J 5.15166 gV +3.19e-04 gp -7.73e-02 kkt 2.86e-02 step 2.1e-02
+  [I3 H]  500 T J 4.99024 gV +2.87e-05 gp +1.10e-01 kkt 1.16e-01 step 2.0e-02
+  [I3 H]  600 T J 5.15129 gV +1.94e-04 gp -7.71e-02 kkt 2.76e-02 step 2.1e-02
+  [I3 H] 未收敛 k=600  真实求解 165  跳过 435  J NaN  52 s
+  [I3 L]    1 T J 5.76944 gV -1.67e-01 gp -6.59e-02 kkt 7.47e-02 step 3.7e-02
+  [I3 L]  100 T J 5.07237 gV -4.11e-04 gp +4.89e-03 kkt 5.15e-03 step 9.7e-03
+  [I3 L]  200 T J 5.10160 gV -1.71e-04 gp -1.34e-03 kkt 6.14e-03 step 5.7e-03
+  [I3 L]  300 T J 5.06627 gV -6.06e-05 gp +3.67e-03 kkt 8.01e-04 step 6.9e-03
+  [I3 L]  400 T J 5.15241 gV -2.57e-03 gp +4.79e-02 kkt 2.38e-01 step 1.5e-02
+  [I3 L]  500 T J 6.06062 gV -5.75e-03 gp +2.65e-01 kkt 1.06e-01 step 2.4e-02
+  [I3 L]  600 T J 7.63121 gV -1.01e-02 gp +1.09e+00 kkt 1.27e-01 step 2.3e-02
+  [I3 L] 未收敛 k=600  真实求解 165  跳过 435  J NaN  68 s
+  [I3 P]    1 T J 5.76944 gV -1.67e-01 gp -6.59e-02 kkt 7.47e-02 step 3.7e-02
+  [I3 P]  100 T J 5.07229 gV -4.21e-04 gp +5.11e-03 kkt 5.12e-03 step 9.8e-03
+  [I3 P]  200 T J 5.15396 gV -7.91e-04 gp +2.04e-03 kkt 1.26e-02 step 8.1e-03
+  [I3 P]  300 T J 5.73615 gV -3.61e-04 gp +2.01e-01 kkt 6.26e-02 step 1.3e-02
+  [I3 P]  400 T J 5.19503 gV -3.62e-03 gp +2.77e-01 kkt 3.44e-01 step 4.1e-02
+  [I3 P]  500 T J 6.41538 gV -1.17e-02 gp +4.71e-01 kkt 9.64e-02 step 2.1e-02
+  [I3 P]  600 T J 7.21826 gV -1.45e-02 gp +7.14e-01 kkt 1.65e-01 step 3.2e-02
+  [I3 P] 未收敛 k=600  真实求解 165  跳过 435  J NaN  64 s
+
+########## P4 性能运行 I4：顺序 AP F H L P AH AL ##########
+  [I4 AP]    1 T J 7.15560 gV +2.89e-02 gp +9.38e-02 kkt 5.71e-02 step 2.2e-02
+  [I4 AP]  100 T J 5.24567 gV -3.58e-03 gp -3.62e-03 kkt 4.26e-02 step 3.0e-02
+  [I4 AP]  200 T J 5.15373 gV -1.02e-03 gp -6.25e-03 kkt 5.73e-02 step 2.1e-02
+  [I4 AP]  300 T J 5.12182 gV -1.56e-03 gp -9.52e-03 kkt 3.85e-02 step 1.6e-02
+  [I4 AP]  400 T J 5.08499 gV -7.15e-04 gp -5.15e-03 kkt 1.72e-02 step 1.3e-02
+  [I4 AP]  500 T J 5.09107 gV -3.52e-04 gp -2.97e-03 kkt 3.62e-02 step 1.1e-02
+  [I4 AP]  600 T J 5.08825 gV -4.86e-04 gp -2.56e-03 kkt 2.41e-02 step 9.9e-03
+  [I4 AP] 未收敛 k=600  真实求解 165  跳过 435  J NaN  118 s
+  [I4 F]    1 T J 7.15560 gV +2.89e-02 gp +9.38e-02 kkt 5.71e-02 step 2.2e-02
+  [I4 F]  100 T J 5.08370 gV -1.01e-04 gp -9.77e-05 kkt 1.44e-03 step 9.6e-03
+  [I4 F]  200 T J 5.06398 gV -1.07e-05 gp -6.12e-06 kkt 1.56e-04 step 4.7e-03
+  [I4 F]  300 T J 5.06323 gV -5.66e-07 gp -2.28e-08 kkt 8.63e-05 step 9.3e-04
+  [I4 F]  316 T J 5.06320 gV -1.09e-08 gp -1.36e-08 kkt 1.90e-05 step 1.5e-04
+  [I4 F] 收敛 k=316  真实求解 316  跳过 0  J 5.06320  68 s
+  [I4 H]    1 T J 7.15560 gV +2.89e-02 gp +9.38e-02 kkt 5.71e-02 step 2.2e-02
+  [I4 H]  100 T J 5.39598 gV +1.02e-02 gp -2.54e-01 kkt 2.04e-01 step 2.4e-02
+  [I4 H]  200 T J 4.95212 gV -3.68e-04 gp +2.03e-01 kkt 2.07e-01 step 2.1e-02
+  [I4 H]  300 T J 5.25249 gV +6.56e-03 gp -1.76e-01 kkt 1.16e-01 step 2.0e-02
+  [I4 H]  400 T J 4.94523 gV -2.79e-04 gp +1.95e-01 kkt 1.85e-01 step 2.2e-02
+  [I4 H]  500 T J 5.24724 gV +9.84e-04 gp -1.74e-01 kkt 1.07e-01 step 2.2e-02
+  [I4 H]  600 T J 4.94579 gV -2.35e-04 gp +1.93e-01 kkt 1.82e-01 step 2.2e-02
+  [I4 H] 未收敛 k=600  真实求解 165  跳过 435  J NaN  51 s
+  [I4 L]    1 T J 7.15560 gV +2.89e-02 gp +9.38e-02 kkt 5.71e-02 step 2.2e-02
+  [I4 L]  100 T J 5.40595 gV -4.30e-04 gp -8.29e-02 kkt 2.34e-01 step 1.4e-02
+  [I4 L]  200 T J 5.33695 gV -1.31e-03 gp +1.57e-02 kkt 1.39e-01 step 1.4e-02
+  [I4 L]  300 T J 5.96712 gV -2.11e-03 gp +1.56e-01 kkt 1.07e-01 step 2.5e-02
+  [I4 L]  400 T J 6.55991 gV -2.97e-02 gp +6.99e-01 kkt 2.82e-01 step 3.1e-02
+  [I4 L]  500 T J 6.04461 gV -1.11e-02 gp +3.20e-01 kkt 1.26e-01 step 4.0e-02
+  [I4 L]  600 T J 7.96851 gV -1.69e-02 gp +1.10e+00 kkt 1.34e-01 step 4.1e-02
+  [I4 L] 未收敛 k=600  真实求解 165  跳过 435  J NaN  60 s
+  [I4 P]    1 T J 7.15560 gV +2.89e-02 gp +9.38e-02 kkt 5.71e-02 step 2.2e-02
+  [I4 P]  100 T J 5.40686 gV -4.08e-04 gp -8.47e-02 kkt 2.38e-01 step 1.4e-02
+  [I4 P]  200 T J 5.27614 gV -7.32e-04 gp +1.62e-02 kkt 2.05e-01 step 1.5e-02
+  [I4 P]  300 T J 5.39188 gV -2.29e-03 gp +1.44e-01 kkt 1.19e-01 step 1.6e-02
+  [I4 P]  400 T J 6.24981 gV +8.54e-02 gp +2.37e-01 kkt 1.93e-01 step 1.6e-02
+  [I4 P]  500 T J 5.37374 gV -6.48e-03 gp +2.61e-01 kkt 3.92e-01 step 2.9e-02
+  [I4 P]  600 T J 6.19616 gV -7.57e-03 gp +3.27e-01 kkt 9.54e-02 step 2.8e-02
+  [I4 P] 未收敛 k=600  真实求解 165  跳过 435  J NaN  61 s
+  [I4 AH]    1 T J 7.15560 gV +2.89e-02 gp +9.38e-02 kkt 5.71e-02 step 2.2e-02
+  [I4 AH]  100 T J 5.08873 gV -1.10e-04 gp -2.13e-04 kkt 2.15e-03 step 9.9e-03
+  [I4 AH]  200 T J 5.07398 gV -1.43e-05 gp -1.48e-03 kkt 9.62e-03 step 1.1e-02
+  [I4 AH]  300 T J 5.07400 gV +3.93e-05 gp -1.44e-03 kkt 1.25e-02 step 1.0e-02
+  [I4 AH]  400 T J 5.07344 gV -3.25e-05 gp -1.13e-03 kkt 9.65e-03 step 1.0e-02
+  [I4 AH]  500 T J 5.07356 gV +3.43e-05 gp -1.41e-03 kkt 1.39e-02 step 1.0e-02
+  [I4 AH]  600 T J 5.07306 gV -1.64e-05 gp -1.05e-03 kkt 9.68e-03 step 1.0e-02
+  [I4 AH] 未收敛 k=600  真实求解 165  跳过 435  J NaN  133 s
+  [I4 AL]    1 T J 7.15560 gV +2.89e-02 gp +9.38e-02 kkt 5.71e-02 step 2.2e-02
+  [I4 AL]  100 T J 5.24416 gV -3.60e-03 gp -3.68e-03 kkt 4.24e-02 step 3.0e-02
+  [I4 AL]  200 T J 5.15462 gV -1.07e-03 gp -7.13e-03 kkt 5.73e-02 step 2.1e-02
+  [I4 AL]  300 T J 5.12437 gV -1.33e-03 gp -7.71e-03 kkt 3.91e-02 step 1.6e-02
+  [I4 AL]  400 T J 5.08288 gV -7.74e-04 gp -6.59e-03 kkt 1.97e-02 step 1.4e-02
+  [I4 AL]  500 T J 5.09945 gV -4.12e-04 gp -2.77e-03 kkt 3.52e-02 step 1.3e-02
+  [I4 AL]  600 T J 5.08639 gV -3.95e-04 gp -2.44e-03 kkt 3.44e-02 step 1.1e-02
+  [I4 AL] 未收敛 k=600  真实求解 165  跳过 435  J NaN  116 s

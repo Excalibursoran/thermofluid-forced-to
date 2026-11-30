@@ -1,0 +1,218 @@
+Phase 0 started: 2026-10-08 12:51:50
+Project: <project-root>/<tool>/thermofluid-forced-v1.1.0
+MATLAB: 24.2.0.3212159 (R2024b) Update 9
+Host: PCWIN64
+Threads requested/active: 3 / 3
+Initial design max abs difference from P3 I1: 0
+
+===== Existing project validation suite =====
+
+=== testPortRegression（移植回归：旧定义下须复现冻结项目的快照）===
+  uniform   J 相对差 0.0e+00（容许 ≤1e-14）  g/dp/g_dp/T/U 逐位相同：是   是
+  random    J 相对差 0.0e+00（容许 ≤1e-14）  g/dp/g_dp/T/U 逐位相同：是   是
+  channel   J 相对差 2.3e-16（容许 ≤1e-14）  g/dp/g_dp/T/U 逐位相同：是   是
+  快照源码哈希 c40a945dbc66a2ec…（冻结项目的 physThermofluidSens）
+
+=== ALL PASS ===
+
+
+=== testStokes ===
+  diffuser     J=  9.5396  净通量  1.0e-15  局部散度  2.6e-03 (最大  0.240)  Taylor 2.6e-09  PASS
+  double_pipe  J=  1.7378  净通量  8.1e-16  局部散度  2.9e-03 (最大  0.276)  Taylor 4.1e-09  PASS
+=== ALL PASS ===
+
+
+=== testFullChain (P2 全链梯度) ===
+
+--- 设计：均匀 ---
+  方向 1 · J  方向导数 -1.7232e-03 | 斜率 原始 2.00 相对 1.00 | 中心差分最小 6.6e-09 | PASS
+  方向 1 · dp 方向导数 -4.9396e+01 | 斜率 原始 2.00 相对 1.00 | 中心差分最小 1.8e-09 | PASS
+  方向 1 · V  方向导数 +3.7087e-04 | 斜率 原始 2.00 相对 1.00 | 中心差分最小 2.7e-10 | PASS
+  方向 2 · J  方向导数 -3.0374e-03 | 斜率 原始 2.00 相对 1.00 | 中心差分最小 4.5e-09 | PASS
+  方向 2 · dp 方向导数 -2.2497e+01 | 斜率 原始 2.00 相对 1.00 | 中心差分最小 8.0e-10 | PASS
+  方向 2 · V  方向导数 +1.9800e-04 | 斜率 原始 2.00 相对 1.00 | 中心差分最小 1.5e-10 | PASS
+
+--- 设计：解析光滑 ---
+  方向 1 · J  方向导数 -1.4330e-03 | 斜率 原始 2.00 相对 1.00 | 中心差分最小 1.1e-09 | PASS
+  方向 1 · dp 方向导数 -5.8993e+01 | 斜率 原始 2.00 相对 1.00 | 中心差分最小 4.6e-10 | PASS
+  方向 1 · V  方向导数 +4.4689e-04 | 斜率 原始 2.00 相对 1.00 | 中心差分最小 5.5e-10 | PASS
+  方向 2 · J  方向导数 -2.3613e-03 | 斜率 原始 2.00 相对 1.00 | 中心差分最小 1.6e-08 | PASS
+  方向 2 · dp 方向导数 -2.8321e+00 | 斜率 原始 2.00 相对 1.00 | 中心差分最小 1.1e-08 | PASS
+  方向 2 · V  方向导数 +1.4188e-04 | 斜率 原始 2.00 相对 1.00 | 中心差分最小 8.2e-10 | PASS
+
+--- 设计：约束附近 ---
+  方向 1 · J  方向导数 -1.6749e-03 | 斜率 原始 1.98 相对 0.98 | 中心差分最小 3.4e-10 | PASS
+  方向 1 · dp 方向导数 -7.8640e+01 | 斜率 原始 2.00 相对 1.00 | 中心差分最小 3.4e-10 | PASS
+  方向 1 · V  方向导数 +2.4936e-04 | 斜率 原始 2.00 相对 1.00 | 中心差分最小 4.5e-10 | PASS
+  方向 2 · J  方向导数 -2.4142e-03 | 斜率 原始 1.96 相对 0.96 | 中心差分最小 1.9e-09 | PASS
+  方向 2 · dp 方向导数 -3.9358e+01 | 斜率 原始 2.00 相对 1.00 | 中心差分最小 1.4e-09 | PASS
+  方向 2 · V  方向导数 +2.1831e-04 | 斜率 原始 2.00 相对 1.00 | 中心差分最小 1.1e-09 | PASS
+
+--- 被动区：物理密度精确固定，且优化器无法移动 ---
+  任意设计下被动密度恰为 0/1：PASS | setPassive 幂等且抹去改动：PASS | 参考设计同样：PASS
+
+--- 新增梯度项：去掉后 Taylor 必须变差 ---
+  完整 2.00 | 去 d(tau) 1.00（须 < 1.4）PASS | 去守恒耦合项 1.00（须 < 1.4）PASS
+
+=== ALL PASS ===
+
+
+=== testFlowDp ===
+  2 uniform  flowdp 的 U/dp/g_dp 逐位相同: PASS   J/g/T 为 NaN: PASS
+  2 random   flowdp 的 U/dp/g_dp 逐位相同: PASS   J/g/T 为 NaN: PASS
+  2 channel  flowdp 的 U/dp/g_dp 逐位相同: PASS   J/g/T 为 NaN: PASS
+  3 换设计后 dp 相对变化 6.29e-01、g_dp 相对变化 6.56e-01（均须 > 1e-3）: PASS
+  成本（96x48，交替测 9 次）：完整 173.3 ms，flowdp 114.9 ms，逐次比值中位 0.658 [0.624, 0.697]
+      路线 A' 每个跳步省下的比例上界约 34.2%（仍须支付预测目标梯度的代价）
+
+=== ALL PASS ===
+
+
+=== testMma ===
+  1 单约束二次: 体积 0.400000 (目标 0.4)  终值 5.819275e+01  PASS
+  2 混合符号: 体积 0.493972  上组均值 0.894(应→0.9) 下组 0.094(应→0.1)  PASS
+      继承的 OC 在此必然失败：它把负灵敏度夹到正下限
+  3 双约束: 违反量 [-1.00e-01 -5.55e-16]  终值 8.450000e+01  PASS
+  4 目标值不进子问题: 换值 |dx|=0.0e+00 (须为 0)  换梯度 |dx|=7.45e-02 (须非 0)  PASS
+      推论：只预测 J 的代理对轨迹无影响；须预测梯度与约束值
+
+=== ALL PASS ===
+
+
+=== testConstraintPricing（R1 回归案例）===
+  设置：c1 精确已知（体积型），c2 谎报违反 0.9（压降型）
+  目标把所有变量往上拉，c1 要求平均值 <= 0.40
+
+       惩罚比 c1/c2       c1 最终值      y_c1 中位           判定
+               1      0.50100     5.01e-01           违反
+              10      0.00000     0.00e+00           满足
+
+  等价定价买下违反：是（机制仍被触发）
+  差异定价阻止违反：是
+
+=== PASS ===
+
+
+=== testPredictors（R2 · G2）===
+  1 linear  仿射历史 k=[5 9 13 17 21]，预测 22/23/24：误差 2.0e-16 2.1e-16 2.0e-16  PASS
+  1 pod     仿射历史 k=[5 9 13 17 21]，预测 22/23/24：误差 1.9e-16 1.6e-16 2.9e-16  PASS
+  1 旧规则（加一个差分，不看间隔）预测 k=22：误差 1.338e-01  （确认仍会出错，回归案例有效）
+      快照间隔 4，只需前进 1 步，旧规则前进了 4 步 -> 超出 13%
+  2 因果性：历史含目标迭代时报错  PASS
+  3 设计增量模型：值误差 0.0e+00，梯度一致性 0.0e+00  PASS
+  4 hold 返回最后一个真值  PASS
+  5 仅一个快照时线性模型退化为 hold  PASS
+
+=== ALL PASS ===
+
+
+=== testP3Loop ===
+  evalDesign 数值与独立计算逐位相同，约束顺序 [g_V, g_p]：PASS
+  中心差分（只动活跃分量）相对误差：J 8.1e-09  g_V 5.0e-10  g_p 2.6e-09   PASS
+  KKT：构造的 KKT 点 0.0e+00 | 下界且 l>0 0.0e+00 | 下界且 l<0 0.11 | 内部非驻点 0.09 | 缩放不变 PASS   PASS
+  [t] budget exhausted at k = 3: J 6.61146  gV -6.45e-02  gp -4.91e-02  kkt 7.11e-02  (1 s, dual cap 0)
+  循环记账：3 步，首步值与独立求值相同，被动分量未动，未误报收敛：PASS
+  打磨：可行设计一次求解即返回，数值来自本身求解：PASS
+  清晰复算：两网格体积相同 PASS，阈值化恰为锐边直通道 PASS，96 上 dp 284.9627（P1：284.9627），192 上 dp 286.869、J 7.10028：PASS
+  保体积阈值：清晰体积 0.32882 vs 表示体积 0.32878（差 ≤ 一个单元）：PASS
+  热源块位于顶部中央（行 1..6，列 33..64）PASS；r = 1 的抬升通道恰贴块底（首行 7）PASS
+=== ALL PASS ===
+
+
+=== testP4Skip ===
+  [t] budget exhausted at k = 12: J 6.38436  gV -1.76e-03  gp -9.43e-03  kkt 2.15e-02  (2 s, dual cap 0)
+  [t F] 未收敛 k=12  真实求解 12  跳过 0  J NaN  2 s
+  F 与 fullOrderRun 逐位相同（12 步的 J、g、步长、KKT）：PASS
+  [t L] 未收敛 k=16  真实求解 8  跳过 8  J NaN  2 s
+  [t L] 未收敛 k=16  真实求解 8  跳过 8  J NaN  3 s
+  诊断运行与性能运行轨迹逐位相同（16 步，诊断记录 12 个误差点）：PASS | 调度正确：PASS
+  跳过步上 g_V 及其梯度精确；给定真值时预测链与真实链逐位相同；J 值为 NaN：PASS
+  A′：跳过步上 dp 与 g_dp 取自流场精确求解，与真值一致（相对差 0.0e+00），不读预测值：PASS
+=== ALL PASS ===
+
+
+=== testP5Triggers ===
+  [t H] 未收敛 k=60  真实求解 30  跳过 30  J NaN  8 s
+  默认选项下 H 与 P4 已存的性能运行逐位相同（60 步）：PASS
+  [t F] 未收敛 k=30  真实求解 30  跳过 0  J NaN  6 s
+  [t HT] 未收敛 k=30  真实求解 30  跳过 0  J NaN  6 s
+  [t HT] 未收敛 k=30  真实求解 30  跳过 0  J NaN  6 s
+  [t HT] 未收敛 k=30  真实求解 30  跳过 0  J NaN  6 s
+  总是触发的余量 / 漂移 / 收尾，与 F 逐位相同（30 步），触发计数 [8 0 0] / [0 8 0] / [0 0 8]：PASS
+  [t HT] 未收敛 k=12  真实求解 6  跳过 6  J NaN  1 s
+  [t HT] 未收敛 k=4  真实求解 4  跳过 0  J NaN  1 s
+  [t HT] 未收敛 k=5  真实求解 4  跳过 1  J NaN  1 s
+  [t HT] 未收敛 k=3  真实求解 3  跳过 0  J NaN  0 s
+  触发全关时调度正确：PASS | 第一个跳过步的压降值 = 上一真实步的一阶泰勒值（相对差 0.0e+00）：PASS
+  流量 ×2：dp 与速度严格 ×2（相对差 0.0e+00）；flowScale = 1 与原设置逐位相同：PASS
+=== ALL PASS ===
+
+
+################ runAllTests ################
+  testPortRegression          0.5 s   PASS
+  testStokes                  0.7 s   PASS
+  testFullChain              11.9 s   PASS
+  testFlowDp                  3.1 s   PASS
+  testMma                     0.4 s   PASS
+  testConstraintPricing       0.5 s   PASS
+  testPredictors              0.1 s   PASS
+  testP3Loop                  2.9 s   PASS
+  testP4Skip                  9.8 s   PASS
+  testP5Triggers             36.8 s   PASS
+  ---- 10 / 10 通过
+
+
+===== Current minimal entrypoint =====
+
+thermofluid-forced v1.4.1-dev   (<project-root>/<tool>/thermofluid-forced-v1.1.0)
+  src/core      abFilter · abFilterGrad · setPassive · predictors · fileSha256
+  src/physics   abSetupStokes（原样）· abSetupThermofluid（体积热源、固定区域）
+                physThermofluid（状态+诊断）· physThermofluidSens（伴随，含 flowdp 模式）
+                brinkmanAssembly · crispSolve（显式无滑移复算）
+  src/opt       evalDesign（唯一求值链）· evalPredicted（跳过步）· mmaStep（v1.4）· polishToFeasible
+  src/loop      fullOrderRun（P3）· skipRun（P4/P5 跳步与触发）· kktResidual · simpleChannel · crispReanalysis
+  src/experiments  p0_* · p1_* · p2_* · p3_* · p4_perf/diag/report · p5_cells/problem/tune/run/report · p6_fig_setup
+  tools         make_evidence_index（运行索引与图表清单）· make_manifest.sh（全量哈希）
+  src/tests     runAllTests 列出全部测试
+  configs       reference_case（冻结的问题定义）
+  run_minimal   USER SETTINGS（用户运行参数）
+
+  [minimal]    1  J 7.10300  gV -3.61e-01  gp +5.42e+01  kkt 9.77e-01  step 1.0e-01  grey 1.000  lam [1e+03 1.03e+03]  -- -- -- 
+  [minimal]   20  J 5.62254  gV +6.62e-05  gp -8.41e-03  kkt 4.43e-02  step 2.3e-02  grey 0.090  lam [0.197 0.668]  C1 -- -- 
+  [minimal]   40  J 5.17172  gV -8.70e-05  gp -4.80e-04  kkt 1.38e-02  step 1.4e-02  grey 0.077  lam [0.528 0.806]  C1 -- -- 
+  [minimal]   60  J 5.10933  gV -6.64e-05  gp -2.12e-04  kkt 4.05e-03  step 1.4e-02  grey 0.077  lam [0.447 0.816]  C1 -- C3 
+  [minimal]   80  J 5.08363  gV -6.30e-05  gp -1.41e-04  kkt 1.93e-03  step 1.2e-02  grey 0.075  lam [0.439 0.84]  C1 -- C3 
+  [minimal]  100  J 5.07116  gV -4.35e-05  gp -5.25e-05  kkt 9.09e-04  step 9.4e-03  grey 0.075  lam [0.378 0.827]  C1 -- C3 
+  [minimal]  120  J 5.06601  gV -2.52e-05  gp -1.98e-05  kkt 4.29e-04  step 7.4e-03  grey 0.076  lam [0.385 0.829]  C1 -- C3 
+  [minimal]  140  J 5.06435  gV -1.48e-05  gp -6.11e-06  kkt 1.66e-04  step 5.0e-03  grey 0.077  lam [0.363 0.824]  C1 -- C3 
+  [minimal]  160  J 5.06369  gV -3.54e-06  gp -2.06e-08  kkt 1.03e-04  step 2.3e-03  grey 0.079  lam [0.357 0.825]  C1 -- C3 
+  [minimal]  180  J 5.06348  gV -3.29e-06  gp -1.11e-06  kkt 1.07e-04  step 2.0e-03  grey 0.077  lam [0.359 0.829]  C1 -- C3 
+  [minimal]  200  J 5.06338  gV -1.14e-06  gp -9.80e-07  kkt 6.93e-05  step 1.5e-03  grey 0.078  lam [0.345 0.826]  C1 -- C3 
+  [minimal]  220  J 5.06329  gV -2.47e-06  gp -1.83e-06  kkt 1.03e-04  step 3.2e-03  grey 0.077  lam [0.338 0.825]  C1 -- C3 
+  [minimal]  240  J 5.06321  gV -5.05e-08  gp +3.44e-07  kkt 7.78e-05  step 3.2e-04  grey 0.078  lam [0.346 0.824]  C1 C2 C3 
+  [minimal] converged at k = 240: J 5.06321  gV -5.05e-08  gp +3.44e-07  kkt 7.78e-05  (54 s, dual cap 0)
+Status: converged | converged: 1 | iterations: 240
+J 5.063208 | dp 617.805575 | V 0.350000 | g [-5.055e-08, 3.436e-07]
+Saved results to <project-root>/<tool>/thermofluid-forced-v1.1.0/results/minimal
+
+===== P3 I1 comparison =====
+                        createdAt: '2026-10-08 12:53:56'
+                      entryStatus: 'converged'
+                   entryConverged: 1
+                  entryIterations: 240
+                           entryJ: 5.0632
+                          entryDp: 617.8056
+                           entryV: 0.3500
+                           entryG: [2x1 double]
+                       p3I1Status: 'converged'
+                    p3I1Converged: 1
+                   p3I1Iterations: 240
+                            p3I1J: 5.0632
+                           p3I1Dp: 617.8056
+                            p3I1V: 0.3500
+                            p3I1G: [2x1 double]
+    initialDesignMaxAbsDifference: 0
+      finalDesignMaxAbsDifference: 0
+                           deltaJ: 0
+                          deltaDp: 0
+Phase 0 completed: 2026-10-08 12:53:56

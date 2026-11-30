@@ -1,0 +1,71 @@
+
+thermofluid-forced v1.7.0-dev-r3 〔Claude〕   (<frozen-copy>)
+  src/core      abFilter · abFilterGrad · setPassive · predictors · fileSha256
+  src/physics   abSetupStokes（原样）· abSetupThermofluid（体积热源、固定区域）
+                physThermofluid（状态+诊断）· physThermofluidSens（伴随，含 flowdp 模式）
+                brinkmanAssembly · crispSolve（显式无滑移复算）
+  src/opt       evalDesign（唯一求值链）· evalPredicted（跳过步）· mmaStep（v1.4）· polishToFeasible
+  src/loop      fullOrderRun（P3）· skipRun（P4/P5 跳步与触发）· kktResidual · simpleChannel · crispReanalysis
+  src/experiments  p0_* · p1_* · p2_* · p3_* · p4_perf/diag/report · p5_cells/problem/tune/run/report · p6_fig_setup
+                   n1_*–n9_*（N/G 线）· ns_s1_verify · ns_v5_diag · ns_gate0 · ns_gate0_report（S 线）
+                   r3_dataset（S-3 数据）· r3_gate（S-5 关口）· r1r2_support（R1-1、R2-c）（R3 线）
+  src/ns        nsSolve（牛顿/弦，计次计时）· nsConvection · nsThermo · nsFlow · nsCellRe · nsLoadFrames
+  src/r3        r3Problem（参数 → 问题）· r3Samples · r3Run · r3Feasibility · r3Shift · r3Norm
+                r3Database · r3Starts（C0–C3）· r3U1（修复，20 次求解）· r3GateReport
+  tools         make_evidence_index（运行索引与图表清单）· make_manifest.sh（全量哈希）
+  src/tests     runAllTests 列出全部测试
+  configs       reference_case（冻结的问题定义）
+
+  [T064-k10-C0] converged at k = 303: J 3.82962  gV -4.47e-07  gp +1.20e-06  kkt 3.33e-04  (151 s, dual cap 0)
+  T064 k10 C0 ：收敛，303 步，J 3.82962
+  [T064-k10-REL] converged at k = 346: J 3.82069  gV -5.27e-08  gp -1.90e-08  kkt 5.69e-05  (469 s, dual cap 0)
+  T064 k10 REL：收敛，346 步，J 3.82069
+  [T064-k10-L2] converged at k = 339: J 3.82070  gV -5.09e-09  gp -3.93e-08  kkt 5.93e-05  (355 s, dual cap 0)
+  T064 k10 L2 ：收敛，339 步，J 3.82070
+  [T064-k30-C0] budget exhausted at k = 600: J 2.26896  gV -3.93e-05  gp +6.03e-05  kkt 1.05e-03  (312 s, dual cap 0)
+  T064 k30 C0 ：未收敛，600 步，J 2.26896
+  [T064-k30-REL] budget exhausted at k = 600: J 2.27030  gV -3.78e-06  gp -1.17e-05  kkt 4.14e-04  (885 s, dual cap 0)
+  T064 k30 REL：未收敛，600 步，J 2.27030
+  [T064-k30-L2] budget exhausted at k = 600: J 2.27039  gV -1.74e-05  gp +1.45e-05  kkt 7.10e-04  (1154 s, dual cap 0)
+  T064 k30 L2 ：未收敛，600 步，J 2.27039
+  [E01-k10-C0] converged at k = 365: J 4.07294  gV -1.06e-07  gp +7.23e-08  kkt 1.50e-04  (557 s, dual cap 0)
+  E01 k10 C0 ：收敛，365 步，J 4.07294
+  [E01-k10-REL] converged at k = 393: J 4.06348  gV -1.92e-08  gp -9.71e-08  kkt 6.59e-05  (275 s, dual cap 0)
+  E01 k10 REL：收敛，393 步，J 4.06348
+  [E01-k10-L2] converged at k = 386: J 4.06348  gV -2.76e-08  gp -1.57e-07  kkt 1.11e-04  (303 s, dual cap 1)
+  E01 k10 L2 ：收敛，386 步，J 4.06348
+  [E01-k30-C0] budget exhausted at k = 600: J 2.44524  gV -1.39e-06  gp -3.90e-07  kkt 3.61e-04  (404 s, dual cap 0)
+  E01 k30 C0 ：未收敛，600 步，J 2.44524
+  [E01-k30-REL] budget exhausted at k = 600: J 2.45049  gV -3.14e-05  gp -1.32e-05  kkt 9.61e-04  (983 s, dual cap 0)
+  E01 k30 REL：未收敛，600 步，J 2.45049
+  [E01-k30-L2] budget exhausted at k = 600: J 2.45021  gV -1.23e-05  gp -5.07e-06  kkt 8.07e-04  (892 s, dual cap 1)
+  E01 k30 L2 ：未收敛，600 步，J 2.45021
+  [E02-k10-C0] converged at k = 246: J 3.81901  gV -4.45e-08  gp -1.35e-07  kkt 7.20e-05  (347 s, dual cap 0)
+  E02 k10 C0 ：收敛，246 步，J 3.81901
+  [E02-k10-REL] converged at k = 318: J 3.80558  gV -1.06e-07  gp -5.59e-07  kkt 1.27e-04  (318 s, dual cap 0)
+  E02 k10 REL：收敛，318 步，J 3.80558
+  [E02-k10-L2] converged at k = 291: J 3.81718  gV -1.07e-07  gp -9.03e-08  kkt 8.82e-05  (328 s, dual cap 0)
+  E02 k10 L2 ：收敛，291 步，J 3.81718
+  [E02-k30-C0] budget exhausted at k = 600: J 2.23573  gV -3.68e-05  gp -2.64e-05  kkt 7.95e-04  (706 s, dual cap 0)
+  E02 k30 C0 ：未收敛，600 步，J 2.23573
+  [E02-k30-REL] budget exhausted at k = 600: J 2.23488  gV -1.06e-05  gp -2.87e-06  kkt 4.40e-04  (643 s, dual cap 0)
+  E02 k30 REL：未收敛，600 步，J 2.23488
+  [E02-k30-L2] budget exhausted at k = 600: J 2.23513  gV -1.36e-05  gp -1.09e-05  kkt 5.87e-04  (282 s, dual cap 0)
+  E02 k30 L2 ：未收敛，600 步，J 2.23513
+  [E03-k10-C0] converged at k = 339: J 3.90762  gV -1.09e-07  gp -9.28e-07  kkt 1.44e-04  (219 s, dual cap 0)
+  E03 k10 C0 ：收敛，339 步，J 3.90762
+  [E03-k10-REL] converged at k = 310: J 3.92246  gV -4.04e-07  gp -2.24e-06  kkt 2.13e-04  (132 s, dual cap 0)
+  E03 k10 REL：收敛，310 步，J 3.92246
+  [E03-k10-L2] converged at k = 439: J 3.92036  gV -1.75e-07  gp -9.04e-07  kkt 1.74e-04  (179 s, dual cap 0)
+  E03 k10 L2 ：收敛，439 步，J 3.92036
+  [E03-k30-C0] converged at k = 507: J 2.28180  gV -3.55e-07  gp -1.31e-06  kkt 1.56e-04  (212 s, dual cap 0)
+  E03 k30 C0 ：收敛，507 步，J 2.28180
+  [E03-k30-REL] budget exhausted at k = 600: J 2.28918  gV -1.39e-05  gp -2.80e-05  kkt 6.05e-04  (211 s, dual cap 0)
+  E03 k30 REL：未收敛，600 步，J 2.28918
+  [E03-k30-L2] budget exhausted at k = 600: J 2.28969  gV -9.17e-05  gp +4.42e-05  kkt 1.30e-03  (205 s, dual cap 0)
+  E03 k30 L2 ：未收敛，600 步，J 2.28969
+
+导热比 10：收敛率 C0 4/4，REL 4/4，L2 4/4；步数 [303 346 339;365 393 386;246 318 291;339 310 439]
+
+导热比 30：收敛率 C0 1/4，REL 0/4，L2 0/4；步数 [600 600 600;600 600 600;600 600 600;507 600 600]
+H-R3-3（导热比 30 时相关条件热启动的收敛率高于均匀起点）：不成立

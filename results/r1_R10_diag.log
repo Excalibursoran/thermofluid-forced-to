@@ -1,0 +1,28 @@
+
+thermofluid-forced v1.7.0-dev-r3 〔Claude〕   (<frozen-copy>)
+  src/core      abFilter · abFilterGrad · setPassive · predictors · fileSha256
+  src/physics   abSetupStokes（原样）· abSetupThermofluid（体积热源、固定区域）
+                physThermofluid（状态+诊断）· physThermofluidSens（伴随，含 flowdp 模式）
+                brinkmanAssembly · crispSolve（显式无滑移复算）
+  src/opt       evalDesign（唯一求值链）· evalPredicted（跳过步）· mmaStep（v1.4）· polishToFeasible
+  src/loop      fullOrderRun（P3）· skipRun（P4/P5 跳步与触发）· kktResidual · simpleChannel · crispReanalysis
+  src/experiments  p0_* · p1_* · p2_* · p3_* · p4_perf/diag/report · p5_cells/problem/tune/run/report · p6_fig_setup
+                   n1_*–n9_*（N/G 线）· ns_s1_verify · ns_v5_diag · ns_gate0 · ns_gate0_report（S 线）
+                   r3_dataset（S-3 数据）· r3_gate（S-5 关口）· r1r2_support（R1-1、R2-c）（R3 线）
+  src/ns        nsSolve（牛顿/弦，计次计时）· nsConvection · nsThermo · nsFlow · nsCellRe · nsLoadFrames
+  src/r3        r3Problem（参数 → 问题）· r3Samples · r3Run · r3Feasibility · r3Shift · r3Norm
+                r3Database · r3Starts（C0–C3）· r3U1（修复，20 次求解）· r3GateReport
+  tools         make_evidence_index（运行索引与图表清单）· make_manifest.sh（全量哈希）
+  src/tests     runAllTests 列出全部测试
+  configs       reference_case（冻结的问题定义）
+
+  [diag F10 F] 收敛 k=240  真实求解 240  跳过 0  J 5.06321  60 s
+  F10 true n 240：每步 249.4 ms = 物理 176.7 + MMA 72.6 + 过滤/预测 1.0 + 其余 0.7；对偶迭代 11（循环 59.8 s）
+  [diag H H] 收敛 k=280  真实求解 150  跳过 130  J 5.06373  63 s
+  H   true n 150：每步 274.6 ms = 物理 180.1 + MMA 89.0 + 过滤/预测 1.4 + 其余 0.7；对偶迭代 14（循环 62.9 s）
+  H   skip n 130：每步 90.0 ms = 物理 0.0 + MMA 88.2 + 过滤/预测 1.1 + 其余 0.4；对偶迭代 14（循环 62.9 s）
+  [diag F10 F] 收敛 k=240  真实求解 240  跳过 0  J 5.06321  55 s
+  F10 true n 240：每步 228.8 ms = 物理 158.2 + MMA 69.6 + 过滤/预测 1.0 + 其余 0.6；对偶迭代 11（循环 55.2 s）
+  [diag H H] 收敛 k=280  真实求解 150  跳过 130  J 5.06373  44 s
+  H   true n 150：每步 229.5 ms = 物理 150.4 + MMA 80.8 + 过滤/预测 1.1 + 其余 0.6；对偶迭代 14（循环 44.2 s）
+  H   skip n 130：每步 81.2 ms = 物理 0.0 + MMA 79.8 + 过滤/预测 0.9 + 其余 0.3；对偶迭代 14（循环 44.2 s）

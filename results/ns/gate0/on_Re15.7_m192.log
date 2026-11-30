@@ -1,0 +1,44 @@
+
+thermofluid-forced v1.6.0-dev-ns 〔Claude〕   (<frozen-copy>)
+  src/core      abFilter · abFilterGrad · setPassive · predictors · fileSha256
+  src/physics   abSetupStokes（原样）· abSetupThermofluid（体积热源、固定区域）
+                physThermofluid（状态+诊断）· physThermofluidSens（伴随，含 flowdp 模式）
+                brinkmanAssembly · crispSolve（显式无滑移复算）
+  src/opt       evalDesign（唯一求值链）· evalPredicted（跳过步）· mmaStep（v1.4）· polishToFeasible
+  src/loop      fullOrderRun（P3）· skipRun（P4/P5 跳步与触发）· kktResidual · simpleChannel · crispReanalysis
+  src/experiments  p0_* · p1_* · p2_* · p3_* · p4_perf/diag/report · p5_cells/problem/tune/run/report · p6_fig_setup
+                   n1_*–n9_*（N/G 线）· ns_s1_verify · ns_v5_diag · ns_gate0 · ns_gate0_report（S 线）
+  src/ns        nsSolve（牛顿/弦，计次计时）· nsConvection · nsThermo · nsFlow · nsCellRe · nsLoadFrames
+  tools         make_evidence_index（运行索引与图表清单）· make_manifest.sh（全量哈希）
+  src/tests     runAllTests 列出全部测试
+  configs       reference_case（冻结的问题定义）
+
+
+########## S2 关口 0 · on · Re 15.70（ρ_f = 141.30）· 192×96 · 1 次重复 · 3 线程 · 2026-10-09 21:01:41 ##########
+策略：B1 B3 B4 PN0.9 PC0.9
+
+[I1] 参考解 600 帧，用时 1177 s；最大单元 Re 0.730；输入 results\nn\I1_on_rho.f32（sha256 7315d5070080…）
+  [I1] 帧 50/150（k = 199），已用 361 s，预计还需 723 s
+  [I1] 帧 100/150（k = 399），已用 721 s，预计还需 361 s
+  [I1] 帧 150/150（k = 599），已用 1078 s，预计还需 0 s
+[I1] 完成，策略重放用时 1078 s，已存 results\ns\gate0\on_Re15.7_m192.mat
+
+[I2] 参考解 600 帧，用时 1056 s；最大单元 Re 0.730；输入 results\nn\I2_on_rho.f32（sha256 7324d7f58def…）
+  [I2] 帧 50/150（k = 199），已用 444 s，预计还需 889 s
+  [I2] 帧 100/150（k = 399），已用 927 s，预计还需 463 s
+  [I2] 帧 150/150（k = 599），已用 1403 s，预计还需 0 s
+[I2] 完成，策略重放用时 1403 s，已存 results\ns\gate0\on_Re15.7_m192.mat
+
+[I3] 参考解 600 帧，用时 1398 s；最大单元 Re 0.693；输入 results\nn\I3_on_rho.f32（sha256 10d8e9f605be…）
+  [I3] 帧 50/150（k = 199），已用 468 s，预计还需 937 s
+  [I3] 帧 100/150（k = 399），已用 951 s，预计还需 476 s
+  [I3] 帧 150/150（k = 599），已用 1306 s，预计还需 0 s
+[I3] 完成，策略重放用时 1306 s，已存 results\ns\gate0\on_Re15.7_m192.mat
+
+[I4] 参考解 600 帧，用时 910 s；最大单元 Re 0.715；输入 results\nn\I4_on_rho.f32（sha256 bc2d2394a081…）
+  [I4] 帧 50/150（k = 199），已用 316 s，预计还需 632 s
+  [I4] 帧 100/150（k = 399），已用 633 s，预计还需 317 s
+  [I4] 帧 150/150（k = 599），已用 949 s，预计还需 0 s
+[I4] 完成，策略重放用时 949 s，已存 results\ns\gate0\on_Re15.7_m192.mat
+
+全部完成 2026-10-09 23:36:20 -> results\ns\gate0\on_Re15.7_m192.mat

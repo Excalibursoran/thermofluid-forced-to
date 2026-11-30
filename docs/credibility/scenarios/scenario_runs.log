@@ -1,0 +1,14 @@
+P6 scenarios started 2026-10-08 13:36:52 | MATLAB 24.2.0.3212159 (R2024b) Update 9 | threads 3 | scenarios 24
+  [OPEN_IN1_OUT1]    1  J 7.08012  gV -3.60e-01  gp +6.02e+01  kkt 9.82e-01  step 1.0e-01  grey 1.000  lam [1e+03 1.03e+03]  -- -- -- 
+  [OPEN_IN1_OUT1]   50  J 5.15552  gV -6.07e-05  gp -8.94e-05  kkt 1.34e-03  step 1.1e-02  grey 0.087  lam [0.193 0.771]  C1 -- C3 
+  [OPEN_IN1_OUT1]  100  J 5.14919  gV -1.30e-06  gp -2.61e-07  kkt 4.35e-05  step 2.5e-03  grey 0.083  lam [0.164 0.766]  C1 -- C3 
+  [OPEN_IN1_OUT1] converged at k = 118: J 5.14916  gV -1.65e-07  gp +3.63e-08  kkt 2.95e-05  (27 s, dual cap 0)
+SCENARIO FAILURE OPEN_IN1_OUT1 | crispReanalysis:mesh | 细网格的固定区域与粗网格 2x2 细分不一致：两者不是同一几何
+  [OPEN_IN1_OUT2]    1  J 7.21249  gV -3.60e-01  gp +5.56e+01  kkt 9.79e-01  step 1.0e-01  grey 1.000  lam [1e+03 1.03e+03]  -- -- -- 
+  [OPEN_IN1_OUT2]   50  J 5.21602  gV -5.03e-05  gp -3.38e-04  kkt 5.23e-03  step 1.5e-02  grey 0.082  lam [0.236 0.772]  C1 -- C3 
+  [OPEN_IN1_OUT2]  100  J 5.17669  gV -1.90e-05  gp -1.68e-05  kkt 5.37e-04  step 7.8e-03  grey 0.079  lam [0.203 0.77]  C1 -- C3 
+  [OPEN_IN1_OUT2]  150  J 5.17491  gV -3.16e-06  gp -2.22e-06  kkt 1.69e-04  step 3.2e-03  grey 0.083  lam [0.201 0.775]  C1 -- C3 
+  [OPEN_IN1_OUT2] converged at k = 198: J 5.17451  gV -1.09e-08  gp +8.85e-08  kkt 3.56e-05  (42 s, dual cap 0)
+SCENARIO FAILURE OPEN_IN1_OUT2 | crispReanalysis:mesh | 细网格的固定区域与粗网格 2x2 细分不一致：两者不是同一几何
+  [OPEN_IN1_OUT3]    1  J 7.48627  gV -3.60e-01  gp +5.97e+01  kkt 9.82e-01  step 1.0e-01  grey 1.000  lam [1e+03 1.03e+03]  -- -- -- 
+  [OPEN_IN1_OUT3]   50  J 5.54047  gV -8.42e-05  gp -6.26e-04  kkt 1.17e-02  step 1.4e-02  grey 0.081  lam [0.808 0.943]  C1 -- -- 

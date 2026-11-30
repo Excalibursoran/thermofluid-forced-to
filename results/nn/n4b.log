@@ -1,0 +1,33 @@
+
+thermofluid-forced v1.5.0-dev-ml 〔Claude〕   (<project-root>/<tool>/forced-convection-TO/thermofluid-forced-v1.5.0-ml)
+  src/core      abFilter · abFilterGrad · setPassive · predictors · fileSha256
+  src/physics   abSetupStokes（原样）· abSetupThermofluid（体积热源、固定区域）
+                physThermofluid（状态+诊断）· physThermofluidSens（伴随，含 flowdp 模式）
+                brinkmanAssembly · crispSolve（显式无滑移复算）
+  src/opt       evalDesign（唯一求值链）· evalPredicted（跳过步）· mmaStep（v1.4）· polishToFeasible
+  src/loop      fullOrderRun（P3）· skipRun（P4/P5 跳步与触发）· kktResidual · simpleChannel · crispReanalysis
+  src/experiments  p0_* · p1_* · p2_* · p3_* · p4_perf/diag/report · p5_cells/problem/tune/run/report · p6_fig_setup
+  tools         make_evidence_index（运行索引与图表清单）· make_manifest.sh（全量哈希）
+  src/tests     runAllTests 列出全部测试
+  configs       reference_case（冻结的问题定义）
+
+  [I1-F-t1 F] 收敛 k=240  真实求解 240  跳过 0  J 5.06321  33 s
+  I1 第1轮 F  ：收敛=1 k=240（真实 240 / 跳过 0）墙钟 33.3 s | 真实步 134 ms，跳过步 NaN ms（其中推理 NaN ms），r = 0.00，当量 240
+  [I1-ANN-t1 ANN] 收敛 k=288  真实求解 87  跳过 201  J 5.06580  39 s
+  I1 第1轮 ANN：收敛=1 k=288（真实 87 / 跳过 201）墙钟 39.1 s | 真实步 151 ms，跳过步 126 ms（其中推理 17 ms），r = 0.83，当量 255
+  [I1-ANN-t2 ANN] 收敛 k=288  真实求解 87  跳过 201  J 5.06580  50 s
+  I1 第2轮 ANN：收敛=1 k=288（真实 87 / 跳过 201）墙钟 50.3 s | 真实步 161 ms，跳过步 135 ms（其中推理 18 ms），r = 0.84，当量 255
+  [I1-F-t2 F] 收敛 k=240  真实求解 240  跳过 0  J 5.06321  52 s
+  I1 第2轮 F  ：收敛=1 k=240（真实 240 / 跳过 0）墙钟 52.3 s | 真实步 216 ms，跳过步 NaN ms（其中推理 NaN ms），r = 0.00，当量 240
+  [I3-F-t1 F] 收敛 k=174  真实求解 174  跳过 0  J 5.06320  33 s
+  I3 第1轮 F  ：收敛=1 k=174（真实 174 / 跳过 0）墙钟 32.8 s | 真实步 213 ms，跳过步 NaN ms（其中推理 NaN ms），r = 0.00，当量 174
+  [I3-ANN-t1 ANN] 收敛 k=224  真实求解 71  跳过 153  J 5.06384  32 s
+  I3 第1轮 ANN：收敛=1 k=224（真实 71 / 跳过 153）墙钟 32.3 s | 真实步 153 ms，跳过步 128 ms（其中推理 17 ms），r = 0.84，当量 199
+  [I3-ANN-t2 ANN] 收敛 k=224  真实求解 71  跳过 153  J 5.06384  33 s
+  I3 第2轮 ANN：收敛=1 k=224（真实 71 / 跳过 153）墙钟 32.5 s | 真实步 152 ms，跳过步 130 ms（其中推理 17 ms），r = 0.85，当量 202
+  [I3-F-t2 F] 收敛 k=174  真实求解 174  跳过 0  J 5.06320  22 s
+  I3 第2轮 F  ：收敛=1 k=174（真实 174 / 跳过 0）墙钟 22.4 s | 真实步 128 ms，跳过步 NaN ms（其中推理 NaN ms），r = 0.00，当量 174
+
+写出 results/nn/timing_ANN.json
+
+##### 完成 2026-10-03 13:27:50 #####

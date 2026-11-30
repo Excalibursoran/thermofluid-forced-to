@@ -1,0 +1,29 @@
+
+thermofluid-forced v1.7.0-dev-r3 〔Claude〕   (<frozen-copy>)
+  src/core      abFilter · abFilterGrad · setPassive · predictors · fileSha256
+  src/physics   abSetupStokes（原样）· abSetupThermofluid（体积热源、固定区域）
+                physThermofluid（状态+诊断）· physThermofluidSens（伴随，含 flowdp 模式）
+                brinkmanAssembly · crispSolve（显式无滑移复算）
+  src/opt       evalDesign（唯一求值链）· evalPredicted（跳过步）· mmaStep（v1.4）· polishToFeasible
+  src/loop      fullOrderRun（P3）· skipRun（P4/P5 跳步与触发）· kktResidual · simpleChannel · crispReanalysis
+  src/experiments  p0_* · p1_* · p2_* · p3_* · p4_perf/diag/report · p5_cells/problem/tune/run/report · p6_fig_setup
+                   n1_*–n9_*（N/G 线）· ns_s1_verify · ns_v5_diag · ns_gate0 · ns_gate0_report（S 线）
+                   r3_dataset（S-3 数据）· r3_gate（S-5 关口）· r1r2_support（R1-1、R2-c）（R3 线）
+  src/ns        nsSolve（牛顿/弦，计次计时）· nsConvection · nsThermo · nsFlow · nsCellRe · nsLoadFrames
+  src/r3        r3Problem（参数 → 问题）· r3Samples · r3Run · r3Feasibility · r3Shift · r3Norm
+                r3Database · r3Starts（C0–C3）· r3U1（修复，20 次求解）· r3GateReport
+  tools         make_evidence_index（运行索引与图表清单）· make_manifest.sh（全量哈希）
+  src/tests     runAllTests 列出全部测试
+  configs       reference_case（冻结的问题定义）
+
+
+=== R3 S-7 评估（16 个测试点；J_ref 用全部收敛且可行的 U2 运行）===
+U2 步数中位：C0 223.0  C1 63.0  C2 52.5  C3 52.5 | L1 48.5  L1a 51.0  L2 44.0
+H-R3-1：最好的学习起点 L2，中位 44.0（门槛 ≤ 47.25）→ 1；≥ 90% 的点收敛、可行且差距 ≤ 0.1%：100% → 1 ==> 成立
+U1 目标差距中位：C1 0.418%  C2 0.337%  C3 0.291%  F20 13.549% | L1 0.294%  L1a 0.270%  L2 0.078%；学习方法可行率 [100 100 100]
+H-R3-2：最好的学习 L2 0.078% 对最好的常规 C3 0.291%（需 ≤ 一半 1、差 ≥ 0.1 个百分点 1、可行率 ≥ 90% 1）==> 成立
+H-R3-0：最好的数据驱动 L2 的步数中位为 C0 的 20%
+学习曲线（U2 步数中位 / U1 差距中位）：
+  n 16：C1 65 / 0.62%；C2 58 / 0.57%；C3 91 / 0.41%；L1 66 / 0.52%；L1a 60 / 0.43%；L2 NaN / NaN%
+  n 32：C1 73 / 0.51%；C2 57 / 0.37%；C3 82 / 0.39%；L1 46 / 0.49%；L1a 55 / 0.52%；L2 NaN / NaN%
+  n 64：C1 63 / 0.42%；C2 52 / 0.34%；C3 52 / 0.29%；L1 48 / 0.29%；L1a 51 / 0.27%；L2 44 / 0.08%

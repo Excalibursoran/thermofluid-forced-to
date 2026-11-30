@@ -1,0 +1,42 @@
+
+thermofluid-forced v1.1.0-dev   (<project-root>/<tool>/thermofluid-forced-v1.1.0)
+  src/core      abFilter · abFilterGrad · setPassive · predictors
+  src/physics   abSetupStokes（原样）· abSetupThermofluid（体积热源、固定区域）
+                physThermofluid（状态+诊断）· physThermofluidSens（伴随，含 flowdp 模式）
+  src/opt       mmaStep（v1.4，默认行为与旧版逐位相同）· polishToFeasible
+  src/tests     runAllTests 列出全部测试
+  configs       reference_case（冻结的问题定义）
+
+TIMING physThermofluidSens 96x48: median 0.328 s (min 0.304, max 0.345)
+TIMING abFilterGrad: 0.0082 s
+TIMING crispSolve 192x96: 0.675 s (J 7.10028 dp 286.869)
+
+########## P1.6 · 设计表示：滤波灰带与投影 ##########
+α_max = 1.0e+06（P1.4 选定）；参照 = 阈值化后的显式无滑移解
+      半径       β         设计     dp(滤波投影)    dp(阈值无滑移)      dp 误差       J 误差        灰度
+    W/32       0   straight       431.06       284.96      51.3%     -0.60%     17.2%
+    W/32       0     curved       500.17       343.60      45.6%     -0.63%     17.3%
+    W/32       4   straight       354.09       284.96      24.3%     -0.53%      8.6%
+    W/32       4     curved       402.40       343.60      17.1%     -0.60%     10.4%
+    W/32       8   straight       301.18       284.96       5.7%     -0.34%      8.6%
+    W/32       8     curved       343.35       343.60      -0.1%     -0.49%      5.9%
+    W/32      16   straight       282.32       284.96      -0.9%     -0.10%      0.0%
+    W/32      16     curved       329.72       343.60      -4.0%     -0.29%      1.7%
+    W/32      32   straight       280.72       284.96      -1.5%     -0.07%      0.0%
+    W/32      32     curved       332.32       343.60      -3.3%     -0.15%      0.1%
+    W/48       0   straight       337.61       284.96      18.5%     -0.58%      8.6%
+    W/48       0     curved       392.05       343.60      14.1%     -0.64%     10.4%
+    W/48       4   straight       308.90       284.96       8.4%     -0.45%      8.6%
+    W/48       4     curved       354.17       343.60       3.1%     -0.55%      8.7%
+    W/48       8   straight       286.25       284.96       0.5%     -0.17%      0.0%
+    W/48       8     curved       334.05       343.60      -2.8%     -0.31%      1.7%
+    W/48      16   straight       280.83       284.96      -1.4%     -0.07%      0.0%
+    W/48      16     curved       333.61       343.60      -2.9%     -0.14%      0.0%
+    W/48      32   straight       280.71       284.96      -1.5%     -0.07%      0.0%
+    W/48      32     curved       334.51       343.60      -2.6%     -0.11%      0.0%
+
+规则：|dp 误差| ≤ 10% 且 |J 误差| ≤ 3%（两个设计都满足）；先取最小 β，再取较大半径
+-> 选定 β = 4，滤波半径 W/48：dp 误差 +8.4% / +3.1%，J 误差 -0.5% / -0.5%，灰度 +8.6% / +8.7%
+
+saved -> results\P1\projection_choice.mat
+

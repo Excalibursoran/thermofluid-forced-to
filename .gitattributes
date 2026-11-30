@@ -1,0 +1,5 @@
+# Keep every tracked file byte-for-byte identical to the working tree, so that
+# docs/MANIFEST_repo_v1.8.0.sha256 verifies after a fresh clone on any platform.
+# (Several result logs were converted from GBK to UTF-8; no line endings were
+# rewritten.)
+* -text

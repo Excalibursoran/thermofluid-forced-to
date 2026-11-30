@@ -1,0 +1,23 @@
+
+thermofluid-forced v1.1.0-dev   (<project-root>/<tool>/thermofluid-forced-v1.1.0)
+  src/core      abFilter · abFilterGrad · setPassive · predictors
+  src/physics   abSetupStokes（原样）· abSetupThermofluid（体积热源、固定区域）
+                physThermofluid（状态+诊断）· physThermofluidSens（伴随，含 flowdp 模式）
+  src/opt       mmaStep（v1.4，默认行为与旧版逐位相同）· polishToFeasible
+  src/tests     runAllTests 列出全部测试
+  configs       reference_case（冻结的问题定义）
+
+
+########## P3 · 全求解 I1 ##########
+预算 1000 次真实求解；C1 可行 ≤ 1e-3 · C2 最近 10 步 rms ≤ 1e-3 · C3 ε_KKT ≤ 1e-2
+  [I1]    1  J 7.10300  gV -3.61e-01  gp +5.42e+01  kkt 9.77e-01  step 1.0e-01  grey 1.000  lam [1e+03 1.03e+03]  -- -- -- 
+  [I1]   50  J 5.13506  gV -9.67e-05  gp -3.81e-04  kkt 6.52e-03  step 1.5e-02  grey 0.076  lam [0.463 0.806]  C1 -- C3 
+  [I1]  100  J 5.07116  gV -4.35e-05  gp -5.25e-05  kkt 9.09e-04  step 9.4e-03  grey 0.075  lam [0.378 0.827]  C1 -- C3 
+  [I1]  150  J 5.06391  gV -8.66e-06  gp -1.27e-05  kkt 1.99e-04  step 5.8e-03  grey 0.077  lam [0.347 0.822]  C1 -- C3 
+  [I1]  200  J 5.06338  gV -1.14e-06  gp -9.80e-07  kkt 6.93e-05  step 1.5e-03  grey 0.078  lam [0.345 0.826]  C1 -- C3 
+  [I1] converged at k = 240: J 5.06321  gV -5.05e-08  gp +3.44e-07  kkt 7.78e-05  (71 s, dual cap 0)
+  P1 门槛：质量 7.8e-15  热收支 -5.0e-16  回流 0%  单元 Pe 最大 0.929  -> PASS
+  清晰复算（0.5）：V 0.3505 (g_V +1.47e-03) | 96: J 5.10345 dp 575.99 | 192: J 5.09295 dp 580.97 (g_p -5.96e-02) | ΔJ(表示-清晰192) -0.58%  Δdp +6.34%  -> G3 **FAIL**
+  保体积阈值（登记的补救）：thr 0.589 V 0.3500 (g_V +1.33e-04) | 192: J 5.09288 dp 581.38 (g_p -5.90e-02)
+  saved -> results\P3\run_I1.mat
+

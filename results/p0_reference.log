@@ -1,0 +1,41 @@
+
+thermofluid-forced v1.1.0-dev   (<project-root>/<tool>/thermofluid-forced-v1.1.0)
+  src/core      abFilter · abFilterGrad · setPassive · predictors
+  src/physics   abSetupStokes（原样）· abSetupThermofluid（体积热源、固定区域）
+                physThermofluid（状态+诊断）· physThermofluidSens（伴随，含 flowdp 模式）
+  src/opt       mmaStep（v1.4，默认行为与旧版逐位相同）· polishToFeasible
+  src/tests     runAllTests 列出全部测试
+  configs       reference_case（冻结的问题定义）
+
+
+########## P0 · 参考工况 ##########
+
+=== 1. 各网格上几何是否是同一个问题 ===
+      网格     rmin      热源元        缓冲列        总功率误差   Σ cObj - 1     Σ cp(入口)         告警
+   48x24      1.50       48          2      0.0e+00      0.0e+00     1.000000          无
+   96x48      3.00      192          4      0.0e+00      4.4e-16     1.000000          无
+  144x72      4.50      432          6      0.0e+00      1.8e-15     1.000000          无
+  192x96      6.00      768          8      0.0e+00      2.0e-15     1.000000          无
+
+=== 2. 直通道参考（开口所在的中间三分之一带，贯穿全宽）===
+      网格       dp(滤波)       dp(锐边)        J(滤波)          V活跃        物理热收支         回流
+   48x24       198.245      221.277      6.85890       0.3297   -2.91e-02       0.00
+   96x48       192.693      221.279      6.80220       0.3300   -6.73e-03       0.00
+  144x72       192.894      220.728      6.79126       0.3301   -2.96e-03       0.00
+  192x96       192.839      220.513      6.78993       0.3301   -1.65e-03       0.00
+
+参考网格 96x48：直通道（滤波）dp = 192.693  ->  dpMax = 2.0 × 192.693 = 385.386
+直通道活跃区流体分数 0.3300（上限 0.35）：可行 —— 至少一套可行初始流道成立
+
+=== 3. 无量纲数 ===
+  区域 1 × 0.5，开口高 D = 0.1667，入口平均速度 0.6667，单位厚度流量 0.1111
+  Pe_D = U_m D / a_f = 11.11     Pe_W = U_m W / a_f = 66.7     k_s/k_f = 3.0
+  二维中单一通道的 Re = 单位厚度流量 / ν，与通道宽窄无关；分流后每支更小。
+  同一 Pe_D 对应的 Re_D = Pe_D / Pr：
+     水 20°C           Pr =  7.00   Re_D =   1.59   惯性开始可见，须单列说明
+     乙二醇水溶液 50%       Pr = 30.00   Re_D =   0.37   Stokes 近似成立
+     介电冷却液            Pr = 60.00   Re_D =   0.19   Stokes 近似成立
+     空气               Pr =  0.71   Re_D =  15.65   **Stokes 不成立**
+
+saved -> results\P0\p0_reference.mat
+

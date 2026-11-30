@@ -1,0 +1,41 @@
+{
+ "best_val": 0.010420726612210274,
+ "best_epoch": 521,
+ "epochs": 821,
+ "wall_s": 225.8311163000035,
+ "n": 16,
+ "width": 8,
+ "fold": 4,
+ "train_ids": [
+  "T001",
+  "T002",
+  "T003",
+  "T004",
+  "T005",
+  "T006",
+  "T007",
+  "T008",
+  "T010",
+  "T011",
+  "T013",
+  "T014",
+  "T015",
+  "T016"
+ ],
+ "val_ids": [
+  "T009",
+  "T012"
+ ],
+ "start": "2026-10-10 21:47:22",
+ "end": "2026-10-10 21:51:08",
+ "worker": "E",
+ "pid": 37872,
+ "threads": 3,
+ "torch": "2.12.0+cpu",
+ "sha256_weights": "104ca571fb04fdccf2a4e62dcd40a1c51f37e578cd11e2f4a711e4605ab192da",
+ "sha256_script": "e7f723c924c04b91f38e425b9fc22b0f61e06fef0a60cd8767e7caf8ef154f18",
+ "sha256_net": "83b9e29d29215d847db5dd7a6454df85cdb68da00a0008d33a78eabc6a8fc39a",
+ "sha256_train": "9462d8e6056ab79787ac8daf9861ff128fa2729f194b3eef6da2526f37b37a36",
+ "max_epochs": 3000,
+ "patience": 300
+}

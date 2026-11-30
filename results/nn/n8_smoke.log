@@ -1,0 +1,33 @@
+
+thermofluid-forced v1.5.0-dev-ml 〔Claude〕   (<project-root>/<tool>/forced-convection-TO/thermofluid-forced-v1.5.0-ml)
+  src/core      abFilter · abFilterGrad · setPassive · predictors · fileSha256
+  src/physics   abSetupStokes（原样）· abSetupThermofluid（体积热源、固定区域）
+                physThermofluid（状态+诊断）· physThermofluidSens（伴随，含 flowdp 模式）
+                brinkmanAssembly · crispSolve（显式无滑移复算）
+  src/opt       evalDesign（唯一求值链）· evalPredicted（跳过步）· mmaStep（v1.4）· polishToFeasible
+  src/loop      fullOrderRun（P3）· skipRun（P4/P5 跳步与触发）· kktResidual · simpleChannel · crispReanalysis
+  src/experiments  p0_* · p1_* · p2_* · p3_* · p4_perf/diag/report · p5_cells/problem/tune/run/report · p6_fig_setup
+  tools         make_evidence_index（运行索引与图表清单）· make_manifest.sh（全量哈希）
+  src/tests     runAllTests 列出全部测试
+  configs       reference_case（冻结的问题定义）
+
+
+##### W0 I1：跳过帧 20，需重算真实帧 8 #####
+
+##### W0 I3：跳过帧 20，需重算真实帧 8 #####
+
+核对 K1 恒等式残差最大 1.5e-15（≤1e-8）| K2 真实帧 dp 对数据集最大 2.0e-08（≤1e-5）| K3 对生产链最大 0.0e+00（≤1e-12）
+
+成本（配对，中位）：组装 18.1 ms，分解 46.2 ms，回代 18.2 ms；修正路径的残差+内积 0.35 ms
+ρ_c 中位：P1 0.222，P2 0.221；组装占精确路径 0.217
+  I1 滞后全 n=  20 | P0 中位 1.19e-01 p95 3.26e-01 最大 3.38e-01 ≤1e-3   5.0% | P1 中位 5.94e-02 p95 3.55e-01 最大 5.92e-01 ≤1e-3   0.0% | P2 中位 1.29e-01 p95 5.98e-01 最大 1.46e+00 ≤1e-3   0.0%
+  I1 滞后1 n=   7 | P0 中位 9.11e-02 p95 2.28e-01 最大 2.28e-01 ≤1e-3  14.3% | P1 中位 2.29e-02 p95 6.08e-02 最大 6.08e-02 ≤1e-3   0.0% | P2 中位 6.36e-02 p95 1.42e-01 最大 1.42e-01 ≤1e-3   0.0%
+  I1 滞后2 n=   7 | P0 中位 1.68e-01 p95 3.26e-01 最大 3.26e-01 ≤1e-3   0.0% | P1 中位 6.48e-02 p95 2.50e-01 最大 2.50e-01 ≤1e-3   0.0% | P2 中位 2.59e-01 p95 5.26e-01 最大 5.26e-01 ≤1e-3   0.0%
+  I1 滞后3 n=   6 | P0 中位 1.54e-01 p95 3.38e-01 最大 3.38e-01 ≤1e-3   0.0% | P1 中位 1.16e-01 p95 5.92e-01 最大 5.92e-01 ≤1e-3   0.0% | P2 中位 3.39e-01 p95 1.46e+00 最大 1.46e+00 ≤1e-3   0.0%
+  I3 滞后全 n=  20 | P0 中位 3.48e-03 p95 5.73e-02 最大 7.24e-02 ≤1e-3  35.0% | P1 中位 8.30e-04 p95 2.59e-02 最大 2.66e-02 ≤1e-3  55.0% | P2 中位 5.02e-04 p95 5.66e-02 最大 5.67e-02 ≤1e-3  65.0%
+  I3 滞后1 n=   7 | P0 中位 2.36e-03 p95 4.05e-02 最大 4.05e-02 ≤1e-3  42.9% | P1 中位 2.80e-04 p95 8.28e-03 最大 8.28e-03 ≤1e-3  71.4% | P2 中位 1.23e-04 p95 1.81e-02 最大 1.81e-02 ≤1e-3  71.4%
+  I3 滞后2 n=   7 | P0 中位 4.61e-03 p95 7.24e-02 最大 7.24e-02 ≤1e-3  28.6% | P1 中位 8.36e-04 p95 2.59e-02 最大 2.59e-02 ≤1e-3  57.1% | P2 中位 4.45e-04 p95 5.66e-02 最大 5.66e-02 ≤1e-3  57.1%
+  I3 滞后3 n=   6 | P0 中位 4.55e-03 p95 5.73e-02 最大 5.73e-02 ≤1e-3  33.3% | P1 中位 1.25e-03 p95 2.66e-02 最大 2.66e-02 ≤1e-3  33.3% | P2 中位 7.54e-04 p95 5.67e-02 最大 5.67e-02 ≤1e-3  66.7%
+合计 | P0 中位 3.26e-02 | P1 中位 1.51e-02（2.2 倍）| P2 中位 2.27e-02（1.4 倍）
+预警 P1：阈值 2.07e-02（标定超差 20 点）| 留出超差 9 点，召回 0.556，标记率 0.250 | c_eff 0.418
+预警 P2：阈值 4.43e-03（标定超差 20 点）| 留出超差 7 点，召回 1.000，标记率 0.500 | c_eff 0.612

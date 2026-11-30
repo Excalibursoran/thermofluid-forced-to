@@ -1,0 +1,49 @@
+
+thermofluid-forced v1.5.0-dev-ml 〔Claude〕   (<project-root>/<tool>/forced-convection-TO/thermofluid-forced-v1.5.0-ml)
+  src/core      abFilter · abFilterGrad · setPassive · predictors · fileSha256
+  src/physics   abSetupStokes（原样）· abSetupThermofluid（体积热源、固定区域）
+                physThermofluid（状态+诊断）· physThermofluidSens（伴随，含 flowdp 模式）
+                brinkmanAssembly · crispSolve（显式无滑移复算）
+  src/opt       evalDesign（唯一求值链）· evalPredicted（跳过步）· mmaStep（v1.4）· polishToFeasible
+  src/loop      fullOrderRun（P3）· skipRun（P4/P5 跳步与触发）· kktResidual · simpleChannel · crispReanalysis
+  src/experiments  p0_* · p1_* · p2_* · p3_* · p4_perf/diag/report · p5_cells/problem/tune/run/report · p6_fig_setup
+  tools         make_evidence_index（运行索引与图表清单）· make_manifest.sh（全量哈希）
+  src/tests     runAllTests 列出全部测试
+  configs       reference_case（冻结的问题定义）
+
+
+########## N6 在策略数据 · k10 × I1（H，诊断模式）##########
+  [k10 I1-on H]    1 T J 4.02297 gV -3.61e-01 gp +5.42e+01 kkt 9.76e-01 step 1.0e-01
+  [k10 I1-on H]  200 T J 4.10693 gV +1.11e-03 gp -2.38e-01 kkt 4.25e-01 step 3.8e-02
+  [k10 I1-on H]  400 T J 4.10892 gV +1.62e-03 gp -2.40e-01 kkt 4.38e-01 step 3.7e-02
+  [k10 I1-on H]  600 T J 4.10805 gV +1.39e-03 gp -2.41e-01 kkt 4.46e-01 step 3.7e-02
+  [k10 I1-on H] 未收敛 k=600  真实求解 165  跳过 435  J NaN  212 s
+  与 P5 已存运行比对：逐位相同
+
+########## N6 在策略数据 · k10 × I2（H，诊断模式）##########
+  [k10 I2-on H]    1 T J 4.31661 gV -6.06e-02 gp -5.00e-01 kkt 2.91e-01 step 4.0e-02
+  [k10 I2-on H]  200 T J 4.10631 gV -6.66e-03 gp -2.05e-01 kkt 5.25e-01 step 4.1e-02
+  [k10 I2-on H]  400 T J 4.10706 gV -5.66e-03 gp -2.08e-01 kkt 5.25e-01 step 4.3e-02
+  [k10 I2-on H]  600 T J 4.10957 gV -6.79e-03 gp -2.13e-01 kkt 5.70e-01 step 4.2e-02
+  [k10 I2-on H] 未收敛 k=600  真实求解 165  跳过 435  J NaN  154 s
+  与 P5 已存运行比对：逐位相同
+
+########## N6 在策略数据 · k10 × I3（H，诊断模式）##########
+  [k10 I3-on H]    1 T J 4.41954 gV -1.67e-01 gp -6.59e-02 kkt 7.35e-02 step 3.8e-02
+  [k10 I3-on H]  200 T J 4.10125 gV +1.39e-03 gp -1.71e-01 kkt 3.84e-01 step 2.9e-02
+  [k10 I3-on H]  400 T J 4.09883 gV +3.94e-03 gp -1.76e-01 kkt 3.95e-01 step 2.8e-02
+  [k10 I3-on H]  600 T J 4.09980 gV +4.62e-03 gp -1.79e-01 kkt 3.93e-01 step 2.8e-02
+  [k10 I3-on H] 未收敛 k=600  真实求解 165  跳过 435  J NaN  172 s
+  与 P5 已存运行比对：逐位相同
+
+########## N6 在策略数据 · k10 × I4（H，诊断模式）##########
+  [k10 I4-on H]    1 T J 4.67162 gV +2.89e-02 gp +9.38e-02 kkt 5.72e-02 step 2.2e-02
+  [k10 I4-on H]  200 T J 4.26861 gV +8.29e-04 gp -3.15e-01 kkt 5.89e-01 step 5.7e-02
+  [k10 I4-on H]  400 T J 4.26641 gV +8.40e-04 gp -3.14e-01 kkt 5.72e-01 step 5.7e-02
+  [k10 I4-on H]  600 T J 4.26324 gV +7.39e-04 gp -3.11e-01 kkt 5.64e-01 step 5.6e-02
+  [k10 I4-on H] 未收敛 k=600  真实求解 165  跳过 435  J NaN  129 s
+  与 P5 已存运行比对：逐位相同
+
+写出 -> results\nn\k10\dataset_on.json
+
+##### 完成 2026-10-03 13:12:12 #####

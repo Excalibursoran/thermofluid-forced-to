@@ -1,0 +1,132 @@
+
+thermofluid-forced v1.7.0-dev-r3 〔Claude〕   (<frozen-copy>)
+  src/core      abFilter · abFilterGrad · setPassive · predictors · fileSha256
+  src/physics   abSetupStokes（原样）· abSetupThermofluid（体积热源、固定区域）
+                physThermofluid（状态+诊断）· physThermofluidSens（伴随，含 flowdp 模式）
+                brinkmanAssembly · crispSolve（显式无滑移复算）
+  src/opt       evalDesign（唯一求值链）· evalPredicted（跳过步）· mmaStep（v1.4）· polishToFeasible
+  src/loop      fullOrderRun（P3）· skipRun（P4/P5 跳步与触发）· kktResidual · simpleChannel · crispReanalysis
+  src/experiments  p0_* · p1_* · p2_* · p3_* · p4_perf/diag/report · p5_cells/problem/tune/run/report · p6_fig_setup
+                   n1_*–n9_*（N/G 线）· ns_s1_verify · ns_v5_diag · ns_gate0 · ns_gate0_report（S 线）
+                   r3_dataset（S-3 数据）· r3_gate（S-5 关口）· r1r2_support（R1-1、R2-c）（R3 线）
+  src/ns        nsSolve（牛顿/弦，计次计时）· nsConvection · nsThermo · nsFlow · nsCellRe · nsLoadFrames
+  src/r3        r3Problem（参数 → 问题）· r3Samples · r3Run · r3Feasibility · r3Shift · r3Norm
+                r3Database · r3Starts（C0–C3）· r3U1（修复，20 次求解）· r3GateReport
+  tools         make_evidence_index（运行索引与图表清单）· make_manifest.sh（全量哈希）
+  src/tests     runAllTests 列出全部测试
+  configs       reference_case（冻结的问题定义）
+
+
+########## R3 墙钟抽样确认：点 E02 E08 E10 E12 E14 E16；臂 C0 / C3 / L2；2026-10-10 22:17:58 ##########
+  [wall r1 E02 C0] converged at k = 178: J 5.17131  gV -5.67e-08  gp -7.83e-09  kkt 2.24e-05  (31 s, dual cap 0)
+  r1 E02 C0  ：178 步，30.7 s，与已存运行相同 1
+  [wall r1 E02 C3] converged at k = 42: J 5.17130  gV -1.81e-08  gp -6.00e-09  kkt 1.83e-05  (9 s, dual cap 0)
+  r1 E02 C3  ：42 步，9.0 s，与已存运行相同 1
+  [wall r1 E02 L2] converged at k = 35: J 5.17143  gV -3.83e-08  gp +1.39e-07  kkt 9.07e-05  (7 s, dual cap 0)
+  r1 E02 L2  ：35 步，7.4 s，与已存运行相同 1
+  [wall r1 E08 C0] converged at k = 223: J 4.96959  gV -2.44e-07  gp +1.99e-08  kkt 1.12e-05  (48 s, dual cap 0)
+  r1 E08 C0  ：223 步，47.5 s，与已存运行相同 1
+  [wall r1 E08 C3] converged at k = 60: J 4.96948  gV -2.16e-07  gp +3.04e-07  kkt 7.85e-05  (13 s, dual cap 0)
+  r1 E08 C3  ：60 步，12.9 s，与已存运行相同 1
+  [wall r1 E08 L2] converged at k = 40: J 4.96944  gV -1.52e-07  gp +1.05e-06  kkt 1.89e-04  (8 s, dual cap 0)
+  r1 E08 L2  ：40 步，8.3 s，与已存运行相同 1
+  [wall r1 E10 C0] converged at k = 303: J 5.00421  gV -2.84e-08  gp -2.17e-08  kkt 1.26e-05  (81 s, dual cap 0)
+  r1 E10 C0  ：303 步，81.0 s，与已存运行相同 1
+  [wall r1 E10 C3] converged at k = 68: J 5.00421  gV -4.12e-08  gp -2.90e-08  kkt 1.14e-05  (19 s, dual cap 0)
+  r1 E10 C3  ：68 步，18.7 s，与已存运行相同 1
+  [wall r1 E10 L2] converged at k = 63: J 5.00421  gV -2.13e-08  gp -1.21e-08  kkt 1.12e-05  (17 s, dual cap 0)
+  r1 E10 L2  ：63 步，17.4 s，与已存运行相同 1
+  [wall r1 E12 C0] converged at k = 207: J 5.08275  gV -3.04e-08  gp +1.30e-07  kkt 4.17e-05  (46 s, dual cap 0)
+  r1 E12 C0  ：207 步，46.2 s，与已存运行相同 1
+  [wall r1 E12 C3] converged at k = 45: J 5.08278  gV -3.19e-07  gp -4.55e-08  kkt 6.10e-05  (11 s, dual cap 0)
+  r1 E12 C3  ：45 步，10.9 s，与已存运行相同 1
+  [wall r1 E12 L2] converged at k = 41: J 5.08276  gV -3.03e-08  gp +1.99e-07  kkt 6.38e-05  (10 s, dual cap 0)
+  r1 E12 L2  ：41 步，10.3 s，与已存运行相同 1
+  [wall r1 E14 C0] converged at k = 239: J 4.96517  gV -3.13e-08  gp +6.60e-09  kkt 2.13e-05  (56 s, dual cap 0)
+  r1 E14 C0  ：239 步，55.8 s，与已存运行相同 1
+  [wall r1 E14 C3] converged at k = 51: J 4.96509  gV -2.13e-07  gp +3.22e-08  kkt 3.74e-05  (12 s, dual cap 0)
+  r1 E14 C3  ：51 步，11.9 s，与已存运行相同 1
+  [wall r1 E14 L2] converged at k = 39: J 4.96514  gV -2.35e-07  gp +3.37e-07  kkt 1.83e-04  (9 s, dual cap 0)
+  r1 E14 L2  ：39 步，8.5 s，与已存运行相同 1
+  [wall r1 E16 C0] converged at k = 223: J 5.04737  gV -1.13e-07  gp -2.27e-08  kkt 6.47e-06  (48 s, dual cap 0)
+  r1 E16 C0  ：223 步，48.3 s，与已存运行相同 1
+  [wall r1 E16 C3] converged at k = 41: J 5.04741  gV -2.81e-08  gp +8.50e-08  kkt 3.49e-05  (9 s, dual cap 0)
+  r1 E16 C3  ：41 步，8.6 s，与已存运行相同 1
+  [wall r1 E16 L2] converged at k = 40: J 5.04738  gV -2.03e-07  gp +1.12e-07  kkt 4.77e-05  (9 s, dual cap 0)
+  r1 E16 L2  ：40 步，8.7 s，与已存运行相同 1
+  [wall r2 E02 L2] converged at k = 35: J 5.17143  gV -3.83e-08  gp +1.39e-07  kkt 9.07e-05  (8 s, dual cap 0)
+  r2 E02 L2  ：35 步，7.6 s，与已存运行相同 1
+  [wall r2 E02 C3] converged at k = 42: J 5.17130  gV -1.81e-08  gp -6.00e-09  kkt 1.83e-05  (9 s, dual cap 0)
+  r2 E02 C3  ：42 步，9.0 s，与已存运行相同 1
+  [wall r2 E02 C0] converged at k = 178: J 5.17131  gV -5.67e-08  gp -7.83e-09  kkt 2.24e-05  (39 s, dual cap 0)
+  r2 E02 C0  ：178 步，38.7 s，与已存运行相同 1
+  [wall r2 E08 L2] converged at k = 40: J 4.96944  gV -1.52e-07  gp +1.05e-06  kkt 1.89e-04  (8 s, dual cap 0)
+  r2 E08 L2  ：40 步，8.4 s，与已存运行相同 1
+  [wall r2 E08 C3] converged at k = 60: J 4.96948  gV -2.16e-07  gp +3.04e-07  kkt 7.85e-05  (13 s, dual cap 0)
+  r2 E08 C3  ：60 步，13.2 s，与已存运行相同 1
+  [wall r2 E08 C0] converged at k = 223: J 4.96959  gV -2.44e-07  gp +1.99e-08  kkt 1.12e-05  (47 s, dual cap 0)
+  r2 E08 C0  ：223 步，47.4 s，与已存运行相同 1
+  [wall r2 E10 L2] converged at k = 63: J 5.00421  gV -2.13e-08  gp -1.21e-08  kkt 1.12e-05  (18 s, dual cap 0)
+  r2 E10 L2  ：63 步，17.5 s，与已存运行相同 1
+  [wall r2 E10 C3] converged at k = 68: J 5.00421  gV -4.12e-08  gp -2.90e-08  kkt 1.14e-05  (19 s, dual cap 0)
+  r2 E10 C3  ：68 步，19.2 s，与已存运行相同 1
+  [wall r2 E10 C0] converged at k = 303: J 5.00421  gV -2.84e-08  gp -2.17e-08  kkt 1.26e-05  (82 s, dual cap 0)
+  r2 E10 C0  ：303 步，81.8 s，与已存运行相同 1
+  [wall r2 E12 L2] converged at k = 41: J 5.08276  gV -3.03e-08  gp +1.99e-07  kkt 6.38e-05  (9 s, dual cap 0)
+  r2 E12 L2  ：41 步，9.1 s，与已存运行相同 1
+  [wall r2 E12 C3] converged at k = 45: J 5.08278  gV -3.19e-07  gp -4.55e-08  kkt 6.10e-05  (10 s, dual cap 0)
+  r2 E12 C3  ：45 步，10.0 s，与已存运行相同 1
+  [wall r2 E12 C0] converged at k = 207: J 5.08275  gV -3.04e-08  gp +1.30e-07  kkt 4.17e-05  (46 s, dual cap 0)
+  r2 E12 C0  ：207 步，45.5 s，与已存运行相同 1
+  [wall r2 E14 L2] converged at k = 39: J 4.96514  gV -2.35e-07  gp +3.37e-07  kkt 1.83e-04  (9 s, dual cap 0)
+  r2 E14 L2  ：39 步，8.5 s，与已存运行相同 1
+  [wall r2 E14 C3] converged at k = 51: J 4.96509  gV -2.13e-07  gp +3.22e-08  kkt 3.74e-05  (11 s, dual cap 0)
+  r2 E14 C3  ：51 步，11.4 s，与已存运行相同 1
+  [wall r2 E14 C0] converged at k = 239: J 4.96517  gV -3.13e-08  gp +6.60e-09  kkt 2.13e-05  (53 s, dual cap 0)
+  r2 E14 C0  ：239 步，53.1 s，与已存运行相同 1
+  [wall r2 E16 L2] converged at k = 40: J 5.04738  gV -2.03e-07  gp +1.12e-07  kkt 4.77e-05  (8 s, dual cap 0)
+  r2 E16 L2  ：40 步，8.4 s，与已存运行相同 1
+  [wall r2 E16 C3] converged at k = 41: J 5.04741  gV -2.81e-08  gp +8.50e-08  kkt 3.49e-05  (9 s, dual cap 0)
+  r2 E16 C3  ：41 步，8.6 s，与已存运行相同 1
+  [wall r2 E16 C0] converged at k = 223: J 5.04737  gV -1.13e-07  gp -2.27e-08  kkt 6.47e-06  (47 s, dual cap 0)
+  r2 E16 C0  ：223 步，46.9 s，与已存运行相同 1
+  [wall r3 E02 C0] converged at k = 178: J 5.17131  gV -5.67e-08  gp -7.83e-09  kkt 2.24e-05  (38 s, dual cap 0)
+  r3 E02 C0  ：178 步，38.2 s，与已存运行相同 1
+  [wall r3 E02 C3] converged at k = 42: J 5.17130  gV -1.81e-08  gp -6.00e-09  kkt 1.83e-05  (9 s, dual cap 0)
+  r3 E02 C3  ：42 步，9.1 s，与已存运行相同 1
+  [wall r3 E02 L2] converged at k = 35: J 5.17143  gV -3.83e-08  gp +1.39e-07  kkt 9.07e-05  (7 s, dual cap 0)
+  r3 E02 L2  ：35 步，7.4 s，与已存运行相同 1
+  [wall r3 E08 C0] converged at k = 223: J 4.96959  gV -2.44e-07  gp +1.99e-08  kkt 1.12e-05  (47 s, dual cap 0)
+  r3 E08 C0  ：223 步，47.1 s，与已存运行相同 1
+  [wall r3 E08 C3] converged at k = 60: J 4.96948  gV -2.16e-07  gp +3.04e-07  kkt 7.85e-05  (13 s, dual cap 0)
+  r3 E08 C3  ：60 步，13.0 s，与已存运行相同 1
+  [wall r3 E08 L2] converged at k = 40: J 4.96944  gV -1.52e-07  gp +1.05e-06  kkt 1.89e-04  (8 s, dual cap 0)
+  r3 E08 L2  ：40 步，8.3 s，与已存运行相同 1
+  [wall r3 E10 C0] converged at k = 303: J 5.00421  gV -2.84e-08  gp -2.17e-08  kkt 1.26e-05  (81 s, dual cap 0)
+  r3 E10 C0  ：303 步，81.3 s，与已存运行相同 1
+  [wall r3 E10 C3] converged at k = 68: J 5.00421  gV -4.12e-08  gp -2.90e-08  kkt 1.14e-05  (19 s, dual cap 0)
+  r3 E10 C3  ：68 步，18.9 s，与已存运行相同 1
+  [wall r3 E10 L2] converged at k = 63: J 5.00421  gV -2.13e-08  gp -1.21e-08  kkt 1.12e-05  (17 s, dual cap 0)
+  r3 E10 L2  ：63 步，17.4 s，与已存运行相同 1
+  [wall r3 E12 C0] converged at k = 207: J 5.08275  gV -3.04e-08  gp +1.30e-07  kkt 4.17e-05  (45 s, dual cap 0)
+  r3 E12 C0  ：207 步，45.1 s，与已存运行相同 1
+  [wall r3 E12 C3] converged at k = 45: J 5.08278  gV -3.19e-07  gp -4.55e-08  kkt 6.10e-05  (10 s, dual cap 0)
+  r3 E12 C3  ：45 步，10.0 s，与已存运行相同 1
+  [wall r3 E12 L2] converged at k = 41: J 5.08276  gV -3.03e-08  gp +1.99e-07  kkt 6.38e-05  (9 s, dual cap 0)
+  r3 E12 L2  ：41 步，9.1 s，与已存运行相同 1
+  [wall r3 E14 C0] converged at k = 239: J 4.96517  gV -3.13e-08  gp +6.60e-09  kkt 2.13e-05  (53 s, dual cap 0)
+  r3 E14 C0  ：239 步，52.5 s，与已存运行相同 1
+  [wall r3 E14 C3] converged at k = 51: J 4.96509  gV -2.13e-07  gp +3.22e-08  kkt 3.74e-05  (11 s, dual cap 0)
+  r3 E14 C3  ：51 步，11.4 s，与已存运行相同 1
+  [wall r3 E14 L2] converged at k = 39: J 4.96514  gV -2.35e-07  gp +3.37e-07  kkt 1.83e-04  (8 s, dual cap 0)
+  r3 E14 L2  ：39 步，8.4 s，与已存运行相同 1
+  [wall r3 E16 C0] converged at k = 223: J 5.04737  gV -1.13e-07  gp -2.27e-08  kkt 6.47e-06  (47 s, dual cap 0)
+  r3 E16 C0  ：223 步，46.6 s，与已存运行相同 1
+  [wall r3 E16 C3] converged at k = 41: J 5.04741  gV -2.81e-08  gp +8.50e-08  kkt 3.49e-05  (9 s, dual cap 0)
+  r3 E16 C3  ：41 步，8.6 s，与已存运行相同 1
+  [wall r3 E16 L2] converged at k = 40: J 5.04738  gV -2.03e-07  gp +1.12e-07  kkt 4.77e-05  (8 s, dual cap 0)
+  r3 E16 L2  ：40 步，8.5 s，与已存运行相同 1
+
+=== R3 墙钟抽样确认（6 个测试点，3 次中位）===
+相对 C0：C3 墙钟 0.23、步数 0.22；L2 墙钟 0.19、步数 0.19
+学习对常规：墙钟 0.87、步数 0.87；全部与已存运行相同 1

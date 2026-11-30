@@ -1,0 +1,33 @@
+
+thermofluid-forced v1.7.0-dev-r3 〔Claude〕   (<frozen-copy>)
+  src/core      abFilter · abFilterGrad · setPassive · predictors · fileSha256
+  src/physics   abSetupStokes（原样）· abSetupThermofluid（体积热源、固定区域）
+                physThermofluid（状态+诊断）· physThermofluidSens（伴随，含 flowdp 模式）
+                brinkmanAssembly · crispSolve（显式无滑移复算）
+  src/opt       evalDesign（唯一求值链）· evalPredicted（跳过步）· mmaStep（v1.4）· polishToFeasible
+  src/loop      fullOrderRun（P3）· skipRun（P4/P5 跳步与触发）· kktResidual · simpleChannel · crispReanalysis
+  src/experiments  p0_* · p1_* · p2_* · p3_* · p4_perf/diag/report · p5_cells/problem/tune/run/report · p6_fig_setup
+                   n1_*–n9_*（N/G 线）· ns_s1_verify · ns_v5_diag · ns_gate0 · ns_gate0_report（S 线）
+  src/ns        nsSolve（牛顿/弦，计次计时）· nsConvection · nsThermo · nsFlow · nsCellRe · nsLoadFrames
+  tools         make_evidence_index（运行索引与图表清单）· make_manifest.sh（全量哈希）
+  src/tests     runAllTests 列出全部测试
+  configs       reference_case（冻结的问题定义）
+
+
+=== testR3 ===
+  1 p0 的 FE 与 P3 逐项相同 1；o 的三个字段相同 1；P3 终态设计的目标相对差 0.0e+00（≤ 1e-12）: PASS
+  2 k = 22：热源块单元正确、总功率 1/3、不与缓冲区重叠: PASS
+  2 k = 32：热源块单元正确、总功率 1/3、不与缓冲区重叠: PASS
+  2 k = 42：热源块单元正确、总功率 1/3、不与缓冲区重叠: PASS
+  2 越界的 k = 61 被拒绝: PASS
+  3 样本 64 / 16 / 15（训练 / 测试 / 切片），含 p0 1，重复生成逐位相同 1: PASS
+
+=== ALL PASS ===
+
+
+########## R3 S-3 数据生成：1 个点，3 线程，2026-10-10 10:52:21 ##########
+  [T064-C0] converged at k = 240: J 5.06321  gV -5.05e-08  gp +3.44e-07  kkt 7.78e-05  (33 s, dual cap 0)
+  K-R3-1：起点与 P3 I1 相同 1；步数 240（P3 240）；J 5.0632078693941844（P3 5.0632078693941844）；最终设计逐位相同 1
+  [ 1/1] T064  v 0.3500 β 2.0000 k 32：收敛 1， 240 步，J 5.06321，dp/上限 1.0000，自身可行 1，清晰化可行 0，Pe 0.93，33 s（累计 34 s）
+
+完成 1 个点；训练点收敛率 1.000（登记要求 ≥ 0.90）；用时 34 s

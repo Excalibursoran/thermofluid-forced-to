@@ -1,0 +1,42 @@
+
+thermofluid-forced v1.2.0-dev   (<project-root>/<tool>/thermofluid-forced-v1.1.0)
+  src/core      abFilter · abFilterGrad · setPassive · predictors · fileSha256
+  src/physics   abSetupStokes（原样）· abSetupThermofluid（体积热源、固定区域）
+                physThermofluid（状态+诊断）· physThermofluidSens（伴随，含 flowdp 模式）
+                brinkmanAssembly · crispSolve（显式无滑移复算）
+  src/opt       evalDesign（唯一求值链）· mmaStep（v1.4）· polishToFeasible（2026-09-19 改用 evalDesign）
+  src/loop      fullOrderRun（P3 全求解）· kktResidual · simpleChannel · crispReanalysis
+  src/experiments  p0_* · p1_* · p2_taylor_export · p3_simple · p3_run · p3_report
+  src/tests     runAllTests 列出全部测试
+  configs       reference_case（冻结的问题定义）
+
+  [I1-diag H]    1 T J 7.10300 gV -3.61e-01 gp +5.42e+01 kkt 9.77e-01 step 1.0e-01
+  [I1-diag H]  200 T J 5.26361 gV +8.10e-03 gp -1.81e-01 kkt 1.16e-01 step 2.0e-02
+  [I1-diag H]  400 T J 5.24960 gV +1.58e-03 gp -1.76e-01 kkt 1.18e-01 step 2.2e-02
+  [I1-diag H]  600 T J 5.24940 gV +9.68e-04 gp -1.76e-01 kkt 1.14e-01 step 2.2e-02
+  [I1-diag H] 未收敛 k=600  真实求解 165  跳过 435  J NaN  151 s
+  [I1-diag L]    1 T J 7.10300 gV -3.61e-01 gp +5.42e+01 kkt 9.77e-01 step 1.0e-01
+  [I1-diag L]  200 T J 5.64981 gV -6.27e-03 gp +8.22e-01 kkt 1.42e-01 step 5.0e-02
+  [I1-diag L]  400 T J 5.24080 gV -5.53e-03 gp +5.92e-01 kkt 1.09e-01 step 3.8e-02
+  [I1-diag L]  600 T J 5.44680 gV -1.15e-02 gp +9.33e-01 kkt 1.66e-01 step 4.8e-02
+  [I1-diag L] 未收敛 k=600  真实求解 165  跳过 435  J NaN  142 s
+  [I1-diag P]    1 T J 7.10300 gV -3.61e-01 gp +5.42e+01 kkt 9.77e-01 step 1.0e-01
+  [I1-diag P]  200 T J 5.61382 gV -4.87e-03 gp +8.93e-01 kkt 1.37e-01 step 5.0e-02
+  [I1-diag P]  400 T J 5.97850 gV -5.18e-03 gp +2.59e-01 kkt 1.02e-01 step 3.6e-02
+  [I1-diag P]  600 T J 6.20209 gV -2.98e-02 gp +5.13e-01 kkt 1.99e-01 step 3.9e-02
+  [I1-diag P] 未收敛 k=600  真实求解 165  跳过 435  J NaN  142 s
+  [I1-diag AH]    1 T J 7.10300 gV -3.61e-01 gp +5.42e+01 kkt 9.77e-01 step 1.0e-01
+  [I1-diag AH]  200 T J 5.07140 gV +1.98e-05 gp -1.51e-03 kkt 1.10e-02 step 1.1e-02
+  [I1-diag AH]  400 T J 5.07114 gV -3.51e-06 gp -1.43e-03 kkt 1.22e-02 step 1.0e-02
+  [I1-diag AH]  600 T J 5.07091 gV -1.65e-05 gp -1.28e-03 kkt 1.12e-02 step 9.9e-03
+  [I1-diag AH] 未收敛 k=600  真实求解 165  跳过 435  J NaN  264 s
+  [I1-diag AL]    1 T J 7.10300 gV -3.61e-01 gp +5.42e+01 kkt 9.77e-01 step 1.0e-01
+  [I1-diag AL]  200 T J 5.17234 gV -6.61e-04 gp -4.58e-03 kkt 3.72e-02 step 1.4e-02
+  [I1-diag AL]  400 T J 5.07651 gV -9.90e-05 gp -3.61e-03 kkt 1.10e-02 step 1.2e-02
+  [I1-diag AL]  600 T J 5.07766 gV -4.08e-04 gp -7.18e-03 kkt 1.83e-02 step 1.3e-02
+  [I1-diag AL] 未收敛 k=600  真实求解 165  跳过 435  J NaN  234 s
+  [I1-diag AP]    1 T J 7.10300 gV -3.61e-01 gp +5.42e+01 kkt 9.77e-01 step 1.0e-01
+  [I1-diag AP]  200 T J 5.15574 gV -6.21e-04 gp -3.63e-03 kkt 3.25e-02 step 1.4e-02
+  [I1-diag AP]  400 T J 5.08344 gV -3.40e-04 gp -3.93e-03 kkt 2.52e-02 step 1.2e-02
+  [I1-diag AP]  600 T J 5.08115 gV -1.31e-04 gp -6.89e-04 kkt 3.07e-02 step 6.5e-03
+  [I1-diag AP] 未收敛 k=600  真实求解 165  跳过 435  J NaN  237 s

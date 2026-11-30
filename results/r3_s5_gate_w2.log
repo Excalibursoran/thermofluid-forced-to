@@ -1,0 +1,80 @@
+
+thermofluid-forced v1.7.0-dev-r3 〔Claude〕   (<frozen-copy>)
+  src/core      abFilter · abFilterGrad · setPassive · predictors · fileSha256
+  src/physics   abSetupStokes（原样）· abSetupThermofluid（体积热源、固定区域）
+                physThermofluid（状态+诊断）· physThermofluidSens（伴随，含 flowdp 模式）
+                brinkmanAssembly · crispSolve（显式无滑移复算）
+  src/opt       evalDesign（唯一求值链）· evalPredicted（跳过步）· mmaStep（v1.4）· polishToFeasible
+  src/loop      fullOrderRun（P3）· skipRun（P4/P5 跳步与触发）· kktResidual · simpleChannel · crispReanalysis
+  src/experiments  p0_* · p1_* · p2_* · p3_* · p4_perf/diag/report · p5_cells/problem/tune/run/report · p6_fig_setup
+                   n1_*–n9_*（N/G 线）· ns_s1_verify · ns_v5_diag · ns_gate0 · ns_gate0_report（S 线）
+                   r3_dataset（S-3 数据）· r3_gate（S-5 关口）· r1r2_support（R1-1、R2-c）（R3 线）
+  src/ns        nsSolve（牛顿/弦，计次计时）· nsConvection · nsThermo · nsFlow · nsCellRe · nsLoadFrames
+  src/r3        r3Problem（参数 → 问题）· r3Samples · r3Run · r3Feasibility · r3Shift · r3Norm
+                r3Database · r3Starts（C0–C3）· r3U1（修复，20 次求解）· r3GateReport
+  tools         make_evidence_index（运行索引与图表清单）· make_manifest.sh（全量哈希）
+  src/tests     runAllTests 列出全部测试
+  configs       reference_case（冻结的问题定义）
+
+
+########## R3 S-5 关口运行：10 个点，数据库 64 个最优设计（排除未收敛 0），2026-10-10 11:54:27 ##########
+  [E02-C1] converged at k = 36: J 5.17131  gV -3.75e-08  gp +4.99e-08  kkt 1.66e-05  (7 s, dual cap 0)
+  [E02-C2] converged at k = 35: J 5.17131  gV -1.91e-07  gp +2.20e-07  kkt 3.56e-05  (6 s, dual cap 0)
+  [E02-C3] converged at k = 42: J 5.17130  gV -1.81e-08  gp -6.00e-09  kkt 1.83e-05  (8 s, dual cap 0)
+  [E02-OR] converged at k = 10: J 5.17131  gV -2.43e-08  gp -2.59e-08  kkt 2.15e-05  (2 s, dual cap 0)
+  [E02-F20] budget exhausted at k = 20: J 5.80816  gV +8.52e-05  gp -6.46e-03  kkt 3.51e-02  (3 s, dual cap 0)
+  [ 1/10] E02  完成（累计 35 s）
+  [E05-C1] converged at k = 151: J 4.99244  gV -3.44e-08  gp +7.21e-10  kkt 5.76e-06  (27 s, dual cap 0)
+  [E05-C2] converged at k = 64: J 4.99244  gV -1.66e-07  gp -3.80e-08  kkt 4.73e-05  (11 s, dual cap 0)
+  [E05-C3] converged at k = 48: J 4.99242  gV -1.77e-08  gp +3.34e-08  kkt 4.58e-05  (9 s, dual cap 0)
+  [E05-OR] converged at k = 10: J 4.99310  gV -1.03e-10  gp -3.49e-11  kkt 6.50e-07  (2 s, dual cap 0)
+  [E05-F20] budget exhausted at k = 20: J 5.71315  gV -2.30e-04  gp -8.42e-03  kkt 6.73e-02  (3 s, dual cap 0)
+  [ 2/10] E05  完成（累计 95 s）
+  [E08-C1] converged at k = 46: J 4.96967  gV -1.15e-07  gp +7.91e-08  kkt 1.53e-04  (8 s, dual cap 0)
+  [E08-C2] converged at k = 48: J 4.96970  gV -2.19e-07  gp +9.35e-07  kkt 1.70e-04  (9 s, dual cap 0)
+  [E08-C3] converged at k = 60: J 4.96948  gV -2.16e-07  gp +3.04e-07  kkt 7.85e-05  (11 s, dual cap 0)
+  [E08-OR] converged at k = 10: J 4.96959  gV -1.77e-08  gp -4.89e-09  kkt 1.06e-05  (2 s, dual cap 0)
+  [E08-F20] budget exhausted at k = 20: J 5.61450  gV +1.06e-04  gp -8.71e-03  kkt 6.04e-02  (3 s, dual cap 0)
+  [ 3/10] E08  完成（累计 137 s）
+  [E11-C1] converged at k = 155: J 4.97673  gV -2.89e-07  gp -2.34e-07  kkt 2.22e-05  (28 s, dual cap 0)
+  [E11-C2] converged at k = 231: J 4.97682  gV -1.24e-07  gp +2.27e-08  kkt 1.43e-05  (41 s, dual cap 0)
+  [E11-C3] converged at k = 92: J 4.97698  gV -4.54e-08  gp +1.70e-07  kkt 8.89e-05  (16 s, dual cap 0)
+  [E11-OR] converged at k = 10: J 4.97686  gV -3.47e-10  gp -8.46e-11  kkt 1.33e-06  (2 s, dual cap 0)
+  [E11-F20] budget exhausted at k = 20: J 5.73008  gV -1.91e-04  gp -8.78e-03  kkt 6.53e-02  (4 s, dual cap 0)
+  [ 4/10] E11  完成（累计 234 s）
+  [E14-C1] converged at k = 65: J 4.96515  gV -2.31e-07  gp -7.48e-08  kkt 4.41e-05  (12 s, dual cap 0)
+  [E14-C2] converged at k = 51: J 4.96511  gV -1.08e-07  gp -1.77e-07  kkt 1.28e-04  (10 s, dual cap 0)
+  [E14-C3] converged at k = 51: J 4.96509  gV -2.13e-07  gp +3.22e-08  kkt 3.74e-05  (10 s, dual cap 0)
+  [E14-OR] converged at k = 10: J 4.96517  gV -4.91e-09  gp -4.68e-09  kkt 2.16e-05  (2 s, dual cap 0)
+  [E14-F20] budget exhausted at k = 20: J 5.55680  gV +3.80e-05  gp -1.10e-02  kkt 1.01e-01  (3 s, dual cap 0)
+  [ 5/10] E14  完成（累计 279 s）
+  [Sv1-C1] converged at k = 44: J 5.15660  gV -3.38e-07  gp +2.07e-08  kkt 5.75e-05  (10 s, dual cap 0)
+  [Sv1-C2] converged at k = 34: J 5.15691  gV -1.82e-07  gp +5.10e-08  kkt 9.15e-05  (9 s, dual cap 0)
+  [Sv1-C3] converged at k = 54: J 5.15656  gV -1.76e-07  gp -3.75e-09  kkt 5.30e-05  (13 s, dual cap 0)
+  [Sv1-OR] converged at k = 10: J 5.15687  gV -2.63e-08  gp -3.17e-08  kkt 3.07e-05  (2 s, dual cap 0)
+  [Sv1-F20] budget exhausted at k = 20: J 6.04336  gV -8.26e-04  gp -7.95e-03  kkt 4.01e-02  (3 s, dual cap 0)
+  [ 6/10] Sv1  完成（累计 327 s）
+  [Sv4-C1] converged at k = 44: J 5.04866  gV -1.28e-07  gp -9.44e-08  kkt 4.62e-05  (8 s, dual cap 0)
+  [Sv4-C2] converged at k = 41: J 5.04866  gV -9.92e-08  gp -6.58e-08  kkt 5.05e-05  (8 s, dual cap 0)
+  [Sv4-C3] converged at k = 35: J 5.04867  gV +3.26e-08  gp -4.14e-08  kkt 6.56e-05  (7 s, dual cap 0)
+  [Sv4-OR] converged at k = 10: J 5.04869  gV -4.99e-09  gp -2.26e-09  kkt 2.75e-06  (2 s, dual cap 0)
+  [Sv4-F20] budget exhausted at k = 20: J 5.71294  gV +4.03e-05  gp -7.42e-03  kkt 4.97e-02  (3 s, dual cap 0)
+  [ 7/10] Sv4  完成（累计 361 s）
+  [Sb2-C1] converged at k = 75: J 5.15328  gV -2.08e-07  gp +2.04e-07  kkt 6.78e-05  (14 s, dual cap 0)
+  [Sb2-C2] converged at k = 49: J 5.15328  gV -1.16e-07  gp +4.35e-07  kkt 1.05e-04  (9 s, dual cap 0)
+  [Sb2-C3] converged at k = 42: J 5.15326  gV -8.04e-08  gp +3.22e-07  kkt 8.39e-05  (8 s, dual cap 0)
+  [Sb2-OR] converged at k = 10: J 5.15327  gV -2.43e-08  gp -3.62e-08  kkt 4.75e-05  (2 s, dual cap 0)
+  [Sb2-F20] budget exhausted at k = 20: J 5.74488  gV -2.23e-04  gp -1.06e-02  kkt 3.98e-02  (3 s, dual cap 0)
+  [ 8/10] Sb2  完成（累计 406 s）
+  [Sb5-C1] converged at k = 105: J 4.94834  gV -1.74e-08  gp -9.00e-09  kkt 2.63e-05  (19 s, dual cap 0)
+  [Sb5-C2] converged at k = 70: J 4.94834  gV -2.15e-08  gp -6.73e-09  kkt 2.20e-05  (13 s, dual cap 0)
+  [Sb5-C3] converged at k = 44: J 4.94844  gV -1.01e-07  gp +3.29e-07  kkt 7.56e-05  (8 s, dual cap 0)
+  [Sb5-OR] converged at k = 10: J 4.94851  gV -3.44e-08  gp -1.06e-08  kkt 8.56e-06  (2 s, dual cap 0)
+  [Sb5-F20] budget exhausted at k = 20: J 5.54667  gV +1.31e-04  gp -1.02e-02  kkt 1.02e-01  (3 s, dual cap 0)
+  [ 9/10] Sb5  完成（累计 458 s）
+  [Sk3-C1] converged at k = 75: J 5.06084  gV -1.41e-07  gp -3.06e-08  kkt 3.03e-05  (14 s, dual cap 0)
+  [Sk3-C2] converged at k = 66: J 5.06087  gV -3.61e-08  gp -2.62e-08  kkt 4.32e-05  (13 s, dual cap 0)
+  [Sk3-C3] converged at k = 41: J 5.06079  gV -4.90e-08  gp -3.04e-08  kkt 1.38e-05  (7 s, dual cap 0)
+  [Sk3-OR] converged at k = 10: J 5.06091  gV -2.35e-08  gp -1.59e-08  kkt 3.18e-05  (2 s, dual cap 0)
+  [Sk3-F20] budget exhausted at k = 20: J 5.61814  gV +8.03e-05  gp -8.56e-03  kkt 4.52e-02  (3 s, dual cap 0)
+  [10/10] Sk3  完成（累计 504 s）

@@ -1,0 +1,61 @@
+{
+ "rows": [
+  {
+   "n": 16,
+   "width": 8,
+   "per_epoch_s": 0.06481869999970513,
+   "epochs_timed": 30
+  },
+  {
+   "n": 16,
+   "width": 16,
+   "per_epoch_s": 0.129610899999534,
+   "epochs_timed": 30
+  },
+  {
+   "n": 16,
+   "width": 32,
+   "per_epoch_s": 0.4173147000001336,
+   "epochs_timed": 30
+  },
+  {
+   "n": 32,
+   "width": 8,
+   "per_epoch_s": 0.13532049999957962,
+   "epochs_timed": 30
+  },
+  {
+   "n": 32,
+   "width": 16,
+   "per_epoch_s": 0.2680909499995323,
+   "epochs_timed": 30
+  },
+  {
+   "n": 32,
+   "width": 32,
+   "per_epoch_s": 0.8469475999991118,
+   "epochs_timed": 30
+  },
+  {
+   "n": 64,
+   "width": 8,
+   "per_epoch_s": 0.24064815000019735,
+   "epochs_timed": 30
+  },
+  {
+   "n": 64,
+   "width": 16,
+   "per_epoch_s": 0.4918063999994047,
+   "epochs_timed": 30
+  },
+  {
+   "n": 64,
+   "width": 32,
+   "per_epoch_s": 1.6150635999993028,
+   "epochs_timed": 30
+  }
+ ],
+ "threads": 3,
+ "torch": "2.12.0+cpu",
+ "date": "2026-10-10 13:45:28"
+}

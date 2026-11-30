@@ -1,0 +1,31 @@
+
+thermofluid-forced v1.1.0-dev   (<project-root>/<tool>/thermofluid-forced-v1.1.0)
+  src/core      abFilter · abFilterGrad · setPassive · predictors
+  src/physics   abSetupStokes（原样）· abSetupThermofluid（体积热源、固定区域）
+                physThermofluid（状态+诊断）· physThermofluidSens（伴随，含 flowdp 模式）
+  src/opt       mmaStep（v1.4，默认行为与旧版逐位相同）· polishToFeasible
+  src/tests     runAllTests 列出全部测试
+  configs       reference_case（冻结的问题定义）
+
+
+########## P1.2 后备 · 对流形式：u·?T vs ?·(uT) ##########
+      网格         设计      热收支(adv)     热收支(cons)       J(adv)      J(cons)       J 变化
+   96x48    straight    -4.73e-03    -1.17e-15     7.066213     7.065230     -0.01%
+   96x48      curved    -5.41e-03     2.83e-15     6.929572     6.925064     -0.07%
+   96x48       mixed    -2.76e-01     3.83e-15     7.083948     7.069385     -0.21%
+  144x72    straight    -2.38e-03    -7.16e-15     7.058001     7.057481     -0.01%
+  144x72      curved    -2.84e-03    -1.05e-14     6.927249     6.924231     -0.04%
+  144x72       mixed    -1.73e-01    -3.33e-15     6.774603     6.767458     -0.11%
+  192x96    straight    -1.50e-03    -1.35e-14     7.057089     7.056752     -0.00%
+  192x96      curved    -1.84e-03    -3.83e-15     6.926408     6.924142     -0.03%
+  192x96       mixed    -1.18e-01    -1.33e-15     6.608665     6.604394     -0.06%
+
+预登记判定：
+  A1 守恒形式在所有设计与网格上闭合到 1e-10：PASS（最大 1.3e-14）
+  A2 近二值设计 J 变化 ≤ 2%：PASS（最大 0.07%）
+  A3 灰设计 J 变化 > 2%：**FAIL**（实际 -0.21% / -0.11% / -0.06%）
+  -> 灰设计上 J 几乎不变，说明 ?27.6% 主要是核算口径，未进入解；
+     守恒形式仍值得采用（它让收支成为可用的验收量），但不应宣称它"修正了解"。
+
+saved -> results\P1\advform.mat
+

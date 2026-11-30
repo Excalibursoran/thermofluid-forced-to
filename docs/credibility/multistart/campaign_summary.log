@@ -1,0 +1,46 @@
+P6 multistart started 2026-10-08 13:29:47 | MATLAB 24.2.0.3212159 (R2024b) Update 9 | threads 3 | runs 20
+I01 already present; retaining prior result.
+I02 already present; retaining prior result.
+I03 already present; retaining prior result.
+I04 already present; retaining prior result.
+I05 already present; retaining prior result.
+I06 already present; retaining prior result.
+I07 already present; retaining prior result.
+I08 already present; retaining prior result.
+I09 already present; retaining prior result.
+I10 already present; retaining prior result.
+I11 already present; retaining prior result.
+I12 already present; retaining prior result.
+I13 already present; retaining prior result.
+I14 already present; retaining prior result.
+I15 already present; retaining prior result.
+I16 already present; retaining prior result.
+I17 already present; retaining prior result.
+I18 already present; retaining prior result.
+I19 already present; retaining prior result.
+I20 already present; retaining prior result.
+
+P6 multistart complete: 20/20 converged; 20 feasible; best=I02, crisp J=5.092906; best-cluster=19; recurrence=1
+P6 multistart started 2026-10-08 13:31:19 | MATLAB 24.2.0.3212159 (R2024b) Update 9 | threads 3 | runs 20
+I01 already present; retaining prior result.
+I02 already present; retaining prior result.
+I03 already present; retaining prior result.
+I04 already present; retaining prior result.
+I05 already present; retaining prior result.
+I06 already present; retaining prior result.
+I07 already present; retaining prior result.
+I08 already present; retaining prior result.
+I09 already present; retaining prior result.
+I10 already present; retaining prior result.
+I11 already present; retaining prior result.
+I12 already present; retaining prior result.
+I13 already present; retaining prior result.
+I14 already present; retaining prior result.
+I15 already present; retaining prior result.
+I16 already present; retaining prior result.
+I17 already present; retaining prior result.
+I18 already present; retaining prior result.
+I19 already present; retaining prior result.
+I20 already present; retaining prior result.
+
+P6 multistart complete: 20/20 converged; 20 feasible; best=I01, crisp J=5.092876; best-cluster=19; recurrence=1

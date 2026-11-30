@@ -1,0 +1,54 @@
+
+thermofluid-forced v1.3.0-dev   (<project-root>/<tool>/thermofluid-forced-v1.1.0)
+  src/core      abFilter · abFilterGrad · setPassive · predictors · fileSha256
+  src/physics   abSetupStokes（原样）· abSetupThermofluid（体积热源、固定区域）
+                physThermofluid（状态+诊断）· physThermofluidSens（伴随，含 flowdp 模式）
+                brinkmanAssembly · crispSolve（显式无滑移复算）
+  src/opt       evalDesign（唯一求值链）· mmaStep（v1.4）· polishToFeasible（2026-09-19 改用 evalDesign）
+  src/loop      fullOrderRun（P3 全求解）· kktResidual · simpleChannel · crispReanalysis
+  src/experiments  p0_* · p1_* · p2_taylor_export · p3_simple · p3_run · p3_report
+  src/tests     runAllTests 列出全部测试
+  configs       reference_case（冻结的问题定义）
+
+
+########## P5 调参（参考格，I1、I2；轮次 [1 2]）##########
+    轮        m   kappa      d    跳步移动限     停止        成本比     真实求解       最大损失
+    1    0.005    0.02    Inf      NaN      2      1.000    307.5   1.55e-06
+    1    0.005    0.02   0.05      NaN      2      1.000    307.5   1.55e-06
+    1    0.005    0.05    Inf      NaN      2      1.000    307.5   1.55e-06
+    1    0.005    0.05   0.05      NaN      2      1.000    307.5   1.55e-06
+    1    0.005     0.1    Inf      NaN      2      1.000    307.5   1.55e-06
+    1    0.005     0.1   0.05      NaN      2      1.000    307.5   1.55e-06
+    1    0.020    0.02    Inf      NaN      2      1.000    307.5   1.55e-06
+    1    0.020    0.02   0.05      NaN      2      1.000    307.5   1.55e-06
+    1    0.020    0.05    Inf      NaN      2      1.000    307.5   1.55e-06
+    1    0.020    0.05   0.05      NaN      2      1.000    307.5   1.55e-06
+    1    0.020     0.1    Inf      NaN      2      1.000    307.5   1.55e-06
+    1    0.020     0.1   0.05      NaN      2      1.000    307.5   1.55e-06
+    1    0.050    0.02    Inf      NaN      2      1.000    307.5   1.55e-06
+    1    0.050    0.02   0.05      NaN      2      1.000    307.5   1.55e-06
+    1    0.050    0.05    Inf      NaN      2      1.000    307.5   1.55e-06
+    1    0.050    0.05   0.05      NaN      2      1.000    307.5   1.55e-06
+    1    0.050     0.1    Inf      NaN      2      1.000    307.5   1.55e-06
+    1    0.050     0.1   0.05      NaN      2      1.000    307.5   1.55e-06
+    2   -0.001     NaN    Inf     0.02      1      1.085    186.0   7.80e-07
+    2   -0.001   0.001    Inf     0.02      2      1.091    286.0   1.61e-06
+    2   -0.001     NaN    Inf     0.05      1      1.012    171.0   7.83e-07
+    2   -0.001   0.001    Inf     0.05      2      1.033    274.0   1.42e-06
+    2   -0.010     NaN    Inf     0.02      0      1.062    165.0        NaN
+    2   -0.010   0.001    Inf     0.02      1      1.161    284.0   1.75e-06
+    2   -0.010     NaN    Inf     0.05      1      1.003    158.0   7.73e-07
+    2   -0.010   0.001    Inf     0.05      2      1.062    273.0   1.21e-06
+-> 冻结：轮 1，m = 0.005, kappa = 0.02, d = Inf, moveSkip = NaN（停止 2/2，成本比 1.000）
+
+########## P5 调参（参考格，I1、I2；轮次 2）##########
+    轮        m   kappa      d    跳步移动限     停止        成本比     真实求解       最大损失
+    2   -0.001     NaN    Inf     0.02      1      1.085    186.0   7.80e-07
+    2   -0.001   0.001    Inf     0.02      2      1.091    286.0   1.61e-06
+    2   -0.001     NaN    Inf     0.05      1      1.012    171.0   7.83e-07
+    2   -0.001   0.001    Inf     0.05      2      1.033    274.0   1.42e-06
+    2   -0.010     NaN    Inf     0.02      0      1.062    165.0        NaN
+    2   -0.010   0.001    Inf     0.02      1      1.161    284.0   1.75e-06
+    2   -0.010     NaN    Inf     0.05      1      1.003    158.0   7.73e-07
+    2   -0.010   0.001    Inf     0.05      2      1.062    273.0   1.21e-06
+-> 冻结：轮 2，m = -0.001, kappa = 0.001, d = Inf, moveSkip = 0.05（停止 2/2，成本比 1.033）

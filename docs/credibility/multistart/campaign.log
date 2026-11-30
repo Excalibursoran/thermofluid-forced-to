@@ -1,0 +1,298 @@
+P6 multistart started 2026-10-08 13:05:43 | MATLAB 24.2.0.3212159 (R2024b) Update 9 | threads 3 | runs 20
+
+########## P3 · 全求解 I01 ##########
+预算 1000 次真实求解；C1 可行 ≤ 1e-3 · C2 最近 10 步 rms ≤ 1e-3 · C3 ε_KKT ≤ 1e-2
+  [I01]    1  J 7.10300  gV -3.61e-01  gp +5.42e+01  kkt 9.77e-01  step 1.0e-01  grey 1.000  lam [1e+03 1.03e+03]  -- -- -- 
+  [I01]   50  J 5.13506  gV -9.67e-05  gp -3.81e-04  kkt 6.52e-03  step 1.5e-02  grey 0.076  lam [0.463 0.806]  C1 -- C3 
+  [I01]  100  J 5.07116  gV -4.35e-05  gp -5.25e-05  kkt 9.09e-04  step 9.4e-03  grey 0.075  lam [0.378 0.827]  C1 -- C3 
+  [I01]  150  J 5.06391  gV -8.66e-06  gp -1.27e-05  kkt 1.99e-04  step 5.8e-03  grey 0.077  lam [0.347 0.822]  C1 -- C3 
+  [I01]  200  J 5.06338  gV -1.14e-06  gp -9.80e-07  kkt 6.93e-05  step 1.5e-03  grey 0.078  lam [0.345 0.826]  C1 -- C3 
+  [I01] converged at k = 240: J 5.06321  gV -5.05e-08  gp +3.44e-07  kkt 7.78e-05  (55 s, dual cap 0)
+  P1 门槛：质量 7.8e-15  热收支 -5.0e-16  回流 0%  单元 Pe 最大 0.929  -> PASS
+  清晰复算（0.5）：V 0.3505 (g_V +1.47e-03) | 96: J 5.10345 dp 575.99 | 192: J 5.09295 dp 580.97 (g_p -5.96e-02) | ΔJ(表示-清晰192) -0.58%  Δdp +6.34%  -> G3 **FAIL**
+  保体积阈值（登记的补救）：thr 0.589 V 0.3500 (g_V +1.33e-04) | 192: J 5.09288 dp 581.38 (g_p -5.90e-02)
+  saved -> <project-root>/<tool>/thermofluid-forced-v1.1.0/results/credibility_20261008/multistart/run_I01.mat
+
+
+########## P3 · 全求解 I02 ##########
+预算 1000 次真实求解；C1 可行 ≤ 1e-3 · C2 最近 10 步 rms ≤ 1e-3 · C3 ε_KKT ≤ 1e-2
+  [I02]    1  J 7.06523  gV -6.06e-02  gp -5.00e-01  kkt 3.79e-01  step 3.4e-02  grey 0.086  lam [0 0.295]  C1 -- -- 
+  [I02]   50  J 5.83873  gV -3.09e-04  gp -4.25e-03  kkt 4.63e-02  step 1.6e-02  grey 0.104  lam [0.219 0.571]  C1 -- -- 
+  [I02]  100  J 5.12024  gV -1.38e-04  gp -4.92e-04  kkt 7.44e-03  step 1.1e-02  grey 0.077  lam [0.412 0.808]  C1 -- C3 
+  [I02]  150  J 5.07110  gV -5.98e-05  gp -5.55e-05  kkt 7.89e-04  step 7.7e-03  grey 0.076  lam [0.39 0.83]  C1 -- C3 
+  [I02]  200  J 5.06516  gV -1.43e-05  gp -1.15e-05  kkt 2.80e-04  step 5.1e-03  grey 0.077  lam [0.344 0.827]  C1 -- C3 
+  [I02]  250  J 5.06398  gV -7.22e-06  gp -6.78e-06  kkt 1.70e-04  step 3.5e-03  grey 0.078  lam [0.346 0.822]  C1 -- C3 
+  [I02]  300  J 5.06347  gV -1.52e-06  gp -5.55e-07  kkt 7.66e-05  step 1.3e-03  grey 0.077  lam [0.359 0.827]  C1 -- C3 
+  [I02]  350  J 5.06329  gV -3.68e-06  gp -1.31e-06  kkt 1.01e-04  step 3.2e-03  grey 0.078  lam [0.34 0.825]  C1 -- C3 
+  [I02] converged at k = 375: J 5.06320  gV -8.49e-09  gp -1.47e-08  kkt 2.01e-05  (85 s, dual cap 0)
+  P1 门槛：质量 7.8e-15  热收支 +1.0e-15  回流 0%  单元 Pe 最大 0.929  -> PASS
+  清晰复算（0.5）：V 0.3503 (g_V +8.00e-04) | 96: J 5.10341 dp 576.19 | 192: J 5.09291 dp 581.18 (g_p -5.93e-02) | ΔJ(表示-清晰192) -0.58%  Δdp +6.30%  -> G3 PASS
+  saved -> <project-root>/<tool>/thermofluid-forced-v1.1.0/results/credibility_20261008/multistart/run_I02.mat
+
+
+########## P3 · 全求解 I03 ##########
+预算 1000 次真实求解；C1 可行 ≤ 1e-3 · C2 最近 10 步 rms ≤ 1e-3 · C3 ε_KKT ≤ 1e-2
+  [I03]    1  J 5.76944  gV -1.67e-01  gp -6.59e-02  kkt 7.47e-02  step 3.7e-02  grey 0.078  lam [0 1.28]  C1 -- -- 
+  [I03]   50  J 5.06890  gV -4.80e-05  gp -3.18e-05  kkt 6.38e-04  step 7.1e-03  grey 0.077  lam [0.376 0.824]  C1 -- C3 
+  [I03]  100  J 5.06378  gV -1.36e-05  gp -5.93e-06  kkt 1.67e-04  step 4.6e-03  grey 0.076  lam [0.349 0.826]  C1 -- C3 
+  [I03]  150  J 5.06322  gV -7.56e-07  gp -4.58e-07  kkt 3.24e-05  step 1.1e-03  grey 0.078  lam [0.348 0.825]  C1 -- C3 
+  [I03] converged at k = 174: J 5.06320  gV -5.73e-08  gp +7.70e-09  kkt 4.66e-06  (39 s, dual cap 0)
+  P1 门槛：质量 7.9e-15  热收支 -2.5e-15  回流 0%  单元 Pe 最大 0.929  -> PASS
+  清晰复算（0.5）：V 0.3505 (g_V +1.47e-03) | 96: J 5.10345 dp 575.99 | 192: J 5.09295 dp 580.97 (g_p -5.96e-02) | ΔJ(表示-清晰192) -0.58%  Δdp +6.34%  -> G3 **FAIL**
+  保体积阈值（登记的补救）：thr 0.586 V 0.3500 (g_V +1.33e-04) | 192: J 5.09288 dp 581.38 (g_p -5.90e-02)
+  saved -> <project-root>/<tool>/thermofluid-forced-v1.1.0/results/credibility_20261008/multistart/run_I03.mat
+
+
+########## P3 · 全求解 I04 ##########
+预算 1000 次真实求解；C1 可行 ≤ 1e-3 · C2 最近 10 步 rms ≤ 1e-3 · C3 ε_KKT ≤ 1e-2
+  [I04]    1  J 7.15560  gV +2.89e-02  gp +9.38e-02  kkt 5.71e-02  step 2.2e-02  grey 0.137  lam [1e+03 1e+03]  -- -- -- 
+  [I04]   50  J 5.43146  gV -2.71e-04  gp -4.28e-03  kkt 3.44e-02  step 1.6e-02  grey 0.081  lam [0.268 0.657]  C1 -- -- 
+  [I04]  100  J 5.08370  gV -1.01e-04  gp -9.77e-05  kkt 1.44e-03  step 9.6e-03  grey 0.076  lam [0.438 0.836]  C1 -- C3 
+  [I04]  150  J 5.06663  gV -2.95e-05  gp -2.22e-05  kkt 4.16e-04  step 6.6e-03  grey 0.077  lam [0.379 0.831]  C1 -- C3 
+  [I04]  200  J 5.06398  gV -1.07e-05  gp -6.12e-06  kkt 1.56e-04  step 4.7e-03  grey 0.076  lam [0.344 0.822]  C1 -- C3 
+  [I04]  250  J 5.06346  gV -9.44e-07  gp -2.22e-07  kkt 6.20e-05  step 1.2e-03  grey 0.077  lam [0.354 0.827]  C1 -- C3 
+  [I04]  300  J 5.06323  gV -5.66e-07  gp -2.28e-08  kkt 8.63e-05  step 9.3e-04  grey 0.078  lam [0.342 0.824]  C1 -- C3 
+  [I04] converged at k = 316: J 5.06320  gV -1.09e-08  gp -1.36e-08  kkt 1.90e-05  (74 s, dual cap 0)
+  P1 门槛：质量 8.1e-15  热收支 +1.0e-15  回流 0%  单元 Pe 最大 0.929  -> PASS
+  清晰复算（0.5）：V 0.3503 (g_V +8.00e-04) | 96: J 5.10341 dp 576.19 | 192: J 5.09291 dp 581.18 (g_p -5.93e-02) | ΔJ(表示-清晰192) -0.58%  Δdp +6.30%  -> G3 PASS
+  saved -> <project-root>/<tool>/thermofluid-forced-v1.1.0/results/credibility_20261008/multistart/run_I04.mat
+
+
+########## P3 · 全求解 I05 ##########
+预算 1000 次真实求解；C1 可行 ≤ 1e-3 · C2 最近 10 步 rms ≤ 1e-3 · C3 ε_KKT ≤ 1e-2
+  [I05]    1  J 7.07478  gV -3.11e-01  gp +5.29e+01  kkt 9.76e-01  step 1.0e-01  grey 0.990  lam [1e+03 1.03e+03]  -- -- -- 
+  [I05]   50  J 6.64805  gV -1.19e-04  gp -3.51e-03  kkt 4.25e-02  step 2.0e-02  grey 0.092  lam [0.262 0.499]  C1 -- -- 
+  [I05]  100  J 5.87436  gV -1.11e-04  gp -1.28e-03  kkt 2.31e-02  step 1.5e-02  grey 0.084  lam [1.02 0.895]  C1 -- -- 
+  [I05]  150  J 5.41592  gV -1.03e-04  gp -7.88e-04  kkt 1.56e-02  step 1.4e-02  grey 0.082  lam [0.903 0.947]  C1 -- -- 
+  [I05]  200  J 5.16815  gV -5.45e-05  gp -3.68e-04  kkt 7.21e-03  step 1.2e-02  grey 0.079  lam [0.607 0.879]  C1 -- C3 
+  [I05]  250  J 5.08367  gV -3.99e-05  gp -1.20e-04  kkt 2.30e-03  step 1.0e-02  grey 0.077  lam [0.436 0.825]  C1 -- C3 
+  [I05]  300  J 5.06598  gV -1.22e-05  gp -1.22e-05  kkt 3.23e-04  step 5.5e-03  grey 0.077  lam [0.37 0.833]  C1 -- C3 
+  [I05]  350  J 5.06334  gV -2.69e-06  gp -8.17e-07  kkt 1.27e-04  step 3.3e-03  grey 0.077  lam [0.369 0.829]  C1 -- C3 
+  [I05]  400  J 5.06293  gV +4.68e-07  gp -3.29e-06  kkt 1.01e-04  step 3.0e-03  grey 0.076  lam [0.348 0.83]  C1 -- C3 
+  [I05] converged at k = 415: J 5.06288  gV -1.57e-07  gp +4.81e-07  kkt 8.49e-05  (98 s, dual cap 0)
+  P1 门槛：质量 7.6e-15  热收支 -6.7e-16  回流 0%  单元 Pe 最大 0.928  -> PASS
+  清晰复算（0.5）：V 0.3505 (g_V +1.47e-03) | 96: J 5.11339 dp 571.34 | 192: J 5.10318 dp 576.43 (g_p -6.70e-02) | ΔJ(表示-清晰192) -0.79%  Δdp +7.18%  -> G3 **FAIL**
+  保体积阈值（登记的补救）：thr 0.563 V 0.3500 (g_V +1.33e-04) | 192: J 5.09671 dp 581.64 (g_p -5.85e-02)
+  saved -> <project-root>/<tool>/thermofluid-forced-v1.1.0/results/credibility_20261008/multistart/run_I05.mat
+
+
+########## P3 · 全求解 I06 ##########
+预算 1000 次真实求解；C1 可行 ≤ 1e-3 · C2 最近 10 步 rms ≤ 1e-3 · C3 ε_KKT ≤ 1e-2
+  [I06]    1  J 7.09603  gV -3.13e-01  gp +5.39e+01  kkt 9.77e-01  step 1.0e-01  grey 0.994  lam [1e+03 1.03e+03]  -- -- -- 
+  [I06]   50  J 6.35895  gV -1.93e-04  gp -4.03e-03  kkt 4.30e-02  step 2.0e-02  grey 0.097  lam [0.155 0.533]  C1 -- -- 
+  [I06]  100  J 5.24619  gV -1.02e-04  gp -8.80e-04  kkt 2.25e-02  step 1.5e-02  grey 0.081  lam [0.453 0.802]  C1 -- -- 
+  [I06]  150  J 5.07903  gV -5.40e-05  gp -1.15e-04  kkt 1.78e-03  step 1.1e-02  grey 0.076  lam [0.414 0.826]  C1 -- C3 
+  [I06]  200  J 5.06510  gV -1.85e-05  gp -2.73e-05  kkt 3.46e-04  step 6.1e-03  grey 0.078  lam [0.361 0.829]  C1 -- C3 
+  [I06]  250  J 5.06360  gV -1.29e-06  gp -9.51e-08  kkt 9.77e-05  step 1.5e-03  grey 0.077  lam [0.358 0.825]  C1 -- C3 
+  [I06]  300  J 5.06332  gV -2.65e-06  gp -1.04e-06  kkt 8.46e-05  step 2.9e-03  grey 0.077  lam [0.338 0.825]  C1 -- C3 
+  [I06] converged at k = 324: J 5.06321  gV -5.03e-08  gp +3.38e-07  kkt 7.76e-05  (73 s, dual cap 0)
+  P1 门槛：质量 7.1e-15  热收支 -1.0e-15  回流 0%  单元 Pe 最大 0.929  -> PASS
+  清晰复算（0.5）：V 0.3503 (g_V +8.00e-04) | 96: J 5.10341 dp 576.19 | 192: J 5.09291 dp 581.18 (g_p -5.93e-02) | ΔJ(表示-清晰192) -0.58%  Δdp +6.30%  -> G3 PASS
+  saved -> <project-root>/<tool>/thermofluid-forced-v1.1.0/results/credibility_20261008/multistart/run_I06.mat
+
+
+########## P3 · 全求解 I07 ##########
+预算 1000 次真实求解；C1 可行 ≤ 1e-3 · C2 最近 10 步 rms ≤ 1e-3 · C3 ε_KKT ≤ 1e-2
+  [I07]    1  J 7.03261  gV -2.41e-01  gp +5.39e+01  kkt 9.78e-01  step 1.0e-01  grey 0.906  lam [1e+03 1.03e+03]  -- -- -- 
+  [I07]   50  J 5.52261  gV -1.51e-04  gp -4.97e-03  kkt 5.61e-02  step 1.8e-02  grey 0.083  lam [0.452 0.698]  C1 -- -- 
+  [I07]  100  J 5.15606  gV -6.72e-05  gp -3.28e-04  kkt 6.19e-03  step 1.2e-02  grey 0.079  lam [0.578 0.854]  C1 -- C3 
+  [I07]  150  J 5.08150  gV -4.41e-05  gp -1.19e-04  kkt 2.06e-03  step 9.5e-03  grey 0.078  lam [0.424 0.817]  C1 -- C3 
+  [I07]  200  J 5.06608  gV -1.02e-05  gp -1.12e-05  kkt 3.13e-04  step 4.7e-03  grey 0.078  lam [0.365 0.829]  C1 -- C3 
+  [I07]  250  J 5.06374  gV -6.86e-06  gp -5.38e-06  kkt 1.34e-04  step 3.7e-03  grey 0.077  lam [0.349 0.823]  C1 -- C3 
+  [I07]  300  J 5.06338  gV -3.07e-06  gp -1.23e-06  kkt 6.82e-05  step 2.7e-03  grey 0.077  lam [0.345 0.826]  C1 -- C3 
+  [I07] converged at k = 335: J 5.06321  gV -5.83e-08  gp +3.43e-07  kkt 7.80e-05  (85 s, dual cap 0)
+  P1 门槛：质量 7.1e-15  热收支 -1.5e-15  回流 0%  单元 Pe 最大 0.929  -> PASS
+  清晰复算（0.5）：V 0.3503 (g_V +8.00e-04) | 96: J 5.10341 dp 576.19 | 192: J 5.09291 dp 581.18 (g_p -5.93e-02) | ΔJ(表示-清晰192) -0.58%  Δdp +6.30%  -> G3 PASS
+  saved -> <project-root>/<tool>/thermofluid-forced-v1.1.0/results/credibility_20261008/multistart/run_I07.mat
+
+
+########## P3 · 全求解 I08 ##########
+预算 1000 次真实求解；C1 可行 ≤ 1e-3 · C2 最近 10 步 rms ≤ 1e-3 · C3 ε_KKT ≤ 1e-2
+  [I08]    1  J 6.95668  gV -2.30e-01  gp +5.27e+01  kkt 9.79e-01  step 1.0e-01  grey 0.895  lam [1e+03 1.03e+03]  -- -- -- 
+  [I08]   50  J 5.23972  gV -1.45e-04  gp -4.20e-04  kkt 8.45e-03  step 1.5e-02  grey 0.079  lam [0.706 0.914]  C1 -- C3 
+  [I08]  100  J 5.10574  gV -7.95e-05  gp -1.61e-04  kkt 2.59e-03  step 1.1e-02  grey 0.077  lam [0.451 0.846]  C1 -- C3 
+  [I08]  150  J 5.06922  gV -3.76e-05  gp -4.70e-05  kkt 8.14e-04  step 9.0e-03  grey 0.075  lam [0.381 0.829]  C1 -- C3 
+  [I08]  200  J 5.06341  gV -2.98e-06  gp -1.01e-06  kkt 7.40e-05  step 3.1e-03  grey 0.077  lam [0.349 0.826]  C1 -- C3 
+  [I08]  250  J 5.06320  gV -9.03e-08  gp +1.13e-08  kkt 8.01e-06  step 3.9e-04  grey 0.078  lam [0.346 0.825]  C1 -- C3 
+  [I08] converged at k = 254: J 5.06320  gV -1.95e-08  gp +1.25e-09  kkt 5.64e-06  (58 s, dual cap 0)
+  P1 门槛：质量 7.9e-15  热收支 +4.3e-15  回流 0%  单元 Pe 最大 0.929  -> PASS
+  清晰复算（0.5）：V 0.3505 (g_V +1.47e-03) | 96: J 5.10345 dp 575.99 | 192: J 5.09295 dp 580.97 (g_p -5.96e-02) | ΔJ(表示-清晰192) -0.58%  Δdp +6.34%  -> G3 **FAIL**
+  保体积阈值（登记的补救）：thr 0.588 V 0.3500 (g_V +1.33e-04) | 192: J 5.09288 dp 581.38 (g_p -5.90e-02)
+  saved -> <project-root>/<tool>/thermofluid-forced-v1.1.0/results/credibility_20261008/multistart/run_I08.mat
+
+
+########## P3 · 全求解 I09 ##########
+预算 1000 次真实求解；C1 可行 ≤ 1e-3 · C2 最近 10 步 rms ≤ 1e-3 · C3 ε_KKT ≤ 1e-2
+  [I09]    1  J 7.08019  gV -4.36e-02  gp +2.36e-01  kkt 5.10e-01  step 4.7e-02  grey 0.096  lam [0 0.535]  -- -- -- 
+  [I09]   50  J 5.81741  gV -3.52e-04  gp -4.59e-03  kkt 5.12e-02  step 1.6e-02  grey 0.103  lam [0.204 0.573]  C1 -- -- 
+  [I09]  100  J 5.11989  gV -1.39e-04  gp -4.99e-04  kkt 6.74e-03  step 1.1e-02  grey 0.077  lam [0.415 0.809]  C1 -- C3 
+  [I09]  150  J 5.07091  gV -5.44e-05  gp -5.82e-05  kkt 8.69e-04  step 7.6e-03  grey 0.076  lam [0.383 0.829]  C1 -- C3 
+  [I09]  200  J 5.06507  gV -1.17e-05  gp -1.37e-05  kkt 2.63e-04  step 4.9e-03  grey 0.077  lam [0.343 0.826]  C1 -- C3 
+  [I09]  250  J 5.06390  gV -1.88e-06  gp -3.68e-06  kkt 1.44e-04  step 3.1e-03  grey 0.077  lam [0.35 0.822]  C1 -- C3 
+  [I09]  300  J 5.06346  gV -1.06e-06  gp -3.29e-07  kkt 6.53e-05  step 1.1e-03  grey 0.077  lam [0.36 0.828]  C1 -- C3 
+  [I09]  350  J 5.06324  gV +1.44e-06  gp -1.93e-06  kkt 9.52e-05  step 1.9e-03  grey 0.077  lam [0.337 0.825]  C1 -- C3 
+  [I09] converged at k = 370: J 5.06320  gV -1.23e-08  gp -1.44e-08  kkt 2.05e-05  (85 s, dual cap 0)
+  P1 门槛：质量 7.7e-15  热收支 +2.0e-15  回流 0%  单元 Pe 最大 0.929  -> PASS
+  清晰复算（0.5）：V 0.3503 (g_V +8.00e-04) | 96: J 5.10341 dp 576.19 | 192: J 5.09291 dp 581.18 (g_p -5.93e-02) | ΔJ(表示-清晰192) -0.58%  Δdp +6.30%  -> G3 PASS
+  saved -> <project-root>/<tool>/thermofluid-forced-v1.1.0/results/credibility_20261008/multistart/run_I09.mat
+
+
+########## P3 · 全求解 I10 ##########
+预算 1000 次真实求解；C1 可行 ≤ 1e-3 · C2 最近 10 步 rms ≤ 1e-3 · C3 ε_KKT ≤ 1e-2
+  [I10]    1  J 7.11571  gV -4.39e-02  gp +6.43e-02  kkt 4.85e-01  step 4.7e-02  grey 0.098  lam [0 0.512]  -- -- -- 
+  [I10]   50  J 5.82018  gV -3.19e-04  gp -4.84e-03  kkt 5.23e-02  step 1.6e-02  grey 0.109  lam [0.183 0.561]  C1 -- -- 
+  [I10]  100  J 5.11843  gV -1.42e-04  gp -4.98e-04  kkt 6.58e-03  step 1.1e-02  grey 0.077  lam [0.426 0.81]  C1 -- C3 
+  [I10]  150  J 5.07109  gV -4.73e-05  gp -6.88e-05  kkt 8.89e-04  step 7.3e-03  grey 0.076  lam [0.407 0.833]  C1 -- C3 
+  [I10]  200  J 5.06520  gV -1.83e-05  gp -9.61e-06  kkt 2.57e-04  step 4.5e-03  grey 0.078  lam [0.362 0.83]  C1 -- C3 
+  [I10]  250  J 5.06399  gV -7.81e-06  gp -6.53e-06  kkt 1.80e-04  step 3.5e-03  grey 0.078  lam [0.344 0.822]  C1 -- C3 
+  [I10]  300  J 5.06347  gV -1.52e-06  gp -4.45e-07  kkt 7.66e-05  step 1.3e-03  grey 0.077  lam [0.361 0.827]  C1 -- C3 
+  [I10]  350  J 5.06330  gV -3.70e-06  gp -8.60e-07  kkt 9.56e-05  step 2.9e-03  grey 0.078  lam [0.34 0.825]  C1 -- C3 
+  [I10] converged at k = 376: J 5.06321  gV -1.07e-08  gp -1.56e-08  kkt 2.12e-05  (86 s, dual cap 0)
+  P1 门槛：质量 7.8e-15  热收支 -4.0e-15  回流 0%  单元 Pe 最大 0.929  -> PASS
+  清晰复算（0.5）：V 0.3503 (g_V +8.00e-04) | 96: J 5.10341 dp 576.19 | 192: J 5.09291 dp 581.18 (g_p -5.93e-02) | ΔJ(表示-清晰192) -0.58%  Δdp +6.30%  -> G3 PASS
+  saved -> <project-root>/<tool>/thermofluid-forced-v1.1.0/results/credibility_20261008/multistart/run_I10.mat
+
+
+########## P3 · 全求解 I11 ##########
+预算 1000 次真实求解；C1 可行 ≤ 1e-3 · C2 最近 10 步 rms ≤ 1e-3 · C3 ε_KKT ≤ 1e-2
+  [I11]    1  J 6.98588  gV -4.16e-02  gp +2.44e+00  kkt 8.54e-01  step 6.0e-02  grey 0.235  lam [215 1e+03]  -- -- -- 
+  [I11]   50  J 5.80244  gV -1.99e-04  gp -4.86e-03  kkt 5.07e-02  step 1.6e-02  grey 0.107  lam [0.205 0.57]  C1 -- -- 
+  [I11]  100  J 5.11961  gV -1.39e-04  gp -4.09e-04  kkt 6.06e-03  step 1.1e-02  grey 0.076  lam [0.416 0.801]  C1 -- C3 
+  [I11]  150  J 5.07131  gV -5.87e-05  gp -5.45e-05  kkt 7.64e-04  step 7.9e-03  grey 0.076  lam [0.401 0.832]  C1 -- C3 
+  [I11]  200  J 5.06525  gV -1.85e-05  gp -1.13e-05  kkt 2.61e-04  step 5.0e-03  grey 0.078  lam [0.35 0.828]  C1 -- C3 
+  [I11]  250  J 5.06402  gV -6.30e-06  gp -3.93e-06  kkt 1.57e-04  step 3.4e-03  grey 0.078  lam [0.345 0.822]  C1 -- C3 
+  [I11]  300  J 5.06348  gV -1.88e-06  gp -8.52e-07  kkt 6.82e-05  step 2.2e-03  grey 0.078  lam [0.361 0.827]  C1 -- C3 
+  [I11]  350  J 5.06331  gV -2.45e-06  gp -9.83e-07  kkt 8.74e-05  step 2.3e-03  grey 0.077  lam [0.34 0.825]  C1 -- C3 
+  [I11] converged at k = 378: J 5.06321  gV -1.14e-08  gp -1.36e-08  kkt 2.01e-05  (85 s, dual cap 0)
+  P1 门槛：质量 7.7e-15  热收支 +1.2e-15  回流 0%  单元 Pe 最大 0.929  -> PASS
+  清晰复算（0.5）：V 0.3503 (g_V +8.00e-04) | 96: J 5.10341 dp 576.19 | 192: J 5.09291 dp 581.18 (g_p -5.93e-02) | ΔJ(表示-清晰192) -0.58%  Δdp +6.30%  -> G3 PASS
+  saved -> <project-root>/<tool>/thermofluid-forced-v1.1.0/results/credibility_20261008/multistart/run_I11.mat
+
+
+########## P3 · 全求解 I12 ##########
+预算 1000 次真实求解；C1 可行 ≤ 1e-3 · C2 最近 10 步 rms ≤ 1e-3 · C3 ε_KKT ≤ 1e-2
+  [I12]    1  J 7.04812  gV -4.07e-02  gp +2.19e+00  kkt 8.66e-01  step 6.0e-02  grey 0.229  lam [189 1e+03]  -- -- -- 
+  [I12]   50  J 5.84790  gV -3.13e-04  gp -4.82e-03  kkt 5.00e-02  step 1.6e-02  grey 0.111  lam [0.174 0.568]  C1 -- -- 
+  [I12]  100  J 5.12696  gV -1.44e-04  gp -4.67e-04  kkt 6.52e-03  step 1.1e-02  grey 0.077  lam [0.45 0.805]  C1 -- C3 
+  [I12]  150  J 5.07286  gV -7.00e-05  gp -7.56e-05  kkt 1.16e-03  step 8.7e-03  grey 0.078  lam [0.393 0.832]  C1 -- C3 
+  [I12]  200  J 5.06548  gV -1.23e-05  gp -1.24e-05  kkt 2.93e-04  step 4.7e-03  grey 0.078  lam [0.361 0.831]  C1 -- C3 
+  [I12]  250  J 5.06410  gV -8.78e-06  gp -3.81e-06  kkt 1.36e-04  step 4.8e-03  grey 0.076  lam [0.35 0.822]  C1 -- C3 
+  [I12]  300  J 5.06350  gV -2.43e-06  gp -2.11e-06  kkt 9.64e-05  step 3.0e-03  grey 0.076  lam [0.354 0.828]  C1 -- C3 
+  [I12]  350  J 5.06332  gV -1.20e-06  gp -8.67e-07  kkt 7.78e-05  step 2.0e-03  grey 0.077  lam [0.341 0.825]  C1 -- C3 
+  [I12] converged at k = 380: J 5.06321  gV -1.06e-08  gp -1.44e-08  kkt 1.99e-05  (87 s, dual cap 0)
+  P1 门槛：质量 8.0e-15  热收支 -5.7e-15  回流 0%  单元 Pe 最大 0.929  -> PASS
+  清晰复算（0.5）：V 0.3503 (g_V +8.00e-04) | 96: J 5.10341 dp 576.19 | 192: J 5.09291 dp 581.18 (g_p -5.93e-02) | ΔJ(表示-清晰192) -0.58%  Δdp +6.30%  -> G3 PASS
+  saved -> <project-root>/<tool>/thermofluid-forced-v1.1.0/results/credibility_20261008/multistart/run_I12.mat
+
+
+########## P3 · 全求解 I13 ##########
+预算 1000 次真实求解；C1 可行 ≤ 1e-3 · C2 最近 10 步 rms ≤ 1e-3 · C3 ε_KKT ≤ 1e-2
+  [I13]    1  J 5.69193  gV -1.16e-01  gp +2.47e-01  kkt 3.79e-01  step 6.2e-02  grey 0.147  lam [0 1.59]  -- -- -- 
+  [I13]   50  J 5.06821  gV -4.94e-05  gp -3.23e-05  kkt 6.72e-04  step 7.9e-03  grey 0.075  lam [0.375 0.825]  C1 -- C3 
+  [I13]  100  J 5.06359  gV -6.03e-06  gp -2.62e-06  kkt 1.54e-04  step 3.0e-03  grey 0.078  lam [0.338 0.824]  C1 -- C3 
+  [I13]  150  J 5.06322  gV -5.33e-07  gp -2.12e-08  kkt 1.14e-05  step 1.1e-03  grey 0.078  lam [0.347 0.825]  C1 -- C3 
+  [I13] converged at k = 171: J 5.06320  gV -5.61e-08  gp +8.13e-09  kkt 4.51e-06  (41 s, dual cap 0)
+  P1 门槛：质量 8.2e-15  热收支 +3.5e-15  回流 0%  单元 Pe 最大 0.929  -> PASS
+  清晰复算（0.5）：V 0.3505 (g_V +1.47e-03) | 96: J 5.10345 dp 575.99 | 192: J 5.09295 dp 580.97 (g_p -5.96e-02) | ΔJ(表示-清晰192) -0.58%  Δdp +6.34%  -> G3 **FAIL**
+  保体积阈值（登记的补救）：thr 0.586 V 0.3500 (g_V +1.33e-04) | 192: J 5.09288 dp 581.38 (g_p -5.90e-02)
+  saved -> <project-root>/<tool>/thermofluid-forced-v1.1.0/results/credibility_20261008/multistart/run_I13.mat
+
+
+########## P3 · 全求解 I14 ##########
+预算 1000 次真实求解；C1 可行 ≤ 1e-3 · C2 最近 10 步 rms ≤ 1e-3 · C3 ε_KKT ≤ 1e-2
+  [I14]    1  J 5.84273  gV -1.16e-01  gp +2.15e-01  kkt 4.09e-01  step 6.0e-02  grey 0.150  lam [0 1.32]  -- -- -- 
+  [I14]   50  J 5.06871  gV -4.51e-05  gp -3.08e-05  kkt 5.92e-04  step 7.4e-03  grey 0.075  lam [0.378 0.825]  C1 -- C3 
+  [I14]  100  J 5.06370  gV -1.42e-05  gp -5.90e-06  kkt 1.79e-04  step 4.9e-03  grey 0.076  lam [0.345 0.825]  C1 -- C3 
+  [I14]  150  J 5.06322  gV -4.15e-07  gp -1.26e-07  kkt 1.47e-05  step 9.3e-04  grey 0.078  lam [0.346 0.825]  C1 -- C3 
+  [I14] converged at k = 175: J 5.06320  gV -5.64e-08  gp +8.00e-09  kkt 4.48e-06  (42 s, dual cap 0)
+  P1 门槛：质量 7.5e-15  热收支 +1.0e-15  回流 0%  单元 Pe 最大 0.929  -> PASS
+  清晰复算（0.5）：V 0.3505 (g_V +1.47e-03) | 96: J 5.10345 dp 575.99 | 192: J 5.09295 dp 580.97 (g_p -5.96e-02) | ΔJ(表示-清晰192) -0.58%  Δdp +6.34%  -> G3 **FAIL**
+  保体积阈值（登记的补救）：thr 0.586 V 0.3500 (g_V +1.33e-04) | 192: J 5.09288 dp 581.38 (g_p -5.90e-02)
+  saved -> <project-root>/<tool>/thermofluid-forced-v1.1.0/results/credibility_20261008/multistart/run_I14.mat
+
+
+########## P3 · 全求解 I15 ##########
+预算 1000 次真实求解；C1 可行 ≤ 1e-3 · C2 最近 10 步 rms ≤ 1e-3 · C3 ε_KKT ≤ 1e-2
+  [I15]    1  J 5.70458  gV -9.86e-02  gp +2.70e+00  kkt 7.99e-01  step 8.0e-02  grey 0.299  lam [111 1e+03]  -- -- -- 
+  [I15]   50  J 5.06786  gV -4.45e-05  gp -3.11e-05  kkt 7.54e-04  step 7.1e-03  grey 0.076  lam [0.369 0.825]  C1 -- C3 
+  [I15]  100  J 5.06357  gV -4.80e-06  gp -2.42e-06  kkt 1.31e-04  step 3.0e-03  grey 0.077  lam [0.336 0.824]  C1 -- C3 
+  [I15]  150  J 5.06322  gV -4.17e-07  gp -7.58e-08  kkt 1.23e-05  step 9.2e-04  grey 0.078  lam [0.347 0.825]  C1 -- C3 
+  [I15] converged at k = 173: J 5.06320  gV -8.90e-08  gp +1.16e-08  kkt 4.34e-06  (40 s, dual cap 0)
+  P1 门槛：质量 8.1e-15  热收支 -6.8e-15  回流 0%  单元 Pe 最大 0.929  -> PASS
+  清晰复算（0.5）：V 0.3505 (g_V +1.47e-03) | 96: J 5.10345 dp 575.99 | 192: J 5.09295 dp 580.97 (g_p -5.96e-02) | ΔJ(表示-清晰192) -0.58%  Δdp +6.34%  -> G3 **FAIL**
+  保体积阈值（登记的补救）：thr 0.585 V 0.3500 (g_V +1.33e-04) | 192: J 5.09288 dp 581.38 (g_p -5.90e-02)
+  saved -> <project-root>/<tool>/thermofluid-forced-v1.1.0/results/credibility_20261008/multistart/run_I15.mat
+
+
+########## P3 · 全求解 I16 ##########
+预算 1000 次真实求解；C1 可行 ≤ 1e-3 · C2 最近 10 步 rms ≤ 1e-3 · C3 ε_KKT ≤ 1e-2
+  [I16]    1  J 5.87500  gV -9.78e-02  gp +3.08e+00  kkt 8.63e-01  step 8.1e-02  grey 0.298  lam [123 1e+03]  -- -- -- 
+  [I16]   50  J 5.06826  gV -5.20e-05  gp -3.14e-05  kkt 7.00e-04  step 7.5e-03  grey 0.076  lam [0.381 0.826]  C1 -- C3 
+  [I16]  100  J 5.06360  gV -7.69e-06  gp -2.34e-06  kkt 1.45e-04  step 3.9e-03  grey 0.078  lam [0.337 0.824]  C1 -- C3 
+  [I16]  150  J 5.06322  gV -5.40e-07  gp -5.75e-09  kkt 1.15e-05  step 1.0e-03  grey 0.078  lam [0.347 0.825]  C1 -- C3 
+  [I16] converged at k = 171: J 5.06320  gV -9.46e-08  gp +1.38e-08  kkt 6.02e-06  (39 s, dual cap 0)
+  P1 门槛：质量 8.4e-15  热收支 +6.2e-15  回流 0%  单元 Pe 最大 0.929  -> PASS
+  清晰复算（0.5）：V 0.3505 (g_V +1.47e-03) | 96: J 5.10345 dp 575.99 | 192: J 5.09295 dp 580.97 (g_p -5.96e-02) | ΔJ(表示-清晰192) -0.58%  Δdp +6.34%  -> G3 **FAIL**
+  保体积阈值（登记的补救）：thr 0.585 V 0.3500 (g_V +1.33e-04) | 192: J 5.09288 dp 581.38 (g_p -5.90e-02)
+  saved -> <project-root>/<tool>/thermofluid-forced-v1.1.0/results/credibility_20261008/multistart/run_I16.mat
+
+
+########## P3 · 全求解 I17 ##########
+预算 1000 次真实求解；C1 可行 ≤ 1e-3 · C2 最近 10 步 rms ≤ 1e-3 · C3 ε_KKT ≤ 1e-2
+  [I17]    1  J 6.81237  gV +1.44e-02  gp +1.56e+00  kkt 8.64e-01  step 5.5e-02  grey 0.149  lam [1e+03 1e+03]  -- -- -- 
+  [I17]   50  J 5.43029  gV -2.78e-04  gp -4.30e-03  kkt 3.43e-02  step 1.7e-02  grey 0.080  lam [0.262 0.654]  C1 -- -- 
+  [I17]  100  J 5.08319  gV -9.80e-05  gp -1.06e-04  kkt 1.45e-03  step 9.8e-03  grey 0.075  lam [0.429 0.835]  C1 -- C3 
+  [I17]  150  J 5.06642  gV -3.07e-05  gp -1.85e-05  kkt 3.63e-04  step 5.8e-03  grey 0.078  lam [0.391 0.83]  C1 -- C3 
+  [I17]  200  J 5.06394  gV -1.11e-05  gp -6.23e-06  kkt 1.63e-04  step 4.8e-03  grey 0.077  lam [0.347 0.822]  C1 -- C3 
+  [I17]  250  J 5.06345  gV -8.25e-07  gp -2.44e-07  kkt 6.11e-05  step 1.2e-03  grey 0.077  lam [0.354 0.827]  C1 -- C3 
+  [I17]  300  J 5.06322  gV -6.65e-07  gp -1.84e-08  kkt 8.29e-05  step 1.1e-03  grey 0.078  lam [0.344 0.824]  C1 -- C3 
+  [I17] converged at k = 314: J 5.06321  gV -1.17e-08  gp -1.41e-08  kkt 2.07e-05  (73 s, dual cap 0)
+  P1 门槛：质量 7.9e-15  热收支 +1.0e-15  回流 0%  单元 Pe 最大 0.929  -> PASS
+  清晰复算（0.5）：V 0.3503 (g_V +8.00e-04) | 96: J 5.10341 dp 576.19 | 192: J 5.09291 dp 581.18 (g_p -5.93e-02) | ΔJ(表示-清晰192) -0.58%  Δdp +6.30%  -> G3 PASS
+  saved -> <project-root>/<tool>/thermofluid-forced-v1.1.0/results/credibility_20261008/multistart/run_I17.mat
+
+
+########## P3 · 全求解 I18 ##########
+预算 1000 次真实求解；C1 可行 ≤ 1e-3 · C2 最近 10 步 rms ≤ 1e-3 · C3 ε_KKT ≤ 1e-2
+  [I18]    1  J 6.83597  gV +1.50e-02  gp +1.86e+00  kkt 8.79e-01  step 5.7e-02  grey 0.157  lam [1e+03 1e+03]  -- -- -- 
+  [I18]   50  J 5.43233  gV -2.62e-04  gp -4.25e-03  kkt 3.41e-02  step 1.7e-02  grey 0.082  lam [0.259 0.656]  C1 -- -- 
+  [I18]  100  J 5.08321  gV -1.02e-04  gp -1.06e-04  kkt 1.53e-03  step 9.9e-03  grey 0.075  lam [0.428 0.836]  C1 -- C3 
+  [I18]  150  J 5.06647  gV -3.02e-05  gp -2.05e-05  kkt 3.81e-04  step 5.9e-03  grey 0.078  lam [0.387 0.83]  C1 -- C3 
+  [I18]  200  J 5.06398  gV -1.00e-05  gp -5.24e-06  kkt 1.60e-04  step 4.6e-03  grey 0.077  lam [0.341 0.822]  C1 -- C3 
+  [I18]  250  J 5.06345  gV -8.99e-07  gp -1.82e-07  kkt 6.19e-05  step 1.2e-03  grey 0.077  lam [0.354 0.827]  C1 -- C3 
+  [I18]  300  J 5.06322  gV -6.42e-07  gp -4.84e-08  kkt 8.40e-05  step 1.1e-03  grey 0.078  lam [0.344 0.824]  C1 -- C3 
+  [I18] converged at k = 314: J 5.06321  gV -1.23e-08  gp -1.53e-08  kkt 2.10e-05  (75 s, dual cap 0)
+  P1 门槛：质量 7.9e-15  热收支 +3.8e-15  回流 0%  单元 Pe 最大 0.929  -> PASS
+  清晰复算（0.5）：V 0.3503 (g_V +8.00e-04) | 96: J 5.10341 dp 576.19 | 192: J 5.09291 dp 581.18 (g_p -5.93e-02) | ΔJ(表示-清晰192) -0.58%  Δdp +6.30%  -> G3 PASS
+  saved -> <project-root>/<tool>/thermofluid-forced-v1.1.0/results/credibility_20261008/multistart/run_I18.mat
+
+
+########## P3 · 全求解 I19 ##########
+预算 1000 次真实求解；C1 可行 ≤ 1e-3 · C2 最近 10 步 rms ≤ 1e-3 · C3 ε_KKT ≤ 1e-2
+  [I19]    1  J 6.86708  gV +7.23e-03  gp +3.26e+00  kkt 8.75e-01  step 6.2e-02  grey 0.243  lam [1e+03 1e+03]  -- -- -- 
+  [I19]   50  J 5.41247  gV -2.45e-04  gp -4.11e-03  kkt 3.99e-02  step 1.6e-02  grey 0.082  lam [0.286 0.665]  C1 -- -- 
+  [I19]  100  J 5.08208  gV -1.09e-04  gp -1.15e-04  kkt 1.57e-03  step 1.0e-02  grey 0.075  lam [0.409 0.835]  C1 -- C3 
+  [I19]  150  J 5.06619  gV -3.16e-05  gp -2.13e-05  kkt 3.74e-04  step 6.5e-03  grey 0.077  lam [0.366 0.825]  C1 -- C3 
+  [I19]  200  J 5.06382  gV -1.43e-05  gp -4.60e-06  kkt 1.64e-04  step 4.5e-03  grey 0.077  lam [0.356 0.823]  C1 -- C3 
+  [I19]  250  J 5.06344  gV -1.55e-06  gp -2.12e-07  kkt 6.56e-05  step 1.9e-03  grey 0.076  lam [0.351 0.826]  C1 -- C3 
+  [I19]  300  J 5.06321  gV -2.19e-07  gp +2.46e-07  kkt 7.86e-05  step 6.3e-04  grey 0.078  lam [0.346 0.824]  C1 -- C3 
+  [I19] converged at k = 308: J 5.06321  gV -1.46e-08  gp -1.20e-08  kkt 2.04e-05  (71 s, dual cap 0)
+  P1 门槛：质量 8.0e-15  热收支 -1.7e-16  回流 0%  单元 Pe 最大 0.929  -> PASS
+  清晰复算（0.5）：V 0.3503 (g_V +8.00e-04) | 96: J 5.10341 dp 576.19 | 192: J 5.09291 dp 581.18 (g_p -5.93e-02) | ΔJ(表示-清晰192) -0.58%  Δdp +6.30%  -> G3 PASS
+  saved -> <project-root>/<tool>/thermofluid-forced-v1.1.0/results/credibility_20261008/multistart/run_I19.mat
+
+
+########## P3 · 全求解 I20 ##########
+预算 1000 次真实求解；C1 可行 ≤ 1e-3 · C2 最近 10 步 rms ≤ 1e-3 · C3 ε_KKT ≤ 1e-2
+  [I20]    1  J 6.77944  gV -8.28e-03  gp +3.85e+00  kkt 8.96e-01  step 6.3e-02  grey 0.248  lam [1e+03 1e+03]  -- -- -- 
+  [I20]   50  J 5.38294  gV -4.04e-04  gp -4.85e-03  kkt 5.20e-02  step 1.7e-02  grey 0.083  lam [0.297 0.662]  C1 -- -- 
+  [I20]  100  J 5.08119  gV -1.11e-04  gp -1.21e-04  kkt 1.64e-03  step 1.0e-02  grey 0.075  lam [0.381 0.833]  C1 -- C3 
+  [I20]  150  J 5.06610  gV -2.96e-05  gp -1.57e-05  kkt 3.47e-04  step 5.5e-03  grey 0.077  lam [0.379 0.827]  C1 -- C3 
+  [I20]  200  J 5.06392  gV -5.77e-06  gp -4.27e-06  kkt 1.47e-04  step 3.2e-03  grey 0.077  lam [0.346 0.822]  C1 -- C3 
+  [I20]  250  J 5.06345  gV -9.68e-07  gp -2.26e-07  kkt 6.10e-05  step 1.2e-03  grey 0.077  lam [0.355 0.827]  C1 -- C3 
+  [I20]  300  J 5.06322  gV -6.36e-07  gp -3.85e-08  kkt 8.28e-05  step 1.1e-03  grey 0.078  lam [0.344 0.824]  C1 -- C3 
+  [I20] converged at k = 314: J 5.06321  gV -1.23e-08  gp -1.53e-08  kkt 2.21e-05  (73 s, dual cap 0)
+  P1 门槛：质量 7.5e-15  热收支 -5.0e-16  回流 0%  单元 Pe 最大 0.929  -> PASS
+  清晰复算（0.5）：V 0.3503 (g_V +8.00e-04) | 96: J 5.10341 dp 576.19 | 192: J 5.09291 dp 581.18 (g_p -5.93e-02) | ΔJ(表示-清晰192) -0.58%  Δdp +6.30%  -> G3 PASS
+  saved -> <project-root>/<tool>/thermofluid-forced-v1.1.0/results/credibility_20261008/multistart/run_I20.mat
+
