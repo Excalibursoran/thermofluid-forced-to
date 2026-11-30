@@ -1,8 +1,18 @@
 # Machine Learning in Topology Optimisation for Forced-Convection Cooling: A Full-Cost Comparison with Conventional Methods
 
+[中文说明 (Chinese Overview)](README.zh-CN.md)
+
 Code, registered protocols and text results for the thesis experiments. The short version: a
 mechanistic negative result about *when* machine learning pays off in topology optimisation, not a
 success story.
+
+## Three-pillar navigation
+
+| Pillar | What is inside | Entry point |
+|---|---|---|
+| **1. Solver & exact adjoint** | MATLAB coupled Stokes–Brinkman & convection–diffusion FEM, exact discrete adjoints, Navier–Stokes–Brinkman extension, self-written MMA | [`src/physics/README.md`](src/physics/README.md) |
+| **2. ML surrogates & bridge** | In-loop conditional U-Net, NS InitCNN, R3 layout prediction (POD+GP vs 8-fold U-Net), `pyenv` PyTorch CPU bridge | [`ml/README.md`](ml/README.md) |
+| **3. Full-cost audit & tests** | Equivalent-solve & paired wall-clock accounting ($N^*$), skip-step scheduling, 14-test verification suite, pre-registration logs | [`src/loop/README.md`](src/loop/README.md) |
 
 ## What this is
 
