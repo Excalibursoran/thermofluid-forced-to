@@ -43,9 +43,18 @@ flowchart LR
     end
 ```
 
-![流道温度场与 Fluent 对照](docs/figures/thermofluid_channels.png)
-
-![跨条件布局预测学习曲线与全成本盈亏平衡](docs/figures/thermofluid_learning_cost.png)
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/figures/thermofluid_channels.png" width="100%" alt="流道温度场与 Fluent 对照" /><br/>
+      <sub><b>图 1：</b>流道拓扑构型、温升场与 ANSYS Fluent 共轭传热复核对照。</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/figures/thermofluid_learning_cost.png" width="100%" alt="跨条件布局预测学习曲线与全成本盈亏平衡" /><br/>
+      <sub><b>图 2：</b>R3 热启动学习曲线与全成本盈亏平衡次数 <code>N*</code>。</sub>
+    </td>
+  </tr>
+</table>
 
 ## 运行与验证
 
