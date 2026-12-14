@@ -48,18 +48,11 @@ flowchart LR
 
 > **Step-time upper bound:** An oracle recovering 90 % of step-to-step change saves **+1.2 %** summed step time after inference (thesis Ch. 5).
 
-<table>
-  <tr>
-    <td width="50%" align="center" valign="top">
-      <img src="docs/figures/thermofluid_channels.png" width="100%" alt="Channel temperature fields and ANSYS Fluent comparison" /><br/>
-      <sub><b>Figure 1.</b> Channel topologies, temperature-rise fields, and ANSYS Fluent CHT check (<code>S1</code> straight, <code>S2</code> best hand-drawn, <code>I1</code> optimised).</sub>
-    </td>
-    <td width="50%" align="center" valign="top">
-      <img src="docs/figures/thermofluid_learning_cost.png" width="100%" alt="Cross-condition layout prediction learning curves and break-even cost" /><br/>
-      <sub><b>Figure 2.</b> R3 warm-start learning curves (<code>a</code> solves to convergence, <code>b</code> gap after repair) and break-even <code>N*</code> (<code>c</code>) over <code>Q = 10–200</code>.</sub>
-    </td>
-  </tr>
-</table>
+![Channel temperature fields and ANSYS Fluent comparison](docs/figures/thermofluid_channels.png)
+*Figure 1. Channel topologies, temperature-rise fields, and ANSYS Fluent conjugate heat transfer verification (`S1` straight, `S2` best hand-drawn, `I1` optimised).*
+
+![Cross-condition layout prediction learning curves and break-even cost](docs/figures/thermofluid_learning_cost.png)
+*Figure 2. R3 warm-start learning curves (`a` solves to convergence, `b` gap after repair) and full-cost break-even `N*` (`c`) over `Q = 10–200` conditions.*
 
 ## Failure mechanisms (in-loop surrogates)
 
